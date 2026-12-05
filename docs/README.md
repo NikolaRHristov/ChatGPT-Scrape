@@ -14,6 +14,11 @@ pulled out of a real thread.
 
 <p align="center"><em>The scraper walking a thread - the rail fills as the walk descends, the marker tracks scroll.</em></p>
 
+**The HD take:** [`demo-hd.webp`](demo-hd.webp) - 1920×988, ~29.7 fps, 761
+frames, 45 MB (Git LFS). GitHub cannot animate WebP, so it is linked rather than
+embedded: download it, or open the raw URL, and it plays at full rate and full
+resolution.
+
 <p align="center">
   <img src="rail.png?v=d2a10555" alt="rail and panel over the thread" width="820">
 </p>
