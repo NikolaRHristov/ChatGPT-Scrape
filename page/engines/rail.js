@@ -299,6 +299,9 @@
 			h = track.clientHeight,
 			w = track.clientWidth;
 		if (!s || !h || !w) return;
+		// a short thread should still fill the strip: scale the pitch to the track
+		const basePitch = cfg.blockH + 2;
+		pitch = bands.length ? Math.max(basePitch, Math.floor(h / bands.length)) : basePitch;
 		const dpr = devicePixelRatio || 1,
 			cw = Math.round(w * dpr),
 			ch = Math.round(h * dpr);
