@@ -9,13 +9,10 @@ pulled out of a real thread.
 ## Contents
 
 <p align="center">
-  <img src="demo-hd.webp?v=9f43e26f" alt="live capture: rail filling while the walk descends" width="880">
+  <img src="demo-hd.webp?v=9f43e26f" alt="Demo rendering in real time: the rail fills as the walk descends" width="880">
 </p>
 
-<p align="center"><em>The scraper walking a thread at 1920×988, ~29.7 fps - the rail fills as the walk descends, the marker tracks scroll.</em></p>
-
-**Smaller copies:** [`demo.webp`](demo.webp) (1.9 MB) and [`demo.gif`](demo.gif)
-(3.1 MB), both 640 px. The HD file is 45 MB and lives in Git LFS.
+<p align="center"><em>Demo rendering in real time.</em></p>
 
 <p align="center">
   <img src="rail.png?v=d2a10555" alt="rail and panel over the thread" width="820">
@@ -33,9 +30,7 @@ pulled out of a real thread.
 
 | File               |   Size | Shows                                                                               |
 | ------------------ | -----: | ----------------------------------------------------------------------------------- |
-| `demo.gif`         | 3.1 MB | live capture - rail filling, marker tracking scroll (640 px, 6 fps)                 |
-| `demo.webp`        | 1.9 MB | the same take as animated WebP; GitHub shows only its first frame                   |
-| `demo-hd.webp`     |  45 MB | 1920 px at the source's ~29.7 fps, 761 frames - the sharp copy, stored with Git LFS |
+| `demo-hd.webp` | 45 MB | demo rendering in real time |
 | `rail.png`         | 268 KB | full viewport: rail and panel over the thread                                       |
 | `panel.png`        |  54 KB | panel close-up at 2× - counters, sync state, turn rows                              |
 | `rail-strip.png`   |  31 KB | strip close-up at 3× - bands and the lens marker                                    |
@@ -126,13 +121,11 @@ and `charts` arrays, each entry carrying `file`, `source` and `bytes`.
 node hud-shot.mjs --conv <id>
 node rail-check.mjs --conv <id>          # 5 gates: proves the rail is actually mounted
 
-# the demo, from a .mov take
-#   640 px / 6 fps / 56 colours is the size knee: 880 px / 10 fps / 96 colours measured 8.6 MB
-ffmpeg -y -i take.mov \
-  -vf "fps=6,scale=640:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=56:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4" \
-  -loop 0 demo.gif
-# the WebP copy: ffmpeg's webp encoder is unreliable here, so convert the finished GIF
-gif2webp -lossy -q 75 -m 4 demo.gif -o demo.webp
+# the demo, from a .mov take - one file, no downscaled copies
+#   frames at the source's native fps, full width, then one WebP at q78
+#   (img2webp -m 6 is pathological here: 6 min and no output; -m 2 takes 43 s)
+ffmpeg -y -i take.mov -vf "scale=1920:-1:flags=lanczos" -fps_mode passthrough frames/f%05d.png
+img2webp -lossy -q 78 -m 2 -loop 0 -d 34 frames/f*.png -o demo-hd.webp
 
 # the diagrams and icons
 node scrape.mjs assemble --url "<thread url>"
@@ -144,9 +137,8 @@ cp conversations/<slug>/assets/*.svg docs/svg/
 - A screenshot must come from a rendered tab. Activate it with
   `Emulation.setFocusEmulationEnabled` + `Page.setWebLifecycleState("active")` -
   never `Page.bringToFront`.
-- `demo.gif` stays near ~3 MB; `demo.webp` / `demo-hd.webp` carry the sharper
-  copies and are stored with Git LFS. Overshoot is fixed by re-encoding from the
-  finished GIF, not re-recording.
+- `demo-hd.webp` is the only demo: full resolution, native frame rate, stored with Git LFS. Re-encode
+  from the source take rather than adding downscaled copies.
 - Diagrams and icons belong here, never in `example/`.
 - Editing `page/engines/*.js` requires a **daemon restart**, not just `hud on` -
   `lib/engines/rail.mjs` reads the file at import time, so a running daemon

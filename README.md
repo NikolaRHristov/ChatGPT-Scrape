@@ -12,13 +12,10 @@ what it finds back over a runtime binding. An append-only journal that survives
 restarts, and an assembler that turns journal + payload into the archive.
 
 <p align="center">
-  <img src="docs/demo-hd.webp?v=9f43e26f" alt="The scraper walking a thread: rail filling, marker tracking scroll" width="880">
+  <img src="docs/demo-hd.webp?v=9f43e26f" alt="Demo rendering in real time: the rail fills as the walk descends" width="880">
 </p>
 
-<p align="center"><em>Live capture at 1920×988, ~29.7 fps: the rail fills as the walk descends, the marker tracks scroll.</em></p>
-
-Smaller copies of the same take: [`docs/demo.webp`](docs/demo.webp) (1.9 MB) and
-[`docs/demo.gif`](docs/demo.gif) (3.1 MB), both 640 px.
+<p align="center"><em>Demo rendering in real time.</em></p>
 
 ---
 
