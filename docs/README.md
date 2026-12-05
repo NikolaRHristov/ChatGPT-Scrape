@@ -28,15 +28,15 @@ pulled out of a real thread.
 
 <p align="center"><em>Left: the panel at 2× - counters, sync state, turn rows. Right: the strip at 3× - bands and the lens marker.</em></p>
 
-| File               |      Size | Shows                                                               |
-| ------------------ | --------: | ------------------------------------------------------------------- |
-| `demo.gif`         |    3.1 MB | live capture - rail filling, marker tracking scroll (640 px, 6 fps) |
-| `demo.webp`        |    1.9 MB | the same take as animated WebP; GitHub shows only its first frame   |
-| `demo-hd.webp`     | see below | 1920 px at the source's ~30 fps - the sharp copy                    |
-| `rail.png`         |    268 KB | full viewport: rail and panel over the thread                       |
-| `panel.png`        |     54 KB | panel close-up at 2× - counters, sync state, turn rows              |
-| `rail-strip.png`   |     31 KB | strip close-up at 3× - bands and the lens marker                    |
-| `architecture.svg` |      7 KB | the page-driven graph: walker, binding, credit                      |
+| File               |   Size | Shows                                                                               |
+| ------------------ | -----: | ----------------------------------------------------------------------------------- |
+| `demo.gif`         | 3.1 MB | live capture - rail filling, marker tracking scroll (640 px, 6 fps)                 |
+| `demo.webp`        | 1.9 MB | the same take as animated WebP; GitHub shows only its first frame                   |
+| `demo-hd.webp`     |  45 MB | 1920 px at the source's ~29.7 fps, 761 frames - the sharp copy, stored with Git LFS |
+| `rail.png`         | 268 KB | full viewport: rail and panel over the thread                                       |
+| `panel.png`        |  54 KB | panel close-up at 2× - counters, sync state, turn rows                              |
+| `rail-strip.png`   |  31 KB | strip close-up at 3× - bands and the lens marker                                    |
+| `architecture.svg` |   7 KB | the page-driven graph: walker, binding, credit                                      |
 
 ## Captured diagrams
 
