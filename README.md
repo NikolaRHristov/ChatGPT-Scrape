@@ -93,6 +93,8 @@ All 15 are in [`docs/svg/`](docs/svg/), listed in
 names. The store dedupes by id and content sha and normalises each SVG to carry
 an intrinsic height, so they render at the right size.
 
+Screenshots, the demo and the captured diagrams live in [`docs/`](docs/README.md).
+
 ---
 
 ## Architecture
