@@ -67,7 +67,31 @@ It is the shortest honest demonstration of the output shape: `thread.md` for
 reading, `answer.source.md` for the DSL, `answer.html` for what it rendered
 into.
 
-Documentation icons used by this README live in [`docs/svg/`](docs/svg/).
+Screenshots, the demo GIF and the captured diagrams live in
+`docs/`.
+
+---
+
+## Captured diagrams
+
+These are not icons — they are the thread's own charts, extracted by the asset
+store and written beside the markdown instead of inlined as `data:` URIs.
+
+|                                               | File           |  Bytes |
+| --------------------------------------------- | -------------- | -----: |
+| <img src="docs/svg/chart-01.svg" width="110"> | `chart-01.svg` | 3541 B |
+| <img src="docs/svg/chart-02.svg" width="110"> | `chart-02.svg` | 3017 B |
+| <img src="docs/svg/chart-03.svg" width="110"> | `chart-03.svg` | 2823 B |
+| <img src="docs/svg/chart-04.svg" width="110"> | `chart-04.svg` | 2450 B |
+| <img src="docs/svg/chart-05.svg" width="110"> | `chart-05.svg` | 1985 B |
+| <img src="docs/svg/chart-06.svg" width="110"> | `chart-06.svg` | 1676 B |
+| <img src="docs/svg/chart-07.svg" width="110"> | `chart-07.svg` | 1355 B |
+| <img src="docs/svg/chart-08.svg" width="110"> | `chart-08.svg` | 1230 B |
+
+All 15 are in [`docs/svg/`](docs/svg/), listed in
+[`docs/svg/manifest.json`](docs/svg/manifest.json) with their original `assets/`
+names. The store dedupes by id and content sha and normalises each SVG to carry
+an intrinsic height, so they render at the right size.
 
 ---
 
