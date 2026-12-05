@@ -18,6 +18,7 @@ import { NodeChatEngine } from "./lib/engines/chat.mjs";
 import { NodeRailEngine } from "./lib/engines/rail.mjs";
 import { readJournal } from "./lib/engines/store.mjs";
 import { abortError, PageBus } from "./lib/ready.mjs";
+import { collapseSpace } from "./lib/scan.mjs";
 import { archivedConversationIds, resolveFromArgv } from "./lib/target.mjs";
 import { makeStore, walkDown } from "./lib/walk.mjs";
 
@@ -27,6 +28,27 @@ const argOf = (name) => {
 	const i = process.argv.indexOf("--" + name);
 	return i >= 0 ? process.argv[i + 1] || "" : "";
 };
+
+// A thread URL carries its id as the 36-character hex segment after `/c/`. The
+// same id is read by lib/target.mjs, so this is scanned, not matched: one rule
+// for the URL shape, written once per side that needs it.
+const isHexOrDash = (c) =>
+	(c >= "0" && c <= "9") ||
+	(c >= "a" && c <= "f") ||
+	(c >= "A" && c <= "F") ||
+	c === "-";
+function conversationIdIn(url) {
+	const s = String(url || "");
+	for (let at = s.indexOf("/"); at >= 0; at = s.indexOf("/", at + 1)) {
+		if ((s[at + 1] !== "c" && s[at + 1] !== "C") || s[at + 2] !== "/")
+			continue;
+		const from = at + 3;
+		let end = from;
+		while (end < s.length && isHexOrDash(s[end])) end++;
+		if (end - from >= 36) return s.slice(from, from + 36);
+	}
+	return "";
+}
 
 // No conversation is baked in: pass --url <thread url> or --conv <id>, or let the
 // resolver take the conversation tab the browser already has open.
@@ -430,8 +452,7 @@ function payloadIndex(spine) {
 	});
 	const users = [];
 	spine.messages.forEach((m, i) => {
-		if (m.role === "user")
-			users.push({ i, t: m.text.replace(/\s+/g, " ").trim() });
+		if (m.role === "user") users.push({ i, t: collapseSpace(m.text) });
 	});
 	return { idxById, users };
 }
@@ -439,7 +460,7 @@ function payloadIndex(spine) {
 function matchRecord(r, spine, idx) {
 	if (r.msgId && idx.idxById.has(r.msgId)) return idx.idxById.get(r.msgId);
 	if (r.role !== "user") return null;
-	const head = r.text.replace(/\s+/g, " ").trim().slice(0, 80);
+	const head = collapseSpace(r.text).slice(0, 80);
 	if (head.length < 16) return null;
 	for (const u of idx.users)
 		if (u.t.startsWith(head) || u.t.includes(head)) return u.i;
@@ -467,18 +488,55 @@ async function phaseCapture(cdp, bus, { signal }) {
 	await bus.expect(payloadMessages.length, { signal });
 
 	const store = bus.store || makeStore();
-	const rail = new NodeRailEngine(cdp, spine);
-	rail.ingest(store.list(), store.size);
-	await rail.install();
-	const unsubscribe = store.subscribe((delta) => {
-		rail.ingest(delta.changedRecords, store.size);
-		void rail.flush().catch((e) => log("rail patch:", e.message));
-	});
+	// The rail is an overlay painted by the page, on the same renderer thread the
+	// walk is driving. Every store delta becomes an eval + a repaint request, so a
+	// slow walk (more steps per unit of scroll) repaints it several times a second
+	// and starves its own animation frames - the stutter is eval contention, not
+	// data volume. SC_RAIL=0 captures without installing it.
+	const withRail = process.env.SC_RAIL !== "0";
+	const rail = withRail ? new NodeRailEngine(cdp, spine) : null;
+	if (rail) {
+		rail.ingest(store.list(), store.size);
+		await rail.install();
+	}
+	const unsubscribe = withRail
+		? (() => {
+				// A patch per delta keeps the panel exact but repaints the canvas
+				// several times a second while the walk owns the renderer thread.
+				// SC_RAIL_EVERY=10 keeps the panel live at a tenth of the evals.
+				const every = Math.max(
+					1,
+					Number(process.env.SC_RAIL_EVERY) || 1,
+				);
+				const minMs = Math.max(
+					0,
+					Number(process.env.SC_RAIL_MIN_MS) || 120,
+				);
+				let seen = 0;
+				let last = 0;
+				return store.subscribe((delta) => {
+					rail.ingest(delta.changedRecords, store.size);
+					seen++;
+					const now = Date.now();
+					if (seen % every) return;
+					if (now - last < minMs) return;
+					last = now;
+					void rail
+						.flush()
+						.catch((e) => log("rail patch:", e.message));
+				});
+			})()
+		: () => {};
 	let step;
 	try {
 		({ step } = await walkDown(bus, {
 			signal,
 			store,
+			// a slower step means more steps for the same distance: 0.4 of a
+			// viewport needs ~2,300 steps on a 684k px container, and the
+			// virtualiser grows it while turns mount, so the default cap would
+			// stop the walk short of the bottom
+			maxSteps: Number(process.env.SC_MAX_STEPS) || 2500,
 			log: (m) => log(m),
 			onStep: ({ step, snap, ev, fresh, ladder }) =>
 				monitor(step, snap, store, store.dupes, ev, fresh, ladder),
@@ -488,7 +546,10 @@ async function phaseCapture(cdp, bus, { signal }) {
 		}));
 	} finally {
 		unsubscribe();
-		await rail.flush().catch((e) => log("rail final patch:", e.message));
+		if (rail)
+			await rail
+				.flush()
+				.catch((e) => log("rail final patch:", e.message));
 	}
 
 	if (bus.flushAck) await bus.flushAck();
@@ -525,10 +586,7 @@ async function phaseAssemble() {
 	// this phase never opens a browser: take the id from the arguments, or from the
 	// one conversation already on disk, and only then fall back to the payload
 	if (!CONV_ID) {
-		CONV_ID =
-			argOf("conv") ||
-			(argOf("url").match(/\/c\/([0-9a-f-]{36})/i) || [])[1] ||
-			"";
+		CONV_ID = argOf("conv") || conversationIdIn(argOf("url")) || "";
 	}
 	if (!CONV_ID) {
 		const dir = path.join(OUT, "conversations");

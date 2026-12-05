@@ -1,153 +1,153 @@
 {
-  "icons": [
-    {
-      "n": 1,
-      "file": "svg-01.svg",
-      "source": "svg-e10da3ba7187.svg",
-      "bytes": 7421
-    },
-    {
-      "n": 2,
-      "file": "svg-02.svg",
-      "source": "svg-da1c9d0515fa.svg",
-      "bytes": 4826
-    },
-    {
-      "n": 3,
-      "file": "svg-03.svg",
-      "source": "svg-49dca580c75c.svg",
-      "bytes": 4113
-    },
-    {
-      "n": 4,
-      "file": "svg-04.svg",
-      "source": "svg-a443f5e06d8a.svg",
-      "bytes": 3742
-    },
-    {
-      "n": 5,
-      "file": "svg-05.svg",
-      "source": "svg-782d8dcd0ed6.svg",
-      "bytes": 3539
-    },
-    {
-      "n": 6,
-      "file": "svg-06.svg",
-      "source": "svg-718779e060d5.svg",
-      "bytes": 3282
-    },
-    {
-      "n": 7,
-      "file": "svg-07.svg",
-      "source": "svg-2ddb22d718d5.svg",
-      "bytes": 2730
-    },
-    {
-      "n": 8,
-      "file": "svg-08.svg",
-      "source": "svg-3fc0abf131a0.svg",
-      "bytes": 2710
-    },
-    {
-      "n": 9,
-      "file": "svg-09.svg",
-      "source": "svg-e08242a740f4.svg",
-      "bytes": 2540
-    },
-    {
-      "n": 10,
-      "file": "svg-10.svg",
-      "source": "svg-f5b37c9d4695.svg",
-      "bytes": 2400
-    },
-    {
-      "n": 11,
-      "file": "svg-11.svg",
-      "source": "icon-9cd99f12ae3a.svg",
-      "bytes": 2335
-    },
-    {
-      "n": 12,
-      "file": "svg-12.svg",
-      "source": "svg-2393ad38f358.svg",
-      "bytes": 2301
-    }
-  ],
-  "charts": [
-    {
-      "file": "chart-01.svg",
-      "source": "svg-75438a1be030.svg",
-      "bytes": 3541
-    },
-    {
-      "file": "chart-02.svg",
-      "source": "svg-caa85d0b4e37.svg",
-      "bytes": 3017
-    },
-    {
-      "file": "chart-03.svg",
-      "source": "svg-a29908ddb714.svg",
-      "bytes": 2823
-    },
-    {
-      "file": "chart-04.svg",
-      "source": "svg-cfea5145d880.svg",
-      "bytes": 2450
-    },
-    {
-      "file": "chart-05.svg",
-      "source": "svg-f63c8e8846b9.svg",
-      "bytes": 1985
-    },
-    {
-      "file": "chart-06.svg",
-      "source": "svg-d3355e265554.svg",
-      "bytes": 1676
-    },
-    {
-      "file": "chart-07.svg",
-      "source": "svg-82a85d5cae80.svg",
-      "bytes": 1355
-    },
-    {
-      "file": "chart-08.svg",
-      "source": "svg-e3fc26524cf1.svg",
-      "bytes": 1230
-    },
-    {
-      "file": "chart-09.svg",
-      "source": "svg-d5ee79c62e6a.svg",
-      "bytes": 1224
-    },
-    {
-      "file": "chart-10.svg",
-      "source": "svg-342832f416c4.svg",
-      "bytes": 1188
-    },
-    {
-      "file": "chart-11.svg",
-      "source": "svg-8adf4b61c0a4.svg",
-      "bytes": 751
-    },
-    {
-      "file": "chart-12.svg",
-      "source": "svg-7b9b0b14c700.svg",
-      "bytes": 751
-    },
-    {
-      "file": "chart-13.svg",
-      "source": "svg-c5b30e777bd6.svg",
-      "bytes": 751
-    },
-    {
-      "file": "chart-14.svg",
-      "source": "icon-b844b52749e9.svg",
-      "bytes": 456
-    },
-    {
-      "file": "chart-15.svg",
-      "source": "icon-6416fb9db310.svg",
-      "bytes": 456
-    }
-  ]
+	"icons": [
+		{
+			"n": 1,
+			"file": "svg-01.svg",
+			"source": "svg-e10da3ba7187.svg",
+			"bytes": 7421
+		},
+		{
+			"n": 2,
+			"file": "svg-02.svg",
+			"source": "svg-da1c9d0515fa.svg",
+			"bytes": 4826
+		},
+		{
+			"n": 3,
+			"file": "svg-03.svg",
+			"source": "svg-49dca580c75c.svg",
+			"bytes": 4113
+		},
+		{
+			"n": 4,
+			"file": "svg-04.svg",
+			"source": "svg-a443f5e06d8a.svg",
+			"bytes": 3742
+		},
+		{
+			"n": 5,
+			"file": "svg-05.svg",
+			"source": "svg-782d8dcd0ed6.svg",
+			"bytes": 3539
+		},
+		{
+			"n": 6,
+			"file": "svg-06.svg",
+			"source": "svg-718779e060d5.svg",
+			"bytes": 3282
+		},
+		{
+			"n": 7,
+			"file": "svg-07.svg",
+			"source": "svg-2ddb22d718d5.svg",
+			"bytes": 2730
+		},
+		{
+			"n": 8,
+			"file": "svg-08.svg",
+			"source": "svg-3fc0abf131a0.svg",
+			"bytes": 2710
+		},
+		{
+			"n": 9,
+			"file": "svg-09.svg",
+			"source": "svg-e08242a740f4.svg",
+			"bytes": 2540
+		},
+		{
+			"n": 10,
+			"file": "svg-10.svg",
+			"source": "svg-f5b37c9d4695.svg",
+			"bytes": 2400
+		},
+		{
+			"n": 11,
+			"file": "svg-11.svg",
+			"source": "icon-9cd99f12ae3a.svg",
+			"bytes": 2335
+		},
+		{
+			"n": 12,
+			"file": "svg-12.svg",
+			"source": "svg-2393ad38f358.svg",
+			"bytes": 2301
+		}
+	],
+	"charts": [
+		{
+			"file": "chart-01.svg",
+			"source": "svg-75438a1be030.svg",
+			"bytes": 3541
+		},
+		{
+			"file": "chart-02.svg",
+			"source": "svg-caa85d0b4e37.svg",
+			"bytes": 3017
+		},
+		{
+			"file": "chart-03.svg",
+			"source": "svg-a29908ddb714.svg",
+			"bytes": 2823
+		},
+		{
+			"file": "chart-04.svg",
+			"source": "svg-cfea5145d880.svg",
+			"bytes": 2450
+		},
+		{
+			"file": "chart-05.svg",
+			"source": "svg-f63c8e8846b9.svg",
+			"bytes": 1985
+		},
+		{
+			"file": "chart-06.svg",
+			"source": "svg-d3355e265554.svg",
+			"bytes": 1676
+		},
+		{
+			"file": "chart-07.svg",
+			"source": "svg-82a85d5cae80.svg",
+			"bytes": 1355
+		},
+		{
+			"file": "chart-08.svg",
+			"source": "svg-e3fc26524cf1.svg",
+			"bytes": 1230
+		},
+		{
+			"file": "chart-09.svg",
+			"source": "svg-d5ee79c62e6a.svg",
+			"bytes": 1224
+		},
+		{
+			"file": "chart-10.svg",
+			"source": "svg-342832f416c4.svg",
+			"bytes": 1188
+		},
+		{
+			"file": "chart-11.svg",
+			"source": "svg-8adf4b61c0a4.svg",
+			"bytes": 751
+		},
+		{
+			"file": "chart-12.svg",
+			"source": "svg-7b9b0b14c700.svg",
+			"bytes": 751
+		},
+		{
+			"file": "chart-13.svg",
+			"source": "svg-c5b30e777bd6.svg",
+			"bytes": 751
+		},
+		{
+			"file": "chart-14.svg",
+			"source": "icon-b844b52749e9.svg",
+			"bytes": 456
+		},
+		{
+			"file": "chart-15.svg",
+			"source": "icon-6416fb9db310.svg",
+			"bytes": 456
+		}
+	]
 }

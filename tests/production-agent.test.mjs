@@ -15,6 +15,16 @@ const msg = (id, role, text, rendered = true) => ({
 	text,
 	rendered,
 });
+// assert.match wants a RegExp and this toolkit has none: these are substring
+// checks, so assert the substring and print the haystack when it is missing.
+const hasText = (text, part) =>
+	assert.ok(
+		String(text).includes(part),
+		"expected " +
+			JSON.stringify(part) +
+			" in " +
+			JSON.stringify(String(text)),
+	);
 async function browser(t) {
 	const dir = await fs.mkdtemp(path.join(os.tmpdir(), "production-agent-"));
 	const p = spawn(
@@ -102,11 +112,11 @@ test(
 		await rail.flush();
 		await chat.flushAck();
 		const a = chat.store.store.get("a1");
-		assert.match(a.text, /ab/);
-		assert.match(a.text, /\[link\]\(https:\/\/example.com\/a\)/);
+		hasText(a.text, "ab");
+		hasText(a.text, "[link](https://example.com/a)");
 		assert.equal(a.assets.length, 1);
 		assert.equal(a.assets[0].kind, "svg");
-		assert.match(a.activity[0].text, /Expanded details/);
+		hasText(a.activity[0].text, "Expanded details");
 		assert.equal((await rail.info()).bands, 3572);
 		assert.equal((await rail.info()).states[3], 4);
 		assert.equal(
@@ -125,7 +135,7 @@ test(
 		);
 		let delta = await chat.harvestOnce();
 		assert.equal(delta.updated, 1);
-		assert.match(chat.store.store.get("a1").text, /cd/);
+		hasText(chat.store.store.get("a1").text, "cd");
 		assert.equal(
 			await cdp.eval("window.__sc.metrics().extractedTurns"),
 			n + 1,
@@ -139,22 +149,22 @@ test(
 		);
 		delta = await chat.harvestOnce();
 		assert.equal(delta.updated, 1);
-		assert.match(chat.store.store.get("a1").text, /example.com\/b/);
+		hasText(chat.store.store.get("a1").text, "example.com/b");
 		await cdp.eval(
 			`document.querySelector('svg').setAttribute('fill','blue');void 0`,
 		);
 		delta = await chat.harvestOnce();
 		assert.equal(delta.updated, 1);
-		assert.match(chat.store.store.get("a1").assets[0].svg, /fill="blue"/);
+		hasText(chat.store.store.get("a1").assets[0].svg, 'fill="blue"');
 		// Activity outside the answer body must still cause a revision.
 		await cdp.eval(
 			`document.querySelector('#activity').textContent='Changed details!';void 0`,
 		);
 		delta = await chat.harvestOnce();
 		assert.equal(delta.updated, 1);
-		assert.match(
+		hasText(
 			chat.store.store.get("a1").activity[0].text,
-			/Changed details!/,
+			"Changed details!",
 		);
 		// A changed dirty turn is retained through removal until the packet is captured.
 		await cdp.eval(
@@ -162,7 +172,7 @@ test(
 		);
 		delta = await chat.harvestOnce();
 		assert.ok(delta.updated >= 1);
-		assert.match(chat.store.store.get("a1").text, /ef/);
+		hasText(chat.store.store.get("a1").text, "ef");
 		await chat.idle(3);
 		await chat.drain();
 		const idleFrames = await cdp.eval("window.__sc.metrics().idleFrames");
@@ -254,11 +264,11 @@ test(
 		assert.equal((await rail.info()).bands, 3574);
 		assert.equal((await rail.info()).states[3], 5);
 		assert.equal(calls.length, 1);
-		assert.match(calls[0], /\.patch\(/);
-		assert.match(calls[0], /"append":\[/);
+		hasText(calls[0], ".patch(");
+		hasText(calls[0], '"append":[');
 		assert.throws(
 			() => rail.extendSpine({ messages: [msg("wrong", "user", "bad")] }),
-			/shortened/,
+			(e) => String(e && e.message).includes("shortened"),
 		);
 		await chat.flushAck();
 		await chat.abort("test");

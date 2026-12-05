@@ -50,8 +50,8 @@ that survives restarts.
 
 <p align="center"><em>Left: panel at 2× — counters, sync state, turn rows. Right: strip at 3× — bands and the lens marker.</em></p>
 
-Captured against a **rendered** tab.
-A backgrounded tab reports `0×0` rects and yields blank frames.
+Captured against a **rendered** tab. A backgrounded tab reports `0×0` rects and
+yields blank frames.
 
 ---
 
@@ -72,15 +72,14 @@ It is the shortest honest demonstration of the output shape: `thread.md` for
 reading, `answer.source.md` for the DSL, `answer.html` for what it rendered
 into.
 
-Screenshots, the demo GIF and the captured diagrams live in
-`docs/`.
+Screenshots, the demo GIF and the captured diagrams live in `docs/`.
 
 ---
 
 ## Captured diagrams
 
-The thread's own charts, extracted by the asset store and written beside the markdown
-instead of inlined as `data:` URIs.
+The thread's own charts, extracted by the asset store and written beside the
+markdown instead of inlined as `data:` URIs.
 
 <p align="center">
   <img src="docs/svg/chart-01.svg" alt="chart-01.svg" width="150">
@@ -93,26 +92,27 @@ instead of inlined as `data:` URIs.
 
 <p align="center"><em>Six of the fifteen — collateral sensitivity, LTV gauges, scenario bars.</em></p>
 
-| File | Source | Bytes |
-|---|---|---:|
-| `chart-01.svg` | `svg-75438a1be030.svg` | 3541 |
-| `chart-02.svg` | `svg-caa85d0b4e37.svg` | 3017 |
-| `chart-03.svg` | `svg-a29908ddb714.svg` | 2823 |
-| `chart-04.svg` | `svg-cfea5145d880.svg` | 2450 |
-| `chart-05.svg` | `svg-f63c8e8846b9.svg` | 1985 |
-| `chart-06.svg` | `svg-d3355e265554.svg` | 1676 |
-| `chart-07.svg` | `svg-82a85d5cae80.svg` | 1355 |
-| `chart-08.svg` | `svg-e3fc26524cf1.svg` | 1230 |
-| `chart-09.svg` | `svg-d5ee79c62e6a.svg` | 1224 |
-| `chart-10.svg` | `svg-342832f416c4.svg` | 1188 |
-| `chart-11.svg` | `svg-8adf4b61c0a4.svg` | 751 |
-| `chart-12.svg` | `svg-7b9b0b14c700.svg` | 751 |
-| `chart-13.svg` | `svg-c5b30e777bd6.svg` | 751 |
-| `chart-14.svg` | `icon-b844b52749e9.svg` | 456 |
-| `chart-15.svg` | `icon-6416fb9db310.svg` | 456 |
+| File           | Source                  | Bytes |
+| -------------- | ----------------------- | ----: |
+| `chart-01.svg` | `svg-75438a1be030.svg`  |  3541 |
+| `chart-02.svg` | `svg-caa85d0b4e37.svg`  |  3017 |
+| `chart-03.svg` | `svg-a29908ddb714.svg`  |  2823 |
+| `chart-04.svg` | `svg-cfea5145d880.svg`  |  2450 |
+| `chart-05.svg` | `svg-f63c8e8846b9.svg`  |  1985 |
+| `chart-06.svg` | `svg-d3355e265554.svg`  |  1676 |
+| `chart-07.svg` | `svg-82a85d5cae80.svg`  |  1355 |
+| `chart-08.svg` | `svg-e3fc26524cf1.svg`  |  1230 |
+| `chart-09.svg` | `svg-d5ee79c62e6a.svg`  |  1224 |
+| `chart-10.svg` | `svg-342832f416c4.svg`  |  1188 |
+| `chart-11.svg` | `svg-8adf4b61c0a4.svg`  |   751 |
+| `chart-12.svg` | `svg-7b9b0b14c700.svg`  |   751 |
+| `chart-13.svg` | `svg-c5b30e777bd6.svg`  |   751 |
+| `chart-14.svg` | `icon-b844b52749e9.svg` |   456 |
+| `chart-15.svg` | `icon-6416fb9db310.svg` |   456 |
 
-All fifteen live in [`docs/svg/`](docs/svg/), listed in [`docs/svg/manifest.json`](docs/svg/manifest.json)
-with their original `assets/` names.
+All fifteen live in [`docs/svg/`](docs/svg/), listed in
+[`docs/svg/manifest.json`](docs/svg/manifest.json) with their original `assets/`
+names.
 
 ---
 

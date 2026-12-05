@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { Cdp, listTabs, version } from "./lib/cdp.mjs";
 import { NodeChatEngine } from "./lib/engines/chat.mjs";
 import { NodeRailEngine } from "./lib/engines/rail.mjs";
+import { words } from "./lib/scan.mjs";
 import { archivedConversationIds, resolveFromArgv } from "./lib/target.mjs";
 import { primeTop, walkDown } from "./lib/walk.mjs";
 
@@ -346,7 +347,9 @@ rl.prompt();
 // Commands are serialized individually; watch lock is never held while waiting for events.
 let commandChain = Promise.resolve();
 rl.on("line", (line) => {
-	const [cmd, ...args] = line.trim().split(/\s+/);
+	// One command per line, split on whitespace. words() is the same split the
+	// tokeniser uses, so an empty or blank line yields no command at all.
+	const [cmd, ...args] = words(line);
 	if (!cmd) {
 		rl.prompt();
 		return;

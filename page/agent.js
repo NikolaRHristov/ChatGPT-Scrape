@@ -617,7 +617,90 @@
 	// data-d-component DSL; innerText loses headings, tables (as tabs) and fences,
 	// so the structure is serialised instead. Asset markers are text nodes by the
 	// time this runs, so images stay exactly where they sat.
-	const ZW = /[\u200b-\u200f\u2060\ufeff]/g;
+
+	// Zero-width and BOM characters are invisible in the DOM but not in a hash, so
+	// every string the archive stores is stripped of them. The set is spelled out
+	// because the page engine carries no pattern machinery of its own.
+	const isZeroWidth = (c) =>
+		c === "\u200b" ||
+		c === "\u200c" ||
+		c === "\u200d" ||
+		c === "\u200e" ||
+		c === "\u200f" ||
+		c === "\u2060" ||
+		c === "\ufeff";
+	const stripZeroWidth = (s) => {
+		let out = "";
+		for (const c of s) if (!isZeroWidth(c)) out += c;
+		return out;
+	};
+	// The whitespace the old pattern folded was JavaScript's, not ASCII: NBSP and the
+	// Unicode spaces were part of it, and a text node that keeps one hashes
+	// differently from the same text that folded it.
+	const isWs = (c) =>
+		c === " " ||
+		c === "	" ||
+		c === "\n" ||
+		c === "\r" ||
+		c === "\f" ||
+		c === "\v" ||
+		c === "\u00a0" ||
+		c === "\u1680" ||
+		(c >= "\u2000" && c <= "\u200a") ||
+		c === "\u2028" ||
+		c === "\u2029" ||
+		c === "\u202f" ||
+		c === "\u205f" ||
+		c === "\u3000" ||
+		c === "\ufeff";
+	// Collapse every whitespace run to one space, keeping one at each end: callers
+	// trim, so a leading or trailing space has to survive here to be trimmed there.
+	const squeezeSpace = (s) => {
+		let out = "";
+		let space = false;
+		for (const c of s) {
+			if (isWs(c)) {
+				space = true;
+				continue;
+			}
+			if (space) out += " ";
+			space = false;
+			out += c;
+		}
+		return space ? out + " " : out;
+	};
+	// Trailing spaces and tabs never survive into a fenced block or a table cell.
+	const stripLineEnds = (s) =>
+		s
+			.split("\n")
+			.map((line) => {
+				let end = line.length;
+				while (
+					end > 0 &&
+					(line[end - 1] === " " || line[end - 1] === "	")
+				)
+					end--;
+				return line.slice(0, end);
+			})
+			.join("\n");
+	// A code block is fenced without the blank lines the source box wraps it in.
+	const trimNewlines = (s) => {
+		let a = 0;
+		let b = s.length;
+		while (a < b && s[a] === "\n") a++;
+		while (b > a && s[b - 1] === "\n") b--;
+		return s.slice(a, b);
+	};
+	const fold = (s) => String(s == null ? "" : s).toLowerCase();
+	// A testid that mentions copy, feedback, action or button marks chrome, not
+	// content. Four substring probes beat a pattern here, and the page can carry them.
+	const CHROME_WORDS = ["copy", "feedback", "action", "button"];
+	const isChromeTestId = (id) => {
+		const t = fold(id);
+		for (const w of CHROME_WORDS) if (t.indexOf(w) >= 0) return true;
+		return false;
+	};
+	const clean = (t) => stripZeroWidth(String(t || ""));
 	const BT = String.fromCharCode(96);
 	const FENCE = BT + BT + BT;
 	const BLOCK = {
@@ -651,20 +734,19 @@
 		details: 1,
 		summary: 1,
 	};
-	const clean = (t) => String(t || "").replace(ZW, "");
 	const skipChrome = (el) => {
 		if (!el.getAttribute) return false;
 		if (el.getAttribute("aria-hidden") === "true") return true;
 		const cls = String(el.className || "");
 		if (cls.indexOf("sr-only") >= 0) return true;
 		const tid = el.getAttribute("data-testid") || "";
-		if (tid && /copy|feedback|action|button/i.test(tid)) return true;
+		if (tid && isChromeTestId(tid)) return true;
 		return false;
 	};
 	const inlineMd = (node, pre) => {
 		if (node.nodeType === 3) {
 			const t = clean(node.nodeValue);
-			return pre ? t : t.replace(/\s+/g, " ");
+			return pre ? t : squeezeSpace(t);
 		}
 		if (node.nodeType !== 1) return "";
 		const el = node;
@@ -682,14 +764,49 @@
 		if (tag === "code") return BT + inner.split(BT).join("").trim() + BT;
 		if (tag === "a") {
 			const href = el.getAttribute("href") || "";
-			return href && /^https?:|^\//.test(href)
+			const linkable =
+				href.startsWith("http:") ||
+				href.startsWith("https:") ||
+				href.startsWith("/");
+			return href && linkable
 				? "[" + inner.trim() + "](" + href + ")"
 				: inner;
 		}
 		return inner;
 	};
-	const LANGS =
-		/^(rust|typescript|javascript|python|bash|shell|sh|zsh|json|toml|markdown|plain text|text|sql|html|css|scss|yaml|yml|go|c|c\+\+|c#|java|diff|xml|tsx|jsx|toml)$/i;
+	// Language labels ChatGPT prints on a code block's toolbar. A set, not a pattern:
+	// the label has to be a whole one of these, and this is the whole list the
+	// archive knows how to name.
+	const LANGS = new Set([
+		"rust",
+		"typescript",
+		"javascript",
+		"python",
+		"bash",
+		"shell",
+		"sh",
+		"zsh",
+		"json",
+		"toml",
+		"markdown",
+		"plain text",
+		"text",
+		"sql",
+		"html",
+		"css",
+		"scss",
+		"yaml",
+		"yml",
+		"go",
+		"c",
+		"c++",
+		"c#",
+		"java",
+		"diff",
+		"xml",
+		"tsx",
+		"jsx",
+	]);
 	const preish = (n) => {
 		try {
 			return (
@@ -715,6 +832,31 @@
 		if (code && preish(code)) return el;
 		return null;
 	};
+	// `language-<label>` sits on the block or on its inner <code>. The first label
+	// with at least one character wins, which is what the old global search did.
+	const isLangChar = (c) =>
+		(c >= "a" && c <= "z") ||
+		(c >= "A" && c <= "Z") ||
+		(c >= "0" && c <= "9") ||
+		c === "+" ||
+		c === "#" ||
+		c === "-";
+	const matchesAt = (s, at, word) => {
+		for (let k = 0; k < word.length; k++)
+			if (fold(s[at + k]) !== word[k]) return false;
+		return true;
+	};
+	const languageIn = (s) => {
+		const key = "language-";
+		for (let at = 0; at + key.length <= s.length; at++) {
+			if (!matchesAt(s, at, key)) continue;
+			const from = at + key.length;
+			let end = from;
+			while (end < s.length && isLangChar(s[end])) end++;
+			if (end > from) return s.slice(from, end);
+		}
+		return "";
+	};
 	const codeBlockMd = (el) => {
 		const box = el.closest("[data-code-block]") || el;
 		const src =
@@ -722,25 +864,23 @@
 			box.querySelector("pre") ||
 			box.querySelector("code") ||
 			el;
-		const body = clean(src.textContent)
-			.replace(/^\n+/, "")
-			.replace(/\n+$/, "");
+		const body = trimNewlines(clean(src.textContent));
 		let lang = "";
 		for (const n of box.querySelectorAll("div,span,button")) {
 			if (src.contains(n) || n.children.length) continue;
 			const t = (n.textContent || "").trim();
-			if (t && t.length < 24 && LANGS.test(t)) {
+			if (t && t.length < 24 && LANGS.has(fold(t))) {
 				lang = t.toLowerCase().replace("plain text", "text");
 				break;
 			}
 		}
 		if (!lang) {
-			const m = /language-([a-z0-9+#-]+)/i.exec(
+			const found = languageIn(
 				String(src.className || "") +
 					" " +
 					String((src.querySelector("code") || {}).className || ""),
 			);
-			if (m) lang = m[1].toLowerCase();
+			if (found) lang = found.toLowerCase();
 		}
 		return FENCE + lang + "\n" + body + "\n" + FENCE;
 	};
@@ -752,9 +892,7 @@
 	const blocksMd = (root) => {
 		const out = [];
 		const push = (s) => {
-			const t = String(s == null ? "" : s)
-				.replace(/[ \t]+$/gm, "")
-				.trim();
+			const t = stripLineEnds(String(s == null ? "" : s)).trim();
 			if (t) out.push(t);
 		};
 		const walk = (el) => {
@@ -772,7 +910,12 @@
 					push(codeBlockMd(cb));
 					continue;
 				}
-				if (/^h[1-6]$/.test(tag)) {
+				const heading =
+					tag.length === 2 &&
+					tag[0] === "h" &&
+					tag[1] >= "1" &&
+					tag[1] <= "6";
+				if (heading) {
 					push(
 						"#".repeat(Number(tag[1])) +
 							" " +
@@ -789,7 +932,7 @@
 							tr.querySelectorAll(
 								"td, th, [data-d-component='table-cell']",
 							),
-							(c) => inlineMd(c).trim().replace(/\|/g, "\\|"),
+							(c) => inlineMd(c).trim().split("|").join("\\|"),
 						);
 						if (cells.length) rows.push(cells);
 					}

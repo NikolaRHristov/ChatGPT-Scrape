@@ -6,6 +6,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { isAlnum, isDigit } from "./lib/scan.mjs";
+
 const OUT = path.resolve(new URL("./", import.meta.url).pathname);
 const argOf = (n) => {
 	const i = process.argv.indexOf("--" + n);
@@ -72,14 +74,35 @@ const manifest = fs.existsSync(manifestPath)
 	: [];
 
 // 2. every image reference resolves, relative to the file that carries it
+// `![alt](target)`: the alt may not contain `]`, the target may not contain `)`.
+// Scanning it keeps the check reading the same markdown the writer emits.
+const imageRefs = (text) => {
+	const out = [];
+	let i = 0;
+	while (i < text.length) {
+		const at = text.indexOf("![", i);
+		if (at < 0) break;
+		const close = text.indexOf("]", at + 2);
+		if (close < 0) break;
+		if (text[close + 1] !== "(") {
+			i = at + 1;
+			continue;
+		}
+		const end = text.indexOf(")", close + 2);
+		if (end < 0) break;
+		out.push(text.slice(close + 2, end));
+		i = end + 1;
+	}
+	return out;
+};
 let refs = 0;
 const broken = [];
 for (const md of mds) {
 	const text = fs.readFileSync(md, "utf8");
-	for (const m of text.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)) {
+	for (const target of imageRefs(text)) {
 		refs++;
-		const target = path.resolve(path.dirname(md), m[1]);
-		if (!fs.existsSync(target)) broken.push(rel(md) + " -> " + m[1]);
+		const resolved = path.resolve(path.dirname(md), target);
+		if (!fs.existsSync(resolved)) broken.push(rel(md) + " -> " + target);
 	}
 }
 check(
@@ -99,12 +122,47 @@ check(
 );
 
 // 4. every svg on disk has an intrinsic size
+// The first `<svg` tag in the file, read up to its first `>` (a `>` inside an
+// attribute value still ends the tag, which is what the old pattern did too).
+const firstSvgTag = (text) => {
+	for (let at = text.indexOf("<"); at >= 0; at = text.indexOf("<", at + 1)) {
+		if (!matchesSvgAt(text, at)) continue;
+		const end = text.indexOf(">", at + 4);
+		if (end >= 0) return text.slice(at, end + 1);
+	}
+	return "";
+};
+const matchesSvgAt = (text, at) => {
+	const word = "<svg";
+	for (let k = 0; k < word.length; k++) {
+		const c = text[at + k];
+		if (c === undefined || c.toLowerCase() !== word[k]) return false;
+	}
+	// `\b` after `svg`: the next character must not be a word character, so
+	// `<svgfoo` is not a match but `<svg-x` is.
+	const next = text[at + 4] || "";
+	return !(isAlnum(next) || next === "_");
+};
+// `height="` followed by a digit, at a word boundary: `height="20"` counts,
+// `line-height="20"` does not.
+const hasPixelHeight = (tag) => {
+	for (
+		let at = tag.indexOf('height="');
+		at >= 0;
+		at = tag.indexOf('height="', at + 1)
+	) {
+		const before = at === 0 ? "" : tag[at - 1];
+		if (before && (isAlnum(before) || before === "_")) continue;
+		if (isDigit(tag[at + 8] || "")) return true;
+	}
+	return false;
+};
 const svgs = files.filter((f) => f.endsWith(".svg"));
 const unsized = [];
 for (const f of svgs) {
-	const tag = /<svg\b[^>]*>/i.exec(fs.readFileSync(f, "utf8"));
+	const tag = firstSvgTag(fs.readFileSync(f, "utf8"));
 	if (!tag) continue;
-	if (!/\bheight="\d/.test(tag[0]) || /width="100%"/.test(tag[0]))
+	if (!hasPixelHeight(tag) || tag.includes('width="100%"'))
 		unsized.push(rel(f));
 }
 check(
