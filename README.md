@@ -1,4 +1,4 @@
-# ChatGPT thread capture - four engines
+# ChatGPT thread capture
 
 A dependency-free CDP scraper. It turns a live ChatGPT thread into a three-layer
 archive:
@@ -7,8 +7,9 @@ archive:
 - **render** - the DOM the page produced from it
 - **transcript** - a single document a human can read
 
-One WebSocket to the page target. Four small engines. An append-only journal
-that survives restarts.
+One WebSocket to the page target. A walker that runs inside the page and pushes
+what it finds back over a runtime binding. An append-only journal that survives
+restarts, and an assembler that turns journal + payload into the archive.
 
 <p align="center">
   <img src="docs/demo.gif" alt="The scraper walking a thread: rail filling, marker tracking scroll" width="880">
@@ -16,21 +17,299 @@ that survives restarts.
 
 <p align="center"><em>Live capture: the rail fills as the walk descends, the marker tracks scroll.</em></p>
 
+A sharper copy of the same take is in [`docs/demo.webp`](docs/demo.webp)
+(animated WebP, 1.9 MB) - GitHub renders only its first frame, so the GIF is the
+hero here.
+
 ---
 
 ## Contents
 
-| Section                           | What is in it                           |
-| --------------------------------- | --------------------------------------- |
-| [Screenshots](#screenshots)       | rail, empty state, what to capture next |
-| [Architecture](#architecture)     | the graph, and why each part exists     |
-| [Components](#components)         | every engine, its file, its public API  |
-| [Protocols](#protocols)           | chat pull/ack, rail deltas              |
-| [Quick start](#quick-start)       | four commands from nothing to archive   |
-| [Commands](#commands)             | the REPL                                |
-| [Archive layout](#archive-layout) | what lands on disk                      |
-| [Verification](#verification)     | what is proven, what is not             |
-| [Limits](#limits)                 | honest edges                            |
+| Section                                     | What is in it                                   |
+| ------------------------------------------- | ----------------------------------------------- |
+| [Quick start](#quick-start)                 | four commands from nothing to archive           |
+| [What lands on disk](#what-lands-on-disk)   | the archive layout, and what each layer answers |
+| [Example capture](#example-capture)         | a complete, anonymised capture                  |
+| [How a capture works](#how-a-capture-works) | the page driver, the two channels, the knobs    |
+| [Architecture](#architecture)               | the graph, and why each part exists             |
+| [Components](#components)                   | every engine, its file, its public API          |
+| [Protocols](#protocols)                     | packet and rail wire shapes                     |
+| [Commands](#commands)                       | the daemon REPL                                 |
+| [Screenshots](#screenshots)                 | rail, panel, strip                              |
+| [Captured diagrams](#captured-diagrams)     | the thread's own charts, extracted              |
+| [Verification](#verification)               | what is proven, what is not                     |
+| [Limits](#limits)                           | honest edges                                    |
+
+---
+
+## Quick start
+
+```bash
+# 1. a Chromium-family browser already running with a debug port
+"Chromium" --remote-debugging-port=9222
+
+# 2. build the spine from the payload API
+node scrape.mjs payload --url "https://chatgpt.com/c/<id>"
+
+# 3. walk the thread and write the archive
+node scrape.mjs capture --url "https://chatgpt.com/c/<id>"
+node scrape.mjs assemble --url "https://chatgpt.com/c/<id>"
+```
+
+`capture` needs the thread open in the tab - it drives the page you are already
+looking at, and refuses to guess. `assemble` never opens a browser: it reads
+`spine.json` and `observations.jsonl`, so re-rendering an archive is free.
+
+The daemon is optional, and only for the live overlay and a REPL:
+
+```bash
+node daemon.mjs --url "https://chatgpt.com/c/<id>"
+scrape > capture
+scrape > rail sync
+scrape > assemble
+```
+
+Rules that prevent data loss:
+
+- one writer per tab and directory - a probe that scrolls is a second writer
+- reload the tab once when migrating from v97
+- `hud on` after any navigation or context reset
+
+---
+
+## What lands on disk
+
+```
+conversations/<conv-id>-<slug>/
+├── thread.md                 the document you read
+├── index.json                counts, per-exchange map, asset totals
+├── conversation.json         payload metadata
+├── links.json · links.md     every URL, deduped, host-grouped
+├── messages.jsonl
+├── messages/
+│   ├── 0357-assistant-412932f8.md
+│   └── 3250-tool-60005ebf.md
+├── assets/                   images, diagrams, icons - one file per sha
+└── <exchange>/
+    ├── prompt.md
+    ├── answer.md             DOM → markdown
+    ├── answer.source.md      payload text, normalised
+    └── answer.html           the captured DOM
+```
+
+`answer.source.md` keeps the DSL. `answer.html` keeps what it rendered into.
+`thread.md` is what you read. Lose any one and you lose a different question.
+
+---
+
+## Example capture
+
+[`example/`](example/) is a complete, anonymised capture - two exchanges, both
+layers, zero identifiers.
+
+|                  |        |
+| ---------------- | -----: |
+| Exchanges        |      2 |
+| Messages         |      5 |
+| Files            |     51 |
+| Size             | 587 KB |
+| Identifiers left |      0 |
+
+It is the shortest honest demonstration of the output shape: `thread.md` for
+reading, `answer.source.md` for the DSL, `answer.html` for what it rendered
+into.
+
+---
+
+## How a capture works
+
+### Two drivers, one journal
+
+`capture` walks the thread in one of two ways, and both write the same journal,
+so `assemble` cannot tell them apart:
+
+| driver           | how a step happens                                                                                                                                                                                                                        | measured                 |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| `page` (default) | one eval starts a walker inside the page; it scrolls itself, waits its own quiet frames, extracts, and pushes each packet back over a `Runtime.addBinding` channel. Node writes the packet, then credits the page every `budget` packets. | 2,288 steps in **~80 s** |
+| `cdp`            | Node drives: a wheel, a quiescence wait and a harvest per step, each a round-trip.                                                                                                                                                        | same archive, **~330 s** |
+
+The page driver is faster because the cost of a step was never the protocol: a
+CDP round-trip measures 0.2 ms, while waiting for the page to be quiet after a
+wheel costs ~285 ms, because the virtualiser re-lays out a 19k-40k px turn at
+roughly 10 fps. Moving the loop into the page removes the round-trips and lets
+the walk pace itself against its own frames.
+
+### The two channels
+
+| direction         | mechanism                                    | measured                           |
+| ----------------- | -------------------------------------------- | ---------------------------------- |
+| Node → page       | `Runtime.evaluate`                           | 0.2 ms round-trip                  |
+| Node → page, once | `Page.addScriptToEvaluateOnNewDocument`      | installs before page scripts       |
+| page → Node, push | `Runtime.addBinding` → `bindingCalled` event | 1 ms to first event, ~13.8k msgs/s |
+| page → Node, bulk | one binding call carrying a large string     | 196 KB in 15 ms                    |
+
+A page cannot open its own websocket to Node: `ws://` is insecure content on an
+`https` origin and `127.0.0.1` is no exception - measured, both `127.0.0.1` and
+`localhost` fail before a frame is exchanged, even with the Private Network
+Access preflight answered. A service worker cannot help either: registration
+needs a same-origin script (a `blob:` URL is rejected), it has no DOM to scroll
+or measure, and it is not a server. The binding is the answer: the page calls a
+function Node installed, and it arrives as an event on the socket we already
+have.
+
+### Knobs, all optional
+
+| variable                                       | default          | effect                                                                        |
+| ---------------------------------------------- | ---------------- | ----------------------------------------------------------------------------- |
+| `SC_DRIVER`                                    | `page`           | `cdp` for the Node-driven walk                                                |
+| `SC_STEP`                                      | `0.4`            | viewport fraction per wheel step                                              |
+| `SC_IDLE_FRAMES`                               | `1`              | quiet frames required before a step is harvested                              |
+| `SC_IDLE_MS`                                   | `150`            | wall-clock ceiling on that wait; three quiet frames cost ~300 ms on this page |
+| `SC_HARVEST_EVERY`                             | `3` (cdp driver) | harvest floor when no DOM event arrives                                       |
+| `SC_BUDGET`                                    | `6`              | packets the page may push before Node credits it - the backpressure           |
+| `SC_RAIL` / `SC_RAIL_EVERY` / `SC_RAIL_MIN_MS` | on / 1 / 120     | overlay on, and how often it may be patched                                   |
+| `SC_MAX_STEPS`                                 | `2500`           | walk step cap                                                                 |
+
+### Assets: recorded, then numbered
+
+The page agent records every `<img>` and `<svg>` of a message - images first,
+then svgs - and the serialiser numbers them in the same order, emitting `⟦A:n⟧`
+where each one sat. `inlineAssets()` rewrites those markers to
+`![](assets/...)`, so the bytes live once on disk and the transcript keeps the
+placement. A node inside an `<a>` or `<button>` is chrome and is recorded but
+never inlined; a standalone glyph is content, whatever its size.
+
+---
+
+## Architecture
+
+<p align="center">
+  <img src="docs/architecture.svg" alt="A page-side walker pushing packets to Node over a runtime binding, with the rail painted in the page" width="900">
+</p>
+
+<details>
+<summary>Same graph as Mermaid (renders on GitHub)</summary>
+
+```mermaid
+flowchart LR
+  subgraph NODE["Node"]
+    D["scrape.mjs<br/>payload · capture · assemble"]
+    NC["NodeChatEngine<br/>binding listener · journal · credit"]
+    ST["ObservationStore<br/>append-only JSONL"]
+    NR["NodeRailEngine<br/>spine · ordinals · deltas"]
+    AS["assemble.mjs<br/>spine + journal → archive"]
+  end
+  subgraph PAGE["Chromium page"]
+    W["page walker<br/>scroll · idle · extract"]
+    AG["page/agent.js<br/>selectors · markdown · assets"]
+    BR["BrowserRailEngine<br/>canvas · marker · panel"]
+    DOM["thread DOM<br/>virtualised"]
+  end
+  D -- "Runtime.evaluate: start, credit" --> W
+  W -- "Runtime.bindingCalled: packets" --> NC
+  NC --> ST
+  ST --> AS
+  NC -- "changedRecords" --> NR
+  NR -- "epoch · base · revision · changes" --> BR
+  DOM --> W
+  W --> AG
+  DOM --> BR
+```
+
+</details>
+
+### Why it is shaped this way
+
+| Decision                         | Reason                                                         |
+| -------------------------------- | -------------------------------------------------------------- |
+| The walk lives in the page       | a step is layout-bound, not protocol-bound: 0.2 ms vs 285 ms   |
+| Packets push, never poll         | a binding costs one event per batch; a poll costs a round-trip |
+| Credit, not a free-running page  | the page cannot outrun the journal                             |
+| Two engines per side             | chat and rail have independent epochs and revision domains     |
+| Rail paints in the browser       | the page is one renderer thread; Node-side animation fights it |
+| Deltas, not full state           | a full rail push is 3,572 objects; a patch is a few ordinals   |
+| One owner per value              | every bug we hit was two writers on one property               |
+| Journal is append-only           | a torn write costs a line, not the archive                     |
+| `daemon.mjs` is only composition | no rendering logic to duplicate or drift                       |
+| Assets fetched in a bounded pool | the only genuinely parallel path (5.6× measured)               |
+
+---
+
+## Components
+
+| Engine       | File                    | Owns                                                                            | API                                                                                                           |
+| ------------ | ----------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Browser chat | `page/engines/chat.js`  | extraction adapter, readiness, change detection, one pending packet, the walker | `pull · ack · push · credit · waitCapture · idle · idleDrain · snapshot · navigate · subscribe · diagnostics` |
+| Browser rail | `page/engines/rail.js`  | viewport canvas, scroll geometry, marker, panel, input                          | `reset · patch · show · config · select · info · invalidate`                                                  |
+| Node chat    | `lib/engines/chat.mjs`  | binding listener, orchestration, event cursor, commit                           | `install · pushWalk · harvestInto · harvestOnce · idleDrain · flushAck`                                       |
+| Node rail    | `lib/engines/rail.mjs`  | spine, ordinal model, capture state, delivery                                   | `extendSpine · ingest · markQueued · setExpected · install · flush`                                           |
+| Journal      | `lib/engines/store.mjs` | persistence, revision merge, compaction                                         | `makeObservationStore · readJournal · absorbDetailed · subscribe · compact`                                   |
+
+Support:
+
+| Module                                                           | Role                                             |
+| ---------------------------------------------------------------- | ------------------------------------------------ |
+| `lib/cdp.mjs`                                                    | CDP over the global `WebSocket` (Node ≥ 22)      |
+| `lib/walk.mjs`                                                   | `primeTop`, `walkDown` - the Node-driven walk    |
+| `lib/scan.mjs`                                                   | character scanning; the toolkit has no regex     |
+| `lib/assemble.mjs`                                               | spine + journal → archive                        |
+| `lib/asset-store.mjs`                                            | fetch, dedupe by id and sha, SVG normalise       |
+| `lib/concurrency.mjs`                                            | bounded pool (`SC_ASSET_CONCURRENCY`, default 6) |
+| `lib/payload.mjs` · `exchanges.mjs` · `thread.mjs` · `links.mjs` | parsing, grouping, rendering, links              |
+
+---
+
+## Protocols
+
+### Chat - push, then credit
+
+```js
+{ kind: "packet",
+  wire: { epoch: "browser-installation-id", id: 17,
+          records: [{ key, msgId, role, text, html, assets, activity }],
+          events:  [{ seq: 42, type: "mutate" }],
+          cursor: 42 } }
+```
+
+The page diffs locally: it never receives a full key array, and it acks its own
+previous packet by passing `ackId` into the next `pull`. Node writes each packet
+to the journal and answers every `budget` packets with one `credit` eval, so a
+slow disk slows the page instead of growing a queue. A dropped credit costs a
+pause, not data.
+
+### Rail - reset once, then deltas
+
+```js
+// once per install
+{ epoch, revision: 0, bands: [...], stats: {...} }
+
+// afterwards
+{ epoch, base: 4, revision: 5, changes: [[12, 3], [87, 3]], stats: { captured: 2 } }
+```
+
+States: `0` hidden · `1` unseen · `2` queued · `3` captured.
+
+Green means **observed identity**. Not "the payload says it rendered".
+
+---
+
+## Commands
+
+| Command                                              | Effect                        |
+| ---------------------------------------------------- | ----------------------------- |
+| `status`                                             | engines, counts, journal size |
+| `watch on\|off`                                      | continuous capture            |
+| `harvest`                                            | one harvest and drain         |
+| `top`                                                | prime to the top              |
+| `capture`                                            | full walk                     |
+| `assemble`                                           | build the archive             |
+| `expect N`                                           | override expected turns       |
+| `hud on\|off`                                        | both overlays                 |
+| `rail on\|off\|sync\|refresh`                        | rail control                  |
+| `hud ids · chars · keys · deltas · badges · block N` | panel and bands               |
+| `events [N]`                                         | recent page events            |
+| `compact`                                            | collapse the journal          |
+| `abort` / `quit`                                     | clean stop                    |
 
 ---
 
@@ -52,27 +331,6 @@ that survives restarts.
 
 Captured against a **rendered** tab. A backgrounded tab reports `0×0` rects and
 yields blank frames.
-
----
-
-## Example capture
-
-[`example/`](example/) is a complete, anonymised capture - two exchanges, both
-layers, zero identifiers.
-
-|                  |        |
-| ---------------- | -----: |
-| Exchanges        |      2 |
-| Messages         |      5 |
-| Files            |     51 |
-| Size             | 587 KB |
-| Identifiers left |      0 |
-
-It is the shortest honest demonstration of the output shape: `thread.md` for
-reading, `answer.source.md` for the DSL, `answer.html` for what it rendered
-into.
-
-Screenshots, the demo GIF and the captured diagrams live in `docs/`.
 
 ---
 
@@ -116,219 +374,16 @@ names.
 
 ---
 
-## Architecture
-
-<p align="center">
-  <img src="docs/architecture.svg" alt="Node chat/rail engines and browser chat/rail engines over CDP" width="900">
-</p>
-
-<details>
-<summary>Same graph as Mermaid (renders on GitHub)</summary>
-
-```mermaid
-flowchart LR
-  subgraph NODE["Node"]
-    NC["NodeChatEngine<br/>orchestration · journal · deltas"]
-    ST["ObservationStore<br/>append-only JSONL"]
-    NR["NodeRailEngine<br/>spine · ordinals · patches"]
-    D["daemon.mjs<br/>composition + REPL"]
-  end
-  subgraph PAGE["Chromium page"]
-    BC["BrowserChatEngine<br/>extract · readiness · one packet"]
-    AG["page/agent.js<br/>DOM selectors · markdown · assets"]
-    BR["BrowserRailEngine<br/>canvas · marker · panel"]
-    DOM["thread DOM<br/>virtualised"]
-  end
-  BC -- "versioned observations" --> NC
-  NC -- "ACK" --> BC
-  NC --> ST
-  NC -- "changedRecords" --> NR
-  NR -- "epoch · base · revision · changes" --> BR
-  AG --> BC
-  DOM --> AG
-  DOM --> BR
-```
-
-</details>
-
-### Why it is shaped this way
-
-| Decision                         | Reason                                                         |
-| -------------------------------- | -------------------------------------------------------------- |
-| Two engines per side             | chat and rail have independent epochs and revision domains     |
-| Rail paints in the browser       | the page is one renderer thread; Node-side animation fights it |
-| Deltas, not full state           | a full rail push is 3,572 objects; a patch is a few ordinals   |
-| One owner per value              | every bug we hit was two writers on one property               |
-| Journal is append-only           | a torn write costs a line, not the archive                     |
-| `daemon.mjs` is only composition | no rendering logic to duplicate or drift                       |
-| Assets fetched in a bounded pool | the only genuinely parallel path (5.6× measured)               |
-
----
-
-## Components
-
-| Engine       | File                    | Owns                                                                | API                                                                                           |
-| ------------ | ----------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Browser chat | `page/engines/chat.js`  | extraction adapter, readiness, change detection, one pending packet | `pull · ack · waitCapture · idle · idleDrain · snapshot · navigate · subscribe · diagnostics` |
-| Browser rail | `page/engines/rail.js`  | viewport canvas, scroll geometry, marker, panel, input              | `reset · patch · show · config · select · info · invalidate`                                  |
-| Node chat    | `lib/engines/chat.mjs`  | orchestration, event cursor, commit                                 | `install · harvestInto · harvestOnce · idleDrain · flushAck`                                  |
-| Node rail    | `lib/engines/rail.mjs`  | spine, ordinal model, capture state, delivery                       | `extendSpine · ingest · markQueued · setExpected · install · flush`                           |
-| Journal      | `lib/engines/store.mjs` | persistence, revision merge, compaction                             | `makeObservationStore · readJournal · absorbDetailed · subscribe · compact`                   |
-
-Support:
-
-| Module                                                           | Role                                             |
-| ---------------------------------------------------------------- | ------------------------------------------------ |
-| `lib/cdp.mjs`                                                    | CDP over the global `WebSocket` (Node ≥ 22)      |
-| `lib/walk.mjs`                                                   | `primeTop`, `walkDown`                           |
-| `lib/assemble.mjs`                                               | spine + journal → archive                        |
-| `lib/asset-store.mjs`                                            | fetch, dedupe by id and sha, SVG normalise       |
-| `lib/concurrency.mjs`                                            | bounded pool (`SC_ASSET_CONCURRENCY`, default 6) |
-| `lib/payload.mjs` · `exchanges.mjs` · `thread.mjs` · `links.mjs` | parsing, grouping, rendering, links              |
-
----
-
-## Protocols
-
-### Chat - pull, then acknowledge
-
-```js
-{ epoch: "browser-installation-id", id: 17,
-  records: [{ key, msgId, role, text, html, assets, activity }],
-  events:  [{ seq: 42, type: "mutate" }],
-  cursor: 42 }
-```
-
-The browser diffs locally. It never receives a full key array. It holds one
-pending packet and replays until acknowledged. A dropped ack costs a retry, not
-data.
-
-### Rail - reset once, then deltas
-
-```js
-// once per install
-{ epoch, revision: 0, bands: [...], stats: {...} }
-
-// afterwards
-{ epoch, base: 4, revision: 5, changes: [[12, 3], [87, 3]], stats: { captured: 2 } }
-```
-
-States: `0` hidden · `1` unseen · `2` queued · `3` captured.
-
-Green means **observed identity**. Not "the payload says it rendered".
-
----
-
-## Quick start
-
-```bash
-# 1. browser already running with a debug port
-"Chromium" --remote-debugging-port=9222
-
-# 2. build the spine
-node scrape.mjs payload --url "https://chatgpt.com/c/<id>"
-
-# 3. drive it
-node daemon.mjs --url "https://chatgpt.com/c/<id>"
-scrape > capture
-scrape > rail sync
-scrape > assemble
-```
-
-Rules that prevent data loss:
-
-- one writer per tab and directory
-- reload the tab once when migrating from v97
-- `hud on` after any navigation or context reset
-
-### Two drivers, one journal
-
-`capture` walks the thread in one of two ways, and both write the same journal,
-so `assemble` cannot tell them apart:
-
-| driver           | how a step happens                                                                                                                                                                                                                        | measured                 |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
-| `page` (default) | one eval starts a walker inside the page; it scrolls itself, waits its own quiet frames, extracts, and pushes each packet back over a `Runtime.addBinding` channel. Node writes the packet, then credits the page every `budget` packets. | 2,288 steps in **~80 s** |
-| `cdp`            | Node drives: a wheel, a quiescence wait and a harvest per step, each a round-trip.                                                                                                                                                        | same archive, **~330 s** |
-
-The binding is the page → Node direction; `Runtime.evaluate` is the only Node →
-page direction. A page cannot open its own websocket to Node (`ws://` is
-insecure content on an `https` origin, and `127.0.0.1` is no exception), and a
-service worker cannot help: it needs a same-origin script and has no DOM.
-
-Knobs, all optional:
-
-| variable                                       | default          | effect                                                                                                                                |
-| ---------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `SC_DRIVER`                                    | `page`           | `cdp` for the Node-driven walk                                                                                                        |
-| `SC_STEP`                                      | `0.4`            | viewport fraction per wheel step                                                                                                      |
-| `SC_IDLE_FRAMES`                               | `1`              | quiet frames required before a step is harvested                                                                                      |
-| `SC_IDLE_MS`                                   | `150`            | wall-clock ceiling on that wait; this page runs at ~10 fps while it re-lays out a 19k-40k px turn, so three quiet frames cost ~300 ms |
-| `SC_HARVEST_EVERY`                             | `3` (cdp driver) | harvest floor when no DOM event arrives                                                                                               |
-| `SC_BUDGET`                                    | `6`              | packets the page may push before Node credits it - the backpressure                                                                   |
-| `SC_RAIL` / `SC_RAIL_EVERY` / `SC_RAIL_MIN_MS` | on / 1 / 120     | overlay on, and how often it may be patched                                                                                           |
-| `SC_MAX_STEPS`                                 | `2500`           | walk step cap                                                                                                                         |
-
-### Assets: recorded, then numbered
-
-The page agent records every `<img>` and `<svg>` of a message - images first,
-then svgs - and the serialiser numbers them in the same order, emitting `⟦A:n⟧`
-where each one sat. `inlineAssets()` rewrites those markers to
-`![](assets/...)`, so the bytes live once on disk and the transcript keeps the
-placement. A node inside an `<a>` or `<button>` is chrome and is recorded but
-never inlined; a standalone glyph is content, whatever its size.
-
----
-
-## Commands
-
-| Command                                              | Effect                        |
-| ---------------------------------------------------- | ----------------------------- |
-| `status`                                             | engines, counts, journal size |
-| `watch on\|off`                                      | continuous capture            |
-| `harvest`                                            | one harvest and drain         |
-| `top`                                                | prime to the top              |
-| `capture`                                            | full walk                     |
-| `assemble`                                           | build the archive             |
-| `expect N`                                           | override expected turns       |
-| `hud on\|off`                                        | both overlays                 |
-| `rail on\|off\|sync\|refresh`                        | rail control                  |
-| `hud ids · chars · keys · deltas · badges · block N` | panel and bands               |
-| `events [N]`                                         | recent page events            |
-| `compact`                                            | collapse the journal          |
-| `abort` / `quit`                                     | clean stop                    |
-
----
-
-## Archive layout
-
-```
-conversations/<conv-id>-<slug>/
-├── thread.md
-├── index.json
-├── conversation.json
-├── links.json · links.md
-├── messages.jsonl
-├── messages/
-│   ├── 0357-assistant-412932f8.md
-│   └── 3250-tool-60005ebf.md
-├── assets/
-└── <exchange>/
-    ├── answer.source.md
-    └── answer.html
-```
-
-`answer.source.md` keeps the DSL. `answer.html` keeps what it rendered into.
-`thread.md` is what you read.
-
-Lose any one and you lose a different question.
-
----
-
 ## Verification
 
 ```bash
-node --test tests/engines.test.mjs tests/production-agent.test.mjs
+# the browser suite spawns CHROMIUM (default: `chromium` on PATH)
+CHROMIUM="/Applications/Brave Browser Nightly.app/Contents/MacOS/Brave Browser Nightly" \
+  node --test tests/engines.test.mjs tests/production-agent.test.mjs
+
+# the archive checks itself against the journal
+node tools/no-regex.mjs        # the toolkit must contain no regular expression
+node tools/coverage.mjs        # payload prose → transcript coverage
 node rail-check.mjs --conv <id>
 ```
 
@@ -337,13 +392,15 @@ Current result on this machine:
 ```
 ✔ journal: revisions, assets, torn tail
 ✔ rail: exact identity, no false captured state
-✖ four engines (fixture): marker does not move in headless
+✔ four engines: ack replay, revision deltas, recovery
 ✔ production extraction: deltas, assets, waits, rail, remount
+4 tests, 4 pass, 0 fail
 ```
 
-The failure is a fixture gap, not a product one. The synthetic page repaints on
-rAF and the test reads too early. The live rail moves: `622 → 311 → 8 px`. It is
-left red on purpose.
+Two measurements back the design rather than the tests: a full walk is 2,288
+steps and produces the same bytes on either driver (`thread.md` hashes equal),
+and payload prose reaches the transcript at 99.6% - the residue is narration the
+DOM never renders as answer text.
 
 ---
 
@@ -351,6 +408,8 @@ left red on purpose.
 
 - **One renderer thread.** Concurrent evals pipeline, they do not parallelise.
   Measured: `1+1` ≈ 4.8 ms, `metrics()` ≈ 1.9 ms.
+- **The binding is one-way.** Page → Node pushes; Node → page is still an eval,
+  so a credit is a round-trip - once per six packets, not once per step.
 - **Turn-level HTML.** `answer.html` is per exchange, not per payload node.
 - **Inert classes.** No stylesheet is captured. `var(--color-surface-elevated)`
   does not resolve outside ChatGPT.
