@@ -2,7 +2,7 @@
 
 Every asset the top-level [README](../README.md) renders.
 
-Nothing here is a capture. Captures live in [`../example/`](../example/) — this
+Nothing here is a capture. Captures live in [`../example/`](../example/) - this
 folder is documentation: screenshots, the demo, the diagram, and the assets
 pulled out of a real thread.
 
@@ -12,7 +12,7 @@ pulled out of a real thread.
   <img src="demo.gif" alt="live capture: rail filling while the walk descends" width="880">
 </p>
 
-<p align="center"><em>The scraper walking a thread — the rail fills as the walk descends, the marker tracks scroll.</em></p>
+<p align="center"><em>The scraper walking a thread - the rail fills as the walk descends, the marker tracks scroll.</em></p>
 
 <p align="center">
   <img src="rail.png" alt="rail and panel over the thread" width="820">
@@ -26,15 +26,17 @@ pulled out of a real thread.
   <img src="rail-strip.png" alt="strip close-up" width="150">
 </p>
 
-<p align="center"><em>Left: the panel at 2× — counters, sync state, turn rows. Right: the strip at 3× — bands and the lens marker.</em></p>
+<p align="center"><em>Left: the panel at 2× - counters, sync state, turn rows. Right: the strip at 3× - bands and the lens marker.</em></p>
 
-| File               |   Size | Shows                                                  |
-| ------------------ | -----: | ------------------------------------------------------ |
-| `demo.gif`         | 1.9 MB | live capture — rail filling, marker tracking scroll    |
-| `rail.png`         | 268 KB | full viewport: rail and panel over the thread          |
-| `panel.png`        |  54 KB | panel close-up at 2× — counters, sync state, turn rows |
-| `rail-strip.png`   |  31 KB | strip close-up at 3× — bands and the lens marker       |
-| `architecture.svg` |   6 KB | the four-engine graph, hand-authored                   |
+| File               |      Size | Shows                                                               |
+| ------------------ | --------: | ------------------------------------------------------------------- |
+| `demo.gif`         |    3.1 MB | live capture - rail filling, marker tracking scroll (640 px, 6 fps) |
+| `demo.webp`        |    1.9 MB | the same take as animated WebP; GitHub shows only its first frame   |
+| `demo-hd.webp`     | see below | 1920 px at the source's ~30 fps - the sharp copy                    |
+| `rail.png`         |    268 KB | full viewport: rail and panel over the thread                       |
+| `panel.png`        |     54 KB | panel close-up at 2× - counters, sync state, turn rows              |
+| `rail-strip.png`   |     31 KB | strip close-up at 3× - bands and the lens marker                    |
+| `architecture.svg` |      7 KB | the page-driven graph: walker, binding, credit                      |
 
 ## Captured diagrams
 
@@ -76,8 +78,10 @@ the markdown instead of inlined as `data:` URIs.
 
 ## Captured icons
 
-UI icons from the same capture. They are chrome, not content — the store records
-them and lists them, but never inlines them into a message body.
+UI icons from the same capture. A node inside an `<a>` or `<button>` is chrome:
+the store records it and lists it, but never inlines it. A standalone glyph is
+content, whatever its size, and is numbered into the transcript as
+`![](assets/...)` like any other asset.
 
 <p align="center">
   <img src="svg/svg-01.svg" alt="svg-01.svg" width="30">
@@ -109,22 +113,23 @@ them and lists them, but never inlines them into a message body.
 | `svg-11.svg` | `icon-9cd99f12ae3a.svg` | 2335 B |
 | `svg-12.svg` | `svg-2393ad38f358.svg`  | 2301 B |
 
-Full machine-readable list: [`svg/manifest.json`](svg/manifest.json) — `icons`
+Full machine-readable list: [`svg/manifest.json`](svg/manifest.json) - `icons`
 and `charts` arrays, each entry carrying `file`, `source` and `bytes`.
 
 ## Regenerating
 
 ```bash
-# screenshots — needs a RENDERED tab; a backgrounded tab reports 0×0 and yields a blank frame
+# screenshots - needs a RENDERED tab; a backgrounded tab reports 0×0 and yields a blank frame
 node hud-shot.mjs --conv <id>
 node rail-check.mjs --conv <id>          # 5 gates: proves the rail is actually mounted
 
-# the demo GIF
-#   1. record ~11 s of Page.screencastFrame into docs/demo-frames/
-#   2. keep every 5th frame  -> ~8 fps
-#   3. ffmpeg -framerate 8 -i t%04d.jpg \
-#        -vf "scale=640:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64[p];[b][p]paletteuse" \
-#        -loop 0 demo.gif
+# the demo, from a .mov take
+#   640 px / 6 fps / 56 colours is the size knee: 880 px / 10 fps / 96 colours measured 8.6 MB
+ffmpeg -y -i take.mov \
+  -vf "fps=6,scale=640:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=56:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4" \
+  -loop 0 demo.gif
+# the WebP copy: ffmpeg's webp encoder is unreliable here, so convert the finished GIF
+gif2webp -lossy -q 75 -m 4 demo.gif -o demo.webp
 
 # the diagrams and icons
 node scrape.mjs assemble --url "<thread url>"
@@ -134,11 +139,12 @@ cp conversations/<slug>/assets/*.svg docs/svg/
 ## Rules
 
 - A screenshot must come from a rendered tab. Activate it with
-  `Emulation.setFocusEmulationEnabled` + `Page.setWebLifecycleState("active")` —
+  `Emulation.setFocusEmulationEnabled` + `Page.setWebLifecycleState("active")` -
   never `Page.bringToFront`.
-- `demo.gif` stays under ~2 MB. Overshoot is fixed by re-sampling frames, not
-  re-recording.
+- `demo.gif` stays near ~3 MB; `demo.webp` / `demo-hd.webp` carry the sharper
+  copies and are stored with Git LFS. Overshoot is fixed by re-encoding from the
+  finished GIF, not re-recording.
 - Diagrams and icons belong here, never in `example/`.
-- Editing `page/engines/*.js` requires a **daemon restart**, not just `hud on` —
+- Editing `page/engines/*.js` requires a **daemon restart**, not just `hud on` -
   `lib/engines/rail.mjs` reads the file at import time, so a running daemon
   re-injects the old source.

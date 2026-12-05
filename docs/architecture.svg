@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 620" width="980" height="620" role="img" aria-labelledby="t d">
-	<title id="t">Four-engine capture architecture</title>
-	<desc id="d">Node chat and rail engines exchange versioned observations and ordinal deltas with browser chat and
-		rail engines over one CDP WebSocket.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 600" width="980" height="600" role="img" aria-labelledby="t d">
+	<title id="t">Page-driven capture architecture</title>
+	<desc id="d">A walker installed in the Chromium page scrolls, waits and extracts, pushing packets to
+		Node over a Runtime binding. Node answers with credit, writes the append-only journal, and the
+		assembler turns journal plus payload into the archive. The rail is painted in the page.</desc>
 
 	<defs>
 		<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
@@ -104,105 +105,87 @@
 		</style>
 	</defs>
 
-	<rect class="bg" width="980" height="620" />
+	<rect class="bg" width="980" height="600" />
 
 	<!-- zones -->
-	<rect class="zone" x="24" y="52" width="392" height="470" rx="14" />
+	<rect class="zone" x="24" y="52" width="392" height="478" rx="14" />
 	<text class="zoneT" x="44" y="78">NODE</text>
-	<rect class="zone" x="564" y="52" width="392" height="470" rx="14" />
+	<rect class="zone" x="564" y="52" width="392" height="478" rx="14" />
 	<text class="zoneT" x="584" y="78">CHROMIUM PAGE</text>
 
-	<!-- CDP bus -->
-	<rect class="box" x="432" y="240" width="116" height="96" rx="12" fill="#0b0f14" />
-	<text class="t" x="490" y="278" text-anchor="middle">CDP</text>
-	<text class="s" x="490" y="296" text-anchor="middle">WebSocket</text>
-	<text class="why" x="490" y="316" text-anchor="middle">one socket</text>
+	<!-- the two channels -->
+	<path class="edgeB" d="M416 133 L564 133" />
+	<text class="lblB" x="490" y="120" text-anchor="middle">Runtime.evaluate</text>
+	<text class="why" x="490" y="150" text-anchor="middle">start · credit · 0.2 ms</text>
+
+	<path class="edgeG" d="M564 317 L416 317" />
+	<text class="lblG" x="490" y="304" text-anchor="middle">Runtime.bindingCalled</text>
+	<text class="why" x="490" y="334" text-anchor="middle">packets · ~13.8k msg/s</text>
 
 	<!-- NODE boxes -->
 	<g>
-		<rect class="box node" x="48" y="104" width="344" height="86" />
-		<text class="t" x="68" y="132">NodeChatEngine</text>
-		<text class="s" x="68" y="152">lib/engines/chat.mjs</text>
-		<text class="s" x="68" y="170">orchestration · cursor · commit</text>
+		<rect class="box node" x="48" y="100" width="344" height="74" />
+		<text class="t" x="68" y="126">scrape.mjs</text>
+		<text class="s" x="68" y="146">payload · capture · assemble</text>
 
-		<rect class="box node" x="48" y="212" width="344" height="86" />
-		<text class="t" x="68" y="240">ObservationStore</text>
-		<text class="s" x="68" y="260">lib/engines/store.mjs</text>
-		<text class="s" x="68" y="278">append-only journal · compact</text>
+		<rect class="box node" x="48" y="190" width="344" height="74" />
+		<text class="t" x="68" y="216">NodeChatEngine</text>
+		<text class="s" x="68" y="236">binding listener · credit · absorbDetailed</text>
 
-		<rect class="box node" x="48" y="320" width="344" height="86" />
-		<text class="t" x="68" y="348">NodeRailEngine</text>
-		<text class="s" x="68" y="368">lib/engines/rail.mjs</text>
-		<text class="s" x="68" y="386">spine · ordinals · patches</text>
+		<rect class="box node" x="48" y="280" width="344" height="74" />
+		<text class="t" x="68" y="306">ObservationStore</text>
+		<text class="s" x="68" y="326">append-only journal · compact</text>
 
-		<rect class="box node" x="48" y="428" width="344" height="72" />
-		<text class="t" x="68" y="456">daemon.mjs</text>
-		<text class="s" x="68" y="474">composition + REPL only</text>
-		<text class="why" x="68" y="490">no rendering logic lives here</text>
+		<rect class="box node" x="48" y="370" width="344" height="74" />
+		<text class="t" x="68" y="396">assemble.mjs</text>
+		<text class="s" x="68" y="416">spine + journal → archive</text>
+
+		<rect class="box node" x="48" y="460" width="344" height="62" />
+		<text class="t" x="68" y="486">NodeRailEngine</text>
+		<text class="s" x="68" y="506">spine · ordinals · deltas</text>
 	</g>
 
-	<!-- BROWSER boxes -->
+	<!-- PAGE boxes -->
 	<g>
-		<rect class="box browser" x="588" y="104" width="344" height="86" />
-		<text class="t" x="608" y="132">BrowserChatEngine</text>
-		<text class="s" x="608" y="152">page/engines/chat.js</text>
-		<text class="s" x="608" y="170">extract · readiness · one packet</text>
+		<rect class="box browser" x="588" y="100" width="344" height="74" />
+		<text class="t" x="608" y="126">page walker</text>
+		<text class="s" x="608" y="146">scroll · idle frames · extract · push</text>
 
-		<rect class="box browser" x="588" y="212" width="344" height="86" />
-		<text class="t" x="608" y="240">page/agent.js</text>
-		<text class="s" x="608" y="260">v98 extraction facade</text>
-		<text class="s" x="608" y="278">DOM selectors · markdown · assets</text>
+		<rect class="box browser" x="588" y="190" width="344" height="74" />
+		<text class="t" x="608" y="216">page/agent.js</text>
+		<text class="s" x="608" y="236">selectors · markdown · ⟦A:n⟧ assets</text>
 
-		<rect class="box browser" x="588" y="320" width="344" height="86" />
-		<text class="t" x="608" y="348">BrowserRailEngine</text>
-		<text class="s" x="608" y="368">page/engines/rail.js</text>
-		<text class="s" x="608" y="386">canvas · marker · panel · input</text>
+		<rect class="box browser" x="588" y="280" width="344" height="74" />
+		<text class="t" x="608" y="306">thread DOM</text>
+		<text class="s" x="608" y="326">.thread-scroll-container</text>
 
-		<rect class="box browser" x="588" y="428" width="344" height="72" />
-		<text class="t" x="608" y="456">thread DOM</text>
-		<text class="s" x="608" y="474">.thread-scroll-container</text>
-		<text class="why" x="608" y="490">virtualised: nodes mount and unmount</text>
+		<rect class="box browser" x="588" y="370" width="344" height="74" />
+		<text class="t" x="608" y="396">BrowserRailEngine</text>
+		<text class="s" x="608" y="416">canvas · marker · panel · input</text>
+
+		<rect class="box browser" x="588" y="460" width="344" height="62" />
+		<text class="t" x="608" y="486">BrowserChatEngine</text>
+		<text class="s" x="608" y="506">one packet · epoch · cursor</text>
 	</g>
 
-	<!-- edges: node side -->
-	<path class="edgeG" d="M220 190 L220 212" />
-	<text class="lblG" x="232" y="205">commit</text>
+	<!-- node chain -->
+	<path class="edge" d="M220 174 L220 190" />
+	<path class="edge" d="M220 264 L220 280" />
+	<path class="edge" d="M220 354 L220 370" />
+	<text class="lbl" x="232" y="368">changedRecords</text>
 
-	<path class="edgeG" d="M220 298 L220 320" />
-	<text class="lblG" x="232" y="313">changedRecords</text>
-
-	<path class="edge" d="M120 428 L120 406" />
-	<text class="lbl" x="132" y="421">wires</text>
-
-	<!-- edges: browser side -->
-	<path class="edgeB" d="M760 190 L760 212" />
-	<text class="lblB" x="772" y="205">reads DOM</text>
-
-	<path class="edge" d="M700 190 C 700 300, 700 300, 700 320" stroke-opacity="0" />
-	<path class="edgeB" d="M700 298 L700 320" />
-	<text class="lblB" x="712" y="313">subscribe</text>
-
-	<path class="edgeB" d="M880 428 L880 406" />
-	<text class="lblB" x="892" y="421">scroll · resize</text>
-
-	<!-- cross edges through CDP -->
-	<path class="edgeG" d="M392 140 C 470 140, 500 200, 500 240" />
-	<text class="lblG" x="404" y="150">observations</text>
-
-	<path class="edge" d="M500 336 C 500 380, 470 400, 392 400" />
-	<text class="lbl" x="404" y="392">ACK</text>
-
-	<path class="edge" d="M392 360 C 430 360, 452 340, 452 336" stroke-opacity="0" />
-	<path class="edge" d="M392 352 C 440 352, 470 340, 486 336" />
-	<text class="lbl" x="404" y="344">deltas</text>
-
-	<path class="edgeB" d="M588 360 C 540 360, 512 348, 500 340" />
+	<!-- page chain -->
+	<path class="edgeB" d="M760 174 L760 190" />
+	<path class="edgeB" d="M760 264 L760 280" />
+	<text class="lblB" x="772" y="278">reads DOM</text>
+	<path class="edgeB" d="M880 460 L880 444" />
+	<text class="lblB" x="892" y="456">scroll</text>
 
 	<!-- footer -->
-	<text class="why" x="24" y="560">Why two engines per side: chat and rail have independent epochs and revision
-		domains.</text>
-	<text class="why" x="24" y="580">A committed harvest schedules a rail flush with setImmediate - paint never blocks
-		capture.</text>
-	<text class="why" x="24" y="600">No periodic position polling: the rail reads local geometry and Node sends only
-		deltas.</text>
+	<text class="why" x="24" y="558">Why the walk lives in the page: a step is layout-bound, not protocol-bound - a CDP
+		round-trip is 0.2 ms, while three quiet frames cost ~285 ms.</text>
+	<text class="why" x="24" y="576">Credit is the only backpressure: the page pushes six packets, then waits, so it can
+		never outrun the journal.</text>
+	<text class="why" x="24" y="594">Assets are numbered in the DOM, not inlined: ⟦A:n⟧ becomes ![](assets/...) at
+		assembly, so bytes live once.</text>
 </svg>
