@@ -1,0 +1,27 @@
+<svg preserveAspectRatio="xMidYMid meet" height="302"
+	font-family="-apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;"
+	font-weight="400" data-d-component="svg" fill="currentColor" style="color:rgb(13, 13, 13)" viewBox="0 0 340 302"
+	width="340" xmlns="http://www.w3.org/2000/svg">
+	<rect x="38" y="5" width="264" height="40" rx="7" fill="#64748b" fill-opacity=".08" stroke="#64748b"
+		stroke-opacity=".6" /><text x="170" y="30" fill="currentColor" font-size="12" font-weight="500"
+		text-anchor="middle">Cryptography security fears</text>
+	<path d="M170 45 v14 m-4 -5 l4 5 4 -5" fill="none" stroke="currentColor" opacity=".5" stroke-width="1.4" />
+	<rect x="38" y="63" width="264" height="40" rx="7" fill="#64748b" fill-opacity=".08" stroke="#64748b"
+		stroke-opacity=".6" /><text x="170" y="88" fill="currentColor" font-size="12" font-weight="500"
+		text-anchor="middle">Investors sell Bitcoin</text>
+	<path d="M170 103 v14 m-4 -5 l4 5 4 -5" fill="none" stroke="currentColor" opacity=".5" stroke-width="1.4" />
+	<rect x="38" y="121" width="264" height="40" rx="7" fill="#dc2626" fill-opacity=".08" stroke="#dc2626"
+		stroke-opacity=".6" /><text x="170" y="146" fill="currentColor" font-size="12" font-weight="500"
+		text-anchor="middle">Collateral values collapse</text>
+	<path d="M170 161 v14 m-4 -5 l4 5 4 -5" fill="none" stroke="currentColor" opacity=".5" stroke-width="1.4" />
+	<rect x="38" y="179" width="264" height="40" rx="7" fill="#dc2626" fill-opacity=".08" stroke="#dc2626"
+		stroke-opacity=".6" /><text x="170" y="204" fill="currentColor" font-size="12" font-weight="500"
+		text-anchor="middle">Margin calls and forced selling</text>
+	<path d="M170 219 v14 m-4 -5 l4 5 4 -5" fill="none" stroke="currentColor" opacity=".5" stroke-width="1.4" />
+	<rect x="38" y="237" width="264" height="40" rx="7" fill="#dc2626" fill-opacity=".08" stroke="#dc2626"
+		stroke-opacity=".6" /><text x="170" y="262" fill="currentColor" font-size="12" font-weight="500"
+		text-anchor="middle">Further downward price pressure</text>
+	<path d="M302 257 H325 V83 H305" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3" />
+	<path d="M310 79 L305 83 L310 87" stroke="#dc2626" stroke-width="1.5" fill="none" /><text x="170" y="299"
+		fill="currentColor" font-size="10" opacity=".65" text-anchor="middle">Self-reinforcing deleveraging cycle</text>
+</svg>

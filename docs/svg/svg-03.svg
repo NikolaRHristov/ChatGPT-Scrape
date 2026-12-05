@@ -1,0 +1,47 @@
+<svg preserveAspectRatio="xMidYMid meet" height="359"
+	font-family="-apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;"
+	font-weight="400" data-d-component="svg" fill="currentColor" style="color:rgb(13, 13, 13)" viewBox="0 0 350 359"
+	width="350" xmlns="http://www.w3.org/2000/svg">
+	<rect x="4" y="4" width="342" height="135" rx="8" fill="#c17d42" fill-opacity=".06" stroke="#c17d42"
+		stroke-opacity=".7" /><text x="16" y="23" font-size="11" font-weight="600" fill="currentColor">NATIVE RUST
+		BINARY</text>
+	<rect x="15" y="35" width="150" height="67" rx="5" fill="#c17d42" fill-opacity=".12" stroke="#c17d42"
+		stroke-opacity=".5" /><text x="90" y="53" font-size="12" font-weight="600" text-anchor="middle"
+		fill="currentColor">Chat Engine</text><text x="90" y="73" font-size="10" text-anchor="middle"
+		fill="currentColor">Persistence</text><text x="90" y="88" font-size="10" text-anchor="middle"
+		fill="currentColor">Extraction processing</text>
+	<rect x="185" y="35" width="150" height="67" rx="5" fill="#c17d42" fill-opacity=".12" stroke="#c17d42"
+		stroke-opacity=".5" /><text x="260" y="53" font-size="12" font-weight="600" text-anchor="middle"
+		fill="currentColor">Rail Engine</text><text x="260" y="73" font-size="10" text-anchor="middle"
+		fill="currentColor">State authority</text><text x="260" y="88" font-size="10" text-anchor="middle"
+		fill="currentColor">Binary deltas</text>
+	<rect x="15" y="111" width="320" height="20" rx="4" fill="#c17d42" fill-opacity=".17" /><text x="175" y="125"
+		font-size="10" text-anchor="middle" fill="currentColor">Tokio · Binary protocol · Native filesystem</text>
+	<path d="M92 139 V235 M87 228 L92 235 L97 228 M111 235 V139 M106 146 L111 139 L116 146" stroke="#26966c"
+		stroke-width="2" fill="none" />
+	<path d="M270 139 V235 M265 228 L270 235 L275 228" stroke="#7890ad" stroke-dasharray="4 3" stroke-width="1.5"
+		fill="none" />
+	<rect x="14" y="158" width="177" height="57" rx="6" fill="#26966c" fill-opacity=".09" stroke="#26966c"
+		stroke-opacity=".6" /><text x="102.5" y="175" font-size="11" text-anchor="middle" fill="currentColor"
+		font-weight="600">Binary WebSocket</text><text x="102.5" y="190" font-size="10" text-anchor="middle"
+		fill="currentColor">127.0.0.1</text><text x="102.5" y="204" font-size="9" text-anchor="middle"
+		fill="currentColor">Continuous data plane</text>
+	<rect x="208" y="158" width="127" height="57" rx="6" fill="#7890ad" fill-opacity=".09" stroke="#7890ad"
+		stroke-opacity=".6" /><text x="271.5" y="175" font-size="11" text-anchor="middle" fill="currentColor"
+		font-weight="600">CDP</text><text x="271.5" y="190" font-size="10" text-anchor="middle"
+		fill="currentColor">Bootstrap / control</text><text x="271.5" y="204" font-size="9" text-anchor="middle"
+		fill="currentColor">Occasional commands</text>
+	<rect x="4" y="235" width="342" height="120" rx="8" fill="#26966c" fill-opacity=".05" stroke="#26966c"
+		stroke-opacity=".6" /><text x="16" y="254" font-size="11" font-weight="600" fill="currentColor">CHROMIUM</text>
+	<rect x="15" y="265" width="150" height="65" rx="6" fill="#26966c" fill-opacity=".1" stroke="#26966c"
+		stroke-opacity=".5" /><text x="90" y="283" font-size="12" font-weight="600" fill="currentColor"
+		text-anchor="middle">Chat Engine</text><text x="90" y="301" font-size="10" fill="currentColor"
+		text-anchor="middle">JS · DOM observers</text><text x="90" y="316" font-size="10" fill="currentColor"
+		text-anchor="middle">Optional WASM transforms</text>
+	<rect x="185" y="265" width="150" height="65" rx="6" fill="#26966c" fill-opacity=".1" stroke="#26966c"
+		stroke-opacity=".5" /><text x="260" y="283" font-size="12" font-weight="600" fill="currentColor"
+		text-anchor="middle">Rail Engine</text><text x="260" y="301" font-size="10" fill="currentColor"
+		text-anchor="middle">JS · CSS · Canvas</text><text x="260" y="316" font-size="10" fill="currentColor"
+		text-anchor="middle">Optional WASM state</text><text x="175" y="346" font-size="10" fill="currentColor"
+		text-anchor="middle">Independent browser-local rendering</text>
+</svg>

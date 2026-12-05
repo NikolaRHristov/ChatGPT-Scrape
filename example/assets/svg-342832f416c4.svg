@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="xMidYMid meet" height="134"
+	font-family="-apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;"
+	font-weight="400" data-d-component="svg" fill="currentColor" style="color:rgb(13, 13, 13)" viewBox="0 0 340 134"
+	width="340" xmlns="http://www.w3.org/2000/svg"><text x="5" y="12" font-size="11" fill="currentColor">Historical
+		peak</text>
+	<rect x="5" y="18" width="277.2" height="18" rx="3" fill="#64748b" /><text x="289.2" y="31" text-anchor="end"
+		fill="white" font-size="10" font-weight="500">$126,000</text><text x="5" y="56" font-size="11"
+		fill="currentColor">Reference price</text>
+	<rect x="5" y="62" width="92.9632" height="18" rx="3" fill="#64748b" /><text x="104.9632" y="75" text-anchor="start"
+		fill="currentColor" font-size="10" font-weight="500">$42,256</text><text x="5" y="100" font-size="11"
+		fill="currentColor">Your scenario</text>
+	<rect x="5" y="106" width="66" height="18" rx="3" fill="#dc2626" /><text x="78" y="119" text-anchor="start"
+		fill="currentColor" font-size="10" font-weight="500">$30,000</text>
+</svg>

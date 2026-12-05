@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="xMidYMid meet" aria-hidden="true" class="text-file-document shrink-0" height="24"
+	viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg" fill="rgb(0, 0, 0)" stroke="none"
+	stroke-width="1px" stroke-linecap="butt" stroke-linejoin="miter" fill-opacity="1" stroke-opacity="1" opacity="1"
+	color="rgb(2, 133, 255)">
+	<path
+		d="M9.99375 11.25c0.4125 0 0.75 0.3375 0.75 0.75 0 0.4125-0.3375 0.75-0.75 0.75h-1.9875c-0.4125 0-0.75-0.3375-0.75-0.75 0-0.4125 0.3375-0.75 0.75-0.75h1.9875z"
+		fill="rgb(2, 133, 255)" stroke="none" stroke-width="1px" stroke-linecap="butt" stroke-linejoin="miter"
+		fill-opacity="1" stroke-opacity="1" opacity="1" color="rgb(2, 133, 255)"></path>
+	<path
+		d="M9 7.25625c0.4125 0 0.75 0.3375 0.75 0.75 0 0.4125-0.3375 0.75-0.75 0.75h-0.99375c-0.4125 0-0.75-0.3375-0.75-0.75 0-0.4125 0.3375-0.75 0.75-0.75h0.99375z"
+		fill="rgb(2, 133, 255)" stroke="none" stroke-width="1px" stroke-linecap="butt" stroke-linejoin="miter"
+		fill-opacity="1" stroke-opacity="1" opacity="1" color="rgb(2, 133, 255)"></path>
+	<path
+		d="M15.99375 7.25625c0.4125 0 0.75 0.3375 0.75 0.75 0 0.4125-0.3375 0.75-0.75 0.75h-3.99375c-0.4125 0-0.75-0.3375-0.75-0.75 0-0.4125 0.3375-0.75 0.75-0.75h3.99375z"
+		fill="rgb(2, 133, 255)" stroke="none" stroke-width="1px" stroke-linecap="butt" stroke-linejoin="miter"
+		fill-opacity="1" stroke-opacity="1" opacity="1" color="rgb(2, 133, 255)"></path>
+	<path
+		d="M16.8 3.24375c2.08125 0 3.95625 1.51875 3.95625 3.58125v5.90625c0 0.99375-0.39375 1.95-1.10625 2.6625l-4.25625 4.25625c-0.7125 0.7125-1.66875 1.10625-2.6625 1.10625-1.8375 0-3.69375 0-5.53125 0-2.08125 0-3.95625-1.51875-3.95625-3.58125v-10.35c0-2.0625 1.875-3.58125 3.95625-3.58125h9.6zM7.2 4.74375c-1.44375 0-2.45625 1.0125-2.45625 2.08125v10.35c0 1.06875 1.0125 2.08125 2.45625 2.08125 1.6875 0 3.375 0 5.04375 0v-4.25625c0-1.51875 1.2375-2.75625 2.75625-2.75625h4.25625v-5.41875c0-1.06875-1.0125-2.08125-2.45625-2.08125h-9.6zM15 13.74375c-0.69375 0-1.25625 0.5625-1.25625 1.25625v4.0125c0.225-0.1125 0.4125-0.24375 0.58125-0.4125l4.275-4.275c0.16875-0.16875 0.3-0.35625 0.4125-0.58125h-4.0125z"
+		fill-rule="evenodd" clip-rule="evenodd" fill="rgb(2, 133, 255)" stroke="none" stroke-width="1px"
+		stroke-linecap="butt" stroke-linejoin="miter" fill-opacity="1" stroke-opacity="1" opacity="1"
+		color="rgb(2, 133, 255)"></path>
+</svg>

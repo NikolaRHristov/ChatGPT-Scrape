@@ -1,0 +1,40 @@
+<svg preserveAspectRatio="xMidYMid meet" height="315"
+	font-family="-apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;"
+	font-weight="400" data-d-component="svg" fill="currentColor" style="color:rgb(13, 13, 13)" viewBox="0 0 350 315"
+	width="350" xmlns="http://www.w3.org/2000/svg">
+	<rect x="4" y="4" width="342" height="116" rx="8" fill="#6489af" fill-opacity=".06" stroke="#6489af"
+		stroke-opacity=".6" /><text x="16" y="23" font-size="11" font-weight="600" fill="currentColor">NODE.JS</text>
+	<rect x="15" y="35" width="144" height="70" rx="6" fill="#6489af" fill-opacity=".12" stroke="#6489af"
+		stroke-opacity=".7" /><text x="87" y="53" font-size="12" font-weight="600" fill="currentColor"
+		text-anchor="middle">Chat Engine</text><text x="87" y="73" font-size="10" fill="currentColor"
+		text-anchor="middle">Capture · Persistence</text><text x="87" y="88" font-size="10" fill="currentColor"
+		text-anchor="middle">Observation revisions</text>
+	<rect x="191" y="35" width="144" height="70" rx="6" fill="#6489af" fill-opacity=".12" stroke="#6489af"
+		stroke-opacity=".7" /><text x="263" y="53" font-size="12" font-weight="600" fill="currentColor"
+		text-anchor="middle">Rail Engine</text><text x="263" y="73" font-size="10" fill="currentColor"
+		text-anchor="middle">Spine · Band states</text><text x="263" y="88" font-size="10" fill="currentColor"
+		text-anchor="middle">Ordinal deltas</text>
+	<path d="M159 69 H191 M185 65 L191 69 L185 73" fill="none" stroke="#6489af" stroke-width="1.5" />
+	<rect x="4" y="137" width="342" height="40" rx="5" fill="#888888" fill-opacity=".07" stroke="#888888"
+		stroke-dasharray="4 3" /><text x="175" y="154" text-anchor="middle" fill="currentColor" font-size="11"
+		font-weight="600">Persistent CDP transport</text><text x="175" y="168" text-anchor="middle" fill="currentColor"
+		font-size="9">Independent APIs · Epochs · Acknowledgements</text>
+	<path d="M77 209 V120 M73 126 L77 120 L81 126 M97 120 V209 M93 203 L97 209 L101 203" fill="none" stroke="#6489af"
+		stroke-width="1.6" />
+	<path d="M263 120 V209 M259 203 L263 209 L267 203" fill="none" stroke="#26966c" stroke-width="1.6" />
+	<rect x="4" y="195" width="342" height="116" rx="8" fill="#26966c" fill-opacity=".06" stroke="#26966c"
+		stroke-opacity=".6" />
+	<rect x="15" y="210" width="144" height="70" rx="6" fill="#26966c" fill-opacity=".10" stroke="#26966c"
+		stroke-opacity=".6" /><text x="87" y="230" font-size="12" font-weight="600" fill="currentColor"
+		text-anchor="middle">Chat Engine</text><text x="87" y="248" font-size="10" fill="currentColor"
+		text-anchor="middle">Extraction · Readiness</text><text x="87" y="263" font-size="10" fill="currentColor"
+		text-anchor="middle">Live observations</text>
+	<rect x="191" y="210" width="144" height="70" rx="6" fill="#26966c" fill-opacity=".10" stroke="#26966c"
+		stroke-opacity=".6" /><text x="263" y="230" font-size="12" font-weight="600" fill="currentColor"
+		text-anchor="middle">Rail Engine</text><text x="263" y="248" font-size="10" fill="currentColor"
+		text-anchor="middle">Canvas · CSS marker</text><text x="263" y="263" font-size="10" fill="currentColor"
+		text-anchor="middle">Local scroll geometry</text>
+	<path d="M191 244 H159 M165 240 L159 244 L165 248" fill="none" stroke="#26966c" stroke-width="1.5" /><text x="16"
+		y="299" font-size="11" font-weight="600" fill="currentColor">CHROMIUM</text><text x="334" y="299" font-size="10"
+		text-anchor="end" fill="#26966c">Local rendering</text>
+</svg>

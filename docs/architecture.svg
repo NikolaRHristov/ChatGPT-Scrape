@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 620" width="980" height="620" role="img" aria-labelledby="t d">
+	<title id="t">Four-engine capture architecture</title>
+	<desc id="d">Node chat and rail engines exchange versioned observations and ordinal deltas with browser chat and
+		rail engines over one CDP WebSocket.</desc>
+
+	<defs>
+		<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+			orient="auto-start-reverse">
+			<path d="M0 0 L10 5 L0 10 z" fill="#7c8ba1" />
+		</marker>
+		<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+			orient="auto-start-reverse">
+			<path d="M0 0 L10 5 L0 10 z" fill="#3fb950" />
+		</marker>
+		<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+			orient="auto-start-reverse">
+			<path d="M0 0 L10 5 L0 10 z" fill="#58a6ff" />
+		</marker>
+		<style>
+			.bg {
+				fill: #0d1117
+			}
+
+			.zone {
+				fill: #11161d;
+				stroke: #21262d;
+				stroke-width: 1
+			}
+
+			.zoneT {
+				fill: #8b949e;
+				font: 600 12px ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+				letter-spacing: .14em
+			}
+
+			.box {
+				fill: #161b22;
+				stroke: #30363d;
+				stroke-width: 1;
+				rx: 10
+			}
+
+			.node {
+				stroke: #3fb950;
+				stroke-opacity: .55
+			}
+
+			.browser {
+				stroke: #58a6ff;
+				stroke-opacity: .55
+			}
+
+			.t {
+				fill: #e6edf3;
+				font: 600 14px ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif
+			}
+
+			.s {
+				fill: #8b949e;
+				font: 11.5px ui-monospace, SFMono-Regular, Menlo, monospace
+			}
+
+			.why {
+				fill: #6e7681;
+				font: 11px ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+				font-style: italic
+			}
+
+			.edge {
+				stroke: #7c8ba1;
+				stroke-width: 1.6;
+				fill: none;
+				marker-end: url(#a)
+			}
+
+			.edgeG {
+				stroke: #3fb950;
+				stroke-width: 1.8;
+				fill: none;
+				marker-end: url(#ag)
+			}
+
+			.edgeB {
+				stroke: #58a6ff;
+				stroke-width: 1.8;
+				fill: none;
+				marker-end: url(#ab)
+			}
+
+			.lbl {
+				fill: #c9d1d9;
+				font: 11.5px ui-monospace, SFMono-Regular, Menlo, monospace
+			}
+
+			.lblG {
+				fill: #3fb950;
+				font: 11.5px ui-monospace, SFMono-Regular, Menlo, monospace
+			}
+
+			.lblB {
+				fill: #58a6ff;
+				font: 11.5px ui-monospace, SFMono-Regular, Menlo, monospace
+			}
+		</style>
+	</defs>
+
+	<rect class="bg" width="980" height="620" />
+
+	<!-- zones -->
+	<rect class="zone" x="24" y="52" width="392" height="470" rx="14" />
+	<text class="zoneT" x="44" y="78">NODE</text>
+	<rect class="zone" x="564" y="52" width="392" height="470" rx="14" />
+	<text class="zoneT" x="584" y="78">CHROMIUM PAGE</text>
+
+	<!-- CDP bus -->
+	<rect class="box" x="432" y="240" width="116" height="96" rx="12" fill="#0b0f14" />
+	<text class="t" x="490" y="278" text-anchor="middle">CDP</text>
+	<text class="s" x="490" y="296" text-anchor="middle">WebSocket</text>
+	<text class="why" x="490" y="316" text-anchor="middle">one socket</text>
+
+	<!-- NODE boxes -->
+	<g>
+		<rect class="box node" x="48" y="104" width="344" height="86" />
+		<text class="t" x="68" y="132">NodeChatEngine</text>
+		<text class="s" x="68" y="152">lib/engines/chat.mjs</text>
+		<text class="s" x="68" y="170">orchestration · cursor · commit</text>
+
+		<rect class="box node" x="48" y="212" width="344" height="86" />
+		<text class="t" x="68" y="240">ObservationStore</text>
+		<text class="s" x="68" y="260">lib/engines/store.mjs</text>
+		<text class="s" x="68" y="278">append-only journal · compact</text>
+
+		<rect class="box node" x="48" y="320" width="344" height="86" />
+		<text class="t" x="68" y="348">NodeRailEngine</text>
+		<text class="s" x="68" y="368">lib/engines/rail.mjs</text>
+		<text class="s" x="68" y="386">spine · ordinals · patches</text>
+
+		<rect class="box node" x="48" y="428" width="344" height="72" />
+		<text class="t" x="68" y="456">daemon.mjs</text>
+		<text class="s" x="68" y="474">composition + REPL only</text>
+		<text class="why" x="68" y="490">no rendering logic lives here</text>
+	</g>
+
+	<!-- BROWSER boxes -->
+	<g>
+		<rect class="box browser" x="588" y="104" width="344" height="86" />
+		<text class="t" x="608" y="132">BrowserChatEngine</text>
+		<text class="s" x="608" y="152">page/engines/chat.js</text>
+		<text class="s" x="608" y="170">extract · readiness · one packet</text>
+
+		<rect class="box browser" x="588" y="212" width="344" height="86" />
+		<text class="t" x="608" y="240">page/agent.js</text>
+		<text class="s" x="608" y="260">v98 extraction facade</text>
+		<text class="s" x="608" y="278">DOM selectors · markdown · assets</text>
+
+		<rect class="box browser" x="588" y="320" width="344" height="86" />
+		<text class="t" x="608" y="348">BrowserRailEngine</text>
+		<text class="s" x="608" y="368">page/engines/rail.js</text>
+		<text class="s" x="608" y="386">canvas · marker · panel · input</text>
+
+		<rect class="box browser" x="588" y="428" width="344" height="72" />
+		<text class="t" x="608" y="456">thread DOM</text>
+		<text class="s" x="608" y="474">.thread-scroll-container</text>
+		<text class="why" x="608" y="490">virtualised: nodes mount and unmount</text>
+	</g>
+
+	<!-- edges: node side -->
+	<path class="edgeG" d="M220 190 L220 212" />
+	<text class="lblG" x="232" y="205">commit</text>
+
+	<path class="edgeG" d="M220 298 L220 320" />
+	<text class="lblG" x="232" y="313">changedRecords</text>
+
+	<path class="edge" d="M120 428 L120 406" />
+	<text class="lbl" x="132" y="421">wires</text>
+
+	<!-- edges: browser side -->
+	<path class="edgeB" d="M760 190 L760 212" />
+	<text class="lblB" x="772" y="205">reads DOM</text>
+
+	<path class="edge" d="M700 190 C 700 300, 700 300, 700 320" stroke-opacity="0" />
+	<path class="edgeB" d="M700 298 L700 320" />
+	<text class="lblB" x="712" y="313">subscribe</text>
+
+	<path class="edgeB" d="M880 428 L880 406" />
+	<text class="lblB" x="892" y="421">scroll · resize</text>
+
+	<!-- cross edges through CDP -->
+	<path class="edgeG" d="M392 140 C 470 140, 500 200, 500 240" />
+	<text class="lblG" x="404" y="150">observations</text>
+
+	<path class="edge" d="M500 336 C 500 380, 470 400, 392 400" />
+	<text class="lbl" x="404" y="392">ACK</text>
+
+	<path class="edge" d="M392 360 C 430 360, 452 340, 452 336" stroke-opacity="0" />
+	<path class="edge" d="M392 352 C 440 352, 470 340, 486 336" />
+	<text class="lbl" x="404" y="344">deltas</text>
+
+	<path class="edgeB" d="M588 360 C 540 360, 512 348, 500 340" />
+
+	<!-- footer -->
+	<text class="why" x="24" y="560">Why two engines per side: chat and rail have independent epochs and revision
+		domains.</text>
+	<text class="why" x="24" y="580">A committed harvest schedules a rail flush with setImmediate - paint never blocks
+		capture.</text>
+	<text class="why" x="24" y="600">No periodic position polling: the rail reads local geometry and Node sends only
+		deltas.</text>
+</svg>

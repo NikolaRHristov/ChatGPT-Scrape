@@ -1,0 +1,41 @@
+<svg preserveAspectRatio="xMidYMid meet" height="370"
+	font-family="-apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;"
+	font-weight="400" data-d-component="svg" fill="currentColor" style="color:rgb(13, 13, 13)" viewBox="0 0 350 370"
+	width="350" xmlns="http://www.w3.org/2000/svg">
+	<rect x="4" y="5" width="342" height="152" rx="8" fill="#6489af" fill-opacity=".06" stroke="#6489af"
+		stroke-opacity=".6" /><text x="15" y="24" font-size="10" font-weight="600" fill="currentColor">NODE.JS</text>
+	<rect x="4" y="212" width="342" height="152" rx="8" fill="#26966c" fill-opacity=".06" stroke="#26966c"
+		stroke-opacity=".6" /><text x="15" y="231" font-size="10" font-weight="600" fill="currentColor">CHROMIUM</text>
+	<rect x="13" y="34" width="150" height="110" rx="6" fill="#6489af" fill-opacity=".1" stroke="#6489af"
+		stroke-opacity=".6" /><text x="88" y="54" font-size="11" font-weight="600" text-anchor="middle"
+		fill="currentColor">Node Chat Engine</text><text x="88" y="78" text-anchor="middle" font-size="10"
+		fill="currentColor">Observation journal</text><text x="88" y="97" text-anchor="middle" font-size="10"
+		fill="currentColor">Commit / acknowledge</text><text x="88" y="116" text-anchor="middle" font-size="10"
+		fill="currentColor">Capture orchestration</text>
+	<rect x="187" y="34" width="150" height="110" rx="6" fill="#6489af" fill-opacity=".1" stroke="#6489af"
+		stroke-opacity=".6" /><text x="262" y="54" font-size="11" font-weight="600" text-anchor="middle"
+		fill="currentColor">Node Rail Engine</text><text x="262" y="78" text-anchor="middle" font-size="10"
+		fill="currentColor">Spine / identity</text><text x="262" y="97" text-anchor="middle" font-size="10"
+		fill="currentColor">Band state / revisions</text><text x="262" y="116" text-anchor="middle" font-size="10"
+		fill="currentColor">Append / patch</text>
+	<rect x="13" y="241" width="150" height="110" rx="6" fill="#26966c" fill-opacity=".1" stroke="#26966c"
+		stroke-opacity=".6" /><text x="88" y="261" font-size="11" font-weight="600" text-anchor="middle"
+		fill="currentColor">Browser Chat Engine</text><text x="88" y="285" text-anchor="middle" font-size="10"
+		fill="currentColor">DOM observers</text><text x="88" y="304" text-anchor="middle" font-size="10"
+		fill="currentColor">Dirty-message extraction</text><text x="88" y="323" text-anchor="middle" font-size="10"
+		fill="currentColor">Readiness / navigation</text>
+	<rect x="187" y="241" width="150" height="110" rx="6" fill="#26966c" fill-opacity=".1" stroke="#26966c"
+		stroke-opacity=".6" /><text x="262" y="261" font-size="11" font-weight="600" text-anchor="middle"
+		fill="currentColor">Browser Rail Engine</text><text x="262" y="285" text-anchor="middle" font-size="10"
+		fill="currentColor">Viewport canvas</text><text x="262" y="304" text-anchor="middle" font-size="10"
+		fill="currentColor">CSS marker / panel</text><text x="262" y="323" text-anchor="middle" font-size="10"
+		fill="currentColor">Local interaction</text>
+	<path d="M163 87 H187 M181 83 L187 87 L181 91" stroke="#6489af" fill="none" stroke-width="1.5" />
+	<path d="M163 293 H187 M181 289 L187 293 L181 297" stroke="#26966c" fill="none" stroke-width="1.5" />
+	<rect x="4" y="168" width="342" height="33" rx="5" fill="#888888" fill-opacity=".08" stroke="#888888"
+		stroke-dasharray="4 3" /><text x="175" y="188" text-anchor="middle" font-size="10" font-weight="600"
+		fill="currentColor">CDP — transport only</text>
+	<path d="M68 241 V144 M63 151 L68 144 L73 151 M96 144 V241 M91 234 L96 241 L101 234" stroke="#6489af"
+		stroke-width="1.5" fill="none" />
+	<path d="M262 144 V241 M257 234 L262 241 L267 234" stroke="#26966c" stroke-width="1.5" fill="none" />
+</svg>
