@@ -31,3 +31,4 @@ node_modules/
 
 docs/demo-frames/*.jpg
 pnpm-lock.yaml
+example/.DS_Store
