@@ -4,7 +4,6 @@ observations.jsonl
 spine.json
 tail.jsonl
 raw/
-conversations/
 messages/
 cache/
 assets/
@@ -31,3 +30,4 @@ node_modules/
 !/example/**/*
 
 docs/demo-frames/*.jpg
+pnpm-lock.yaml

@@ -491,11 +491,14 @@
 		frames = 3,
 		guardFrames = 600,
 		requireNoLoading = false,
+		guardMs = 0,
 	} = {}) {
 		flushMutations();
 		if (aborted) return Promise.resolve({ aborted: true, reason: aborted });
 		frames = Math.max(1, Number(frames) || 3);
 		guardFrames = Math.max(frames, Number(guardFrames) || 600);
+		guardMs = Math.max(0, Number(guardMs) || 0);
+		const started = Date.now();
 		return new Promise((resolve) => {
 			let mark = seq,
 				quiet = 0,
@@ -532,6 +535,12 @@
 						: 0;
 				mark = seq;
 				if (quiet >= frames) return w.finish(snapshot());
+				// A virtualiser that re-lays out a 40k px turn never goes quiet
+				// for three frames in a row; a wall-clock ceiling turns a 400 ms
+				// wait into a bounded one without skipping the harvest, because
+				// the walk re-harvests every few steps and forces one per pass.
+				if (guardMs && Date.now() - started >= guardMs)
+					return w.finish({ ...snapshot(), timed: true });
 				if (n >= guardFrames)
 					return w.finish({ ...snapshot(), guard: true });
 				schedule();
@@ -567,7 +576,7 @@
 	};
 
 	// Assets: clone the message into an off-screen host, swap every <img>/<svg>
-	// for a text marker, then read innerText — the markers land exactly where the
+	// for a text marker, then read innerText - the markers land exactly where the
 	// pictures sat, so the markdown can carry them inline.
 	// A standalone SVG must carry its paint: over half the inline icons in a
 	// ChatGPT answer have neither fill nor stroke and paint only via CSS, so the
@@ -1028,7 +1037,7 @@
 		};
 		// An icon is chrome, not content: it is still written to assets/ and listed
 		// in the manifest, but never inlined into the markdown. Nothing that sits
-		// inside a link or a button is inlined either — that is where citation
+		// inside a link or a button is inlined either - that is where citation
 		// favicons and copy/chevron buttons live.
 		const isIcon = (w, h) => w > 0 && h > 0 && w <= 32 && h <= 32;
 		const chromeCtx = (n) =>
@@ -1077,8 +1086,10 @@
 				? osvg.getBoundingClientRect()
 				: { width: 0, height: 0 };
 			const icon =
-				chromeCtx(osvg) ||
-				isIcon(Math.round(r.width), Math.round(r.height));
+				// size alone is not evidence of chrome: a 16 px glyph in a diagram
+				// is content, and treating it as an icon deleted it from the text.
+				// Only a node inside a link or a button is chrome.
+				chromeCtx(osvg);
 			const idx = record(icon ? "icon" : "svg", "", {
 				svg: serializeSvg(osvg),
 				alt: vb,
@@ -1097,7 +1108,7 @@
 
 	// Activity disclosures ("Worked for 2m 23s") sit in the TURN, above the answer
 	// body, so they are outside [data-response-body]. Read them from the turn and
-	// expand collapsed ones first — a collapsed panel is often not mounted at all.
+	// expand collapsed ones first - a collapsed panel is often not mounted at all.
 	const activityOf = (turn) => {
 		const out = [];
 		for (const btn of turn.querySelectorAll(

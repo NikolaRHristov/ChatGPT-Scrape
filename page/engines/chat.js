@@ -15,6 +15,8 @@
 	const accepted = new Map(),
 		localSubscribers = new Set();
 	let inFlightIds = [];
+	// set by push(): releases a page-side credit wait. One writer, one slot.
+	let pushCredit = null;
 	const notify = () => {
 		for (const fn of localSubscribers) {
 			try {
@@ -153,6 +155,91 @@
 			return { snapshot, events: (await agent.drain(after)) || [] };
 		},
 		snapshot: () => agent.snapshot(),
+		/**
+		 * Page-driven walk. The page scrolls itself, waits its own quiet frames,
+		 * extracts, and pushes each packet through the Runtime binding, so a step
+		 * costs no round-trip. Node credits every `budget` packets, which is the
+		 * only backpressure: the page cannot run ahead of the journal.
+		 */
+		async push({
+			step = 0.4,
+			frames = 1,
+			guardMs = 150,
+			budget = 6,
+			maxSteps = 9000,
+		} = {}) {
+			const emit = (obj) => {
+				try {
+					globalThis.__scEmit?.(JSON.stringify(obj));
+				} catch (e) {
+					/* a closed binding must not kill the walk */
+				}
+			};
+			if (!globalThis.__scEmit) return { error: "no binding" };
+			const s = scroller();
+			if (!s) return { error: "no scroller" };
+			const hop = Math.max(
+				120,
+				Math.round(s.clientHeight * (Number(step) || 0.4)),
+			);
+			let gate = null;
+			pushCredit = () => {
+				const g = gate;
+				gate = null;
+				if (g) g();
+			};
+			s.scrollTop = 0;
+			await agent.idle({ frames, guardFrames: 120, guardMs });
+			let ackId = null;
+			let outstanding = 0;
+			let steps = 0;
+			let keys = 0;
+			let lastKeys = -1;
+			let stalls = 0;
+			for (;;) {
+				const wire = await pull({
+					ackId,
+					expand: true,
+					withHtml: true,
+					force: false,
+				});
+				ackId = wire.id;
+				keys += wire.records.length;
+				// an empty packet is pure overhead: the page would otherwise emit
+				// one per frame while it scrolls through a turn it already sent
+				if (wire.records.length) emit({ kind: "packet", wire });
+				if (++outstanding >= budget) {
+					emit({ kind: "credit" });
+					await new Promise((r) => {
+						gate = r;
+					});
+					outstanding = 0;
+				}
+				const before = s.scrollTop;
+				s.scrollBy(0, hop);
+				await agent.idle({ frames, guardFrames: 120, guardMs });
+				steps++;
+				const atBottom =
+					s.scrollTop + s.clientHeight >= s.scrollHeight - 4;
+				stalls = s.scrollTop === before ? stalls + 1 : 0;
+				if ((stalls >= 1 && atBottom) || stalls >= 3) break;
+				if (steps >= maxSteps) break;
+			}
+			const last = await pull({
+				ackId,
+				expand: false,
+				withHtml: true,
+				force: false,
+			});
+			keys += last.records.length;
+			emit({ kind: "packet", wire: last });
+			emit({ kind: "done", steps, keys });
+			return { steps, keys };
+		},
+		credit() {
+			if (typeof pushCredit === "function") pushCredit();
+			return true;
+		},
 		subscribe: (fn) => {
 			const off = agent.subscribe?.(fn) || (() => {});
 			localSubscribers.add(fn);

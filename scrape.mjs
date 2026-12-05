@@ -529,21 +529,38 @@ async function phaseCapture(cdp, bus, { signal }) {
 		: () => {};
 	let step;
 	try {
-		({ step } = await walkDown(bus, {
-			signal,
-			store,
-			// a slower step means more steps for the same distance: 0.4 of a
-			// viewport needs ~2,300 steps on a 684k px container, and the
-			// virtualiser grows it while turns mount, so the default cap would
-			// stop the walk short of the bottom
-			maxSteps: Number(process.env.SC_MAX_STEPS) || 2500,
-			log: (m) => log(m),
-			onStep: ({ step, snap, ev, fresh, ladder }) =>
-				monitor(step, snap, store, store.dupes, ev, fresh, ladder),
-			onCheckpoint: (s) => {
-				if (!bus.store) checkpoint(s);
-			},
-		}));
+		if ((process.env.SC_DRIVER || "page") === "page") {
+			// the page drives: one eval starts it, packets arrive over the binding
+			const r = await bus.pushWalk({
+				step: Number(process.env.SC_STEP) || 0.4,
+				frames: Math.max(1, Number(process.env.SC_IDLE_FRAMES) || 1),
+				guardMs: Number(process.env.SC_IDLE_MS) || 150,
+				budget: Number(process.env.SC_BUDGET) || 6,
+				maxSteps: Number(process.env.SC_MAX_STEPS) || 9000,
+				signal,
+				log,
+			});
+			step = r.steps || 0;
+			log(
+				`page driver: steps=${r.steps} packets=${r.packets} records=${r.records} keys=${store.size} ${r.ms}ms`,
+			);
+		} else {
+			({ step } = await walkDown(bus, {
+				signal,
+				store,
+				// a slower step means more steps for the same distance: 0.4 of a
+				// viewport needs ~2,300 steps on a 684k px container, and the
+				// virtualiser grows it while turns mount, so the default cap would
+				// stop the walk short of the bottom
+				maxSteps: Number(process.env.SC_MAX_STEPS) || 2500,
+				log: (m) => log(m),
+				onStep: ({ step, snap, ev, fresh, ladder }) =>
+					monitor(step, snap, store, store.dupes, ev, fresh, ladder),
+				onCheckpoint: (s) => {
+					if (!bus.store) checkpoint(s);
+				},
+			}));
+		}
 	} finally {
 		unsubscribe();
 		if (rail)

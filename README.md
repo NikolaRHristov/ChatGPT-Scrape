@@ -1,11 +1,11 @@
-# ChatGPT thread capture — four engines
+# ChatGPT thread capture - four engines
 
 A dependency-free CDP scraper. It turns a live ChatGPT thread into a three-layer
 archive:
 
-- **source** — what the model wrote, including component DSL
-- **render** — the DOM the page produced from it
-- **transcript** — a single document a human can read
+- **source** - what the model wrote, including component DSL
+- **render** - the DOM the page produced from it
+- **transcript** - a single document a human can read
 
 One WebSocket to the page target. Four small engines. An append-only journal
 that survives restarts.
@@ -48,7 +48,7 @@ that survives restarts.
   <img src="docs/rail-strip.png" alt="rail strip close-up" width="150">
 </p>
 
-<p align="center"><em>Left: panel at 2× — counters, sync state, turn rows. Right: strip at 3× — bands and the lens marker.</em></p>
+<p align="center"><em>Left: panel at 2× - counters, sync state, turn rows. Right: strip at 3× - bands and the lens marker.</em></p>
 
 Captured against a **rendered** tab. A backgrounded tab reports `0×0` rects and
 yields blank frames.
@@ -57,7 +57,7 @@ yields blank frames.
 
 ## Example capture
 
-[`example/`](example/) is a complete, anonymised capture — two exchanges, both
+[`example/`](example/) is a complete, anonymised capture - two exchanges, both
 layers, zero identifiers.
 
 |                  |        |
@@ -90,7 +90,7 @@ markdown instead of inlined as `data:` URIs.
   <img src="docs/svg/chart-06.svg" alt="chart-06.svg" width="150">
 </p>
 
-<p align="center"><em>Six of the fifteen — collateral sensitivity, LTV gauges, scenario bars.</em></p>
+<p align="center"><em>Six of the fifteen - collateral sensitivity, LTV gauges, scenario bars.</em></p>
 
 | File           | Source                  | Bytes |
 | -------------- | ----------------------- | ----: |
@@ -190,7 +190,7 @@ Support:
 
 ## Protocols
 
-### Chat — pull, then acknowledge
+### Chat - pull, then acknowledge
 
 ```js
 { epoch: "browser-installation-id", id: 17,
@@ -203,7 +203,7 @@ The browser diffs locally. It never receives a full key array. It holds one
 pending packet and replays until acknowledged. A dropped ack costs a retry, not
 data.
 
-### Rail — reset once, then deltas
+### Rail - reset once, then deltas
 
 ```js
 // once per install
@@ -240,6 +240,43 @@ Rules that prevent data loss:
 - one writer per tab and directory
 - reload the tab once when migrating from v97
 - `hud on` after any navigation or context reset
+
+### Two drivers, one journal
+
+`capture` walks the thread in one of two ways, and both write the same journal,
+so `assemble` cannot tell them apart:
+
+| driver           | how a step happens                                                                                                                                                                                                                        | measured                 |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| `page` (default) | one eval starts a walker inside the page; it scrolls itself, waits its own quiet frames, extracts, and pushes each packet back over a `Runtime.addBinding` channel. Node writes the packet, then credits the page every `budget` packets. | 2,288 steps in **~80 s** |
+| `cdp`            | Node drives: a wheel, a quiescence wait and a harvest per step, each a round-trip.                                                                                                                                                        | same archive, **~330 s** |
+
+The binding is the page → Node direction; `Runtime.evaluate` is the only Node →
+page direction. A page cannot open its own websocket to Node (`ws://` is
+insecure content on an `https` origin, and `127.0.0.1` is no exception), and a
+service worker cannot help: it needs a same-origin script and has no DOM.
+
+Knobs, all optional:
+
+| variable                                       | default          | effect                                                                                                                                |
+| ---------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `SC_DRIVER`                                    | `page`           | `cdp` for the Node-driven walk                                                                                                        |
+| `SC_STEP`                                      | `0.4`            | viewport fraction per wheel step                                                                                                      |
+| `SC_IDLE_FRAMES`                               | `1`              | quiet frames required before a step is harvested                                                                                      |
+| `SC_IDLE_MS`                                   | `150`            | wall-clock ceiling on that wait; this page runs at ~10 fps while it re-lays out a 19k-40k px turn, so three quiet frames cost ~300 ms |
+| `SC_HARVEST_EVERY`                             | `3` (cdp driver) | harvest floor when no DOM event arrives                                                                                               |
+| `SC_BUDGET`                                    | `6`              | packets the page may push before Node credits it - the backpressure                                                                   |
+| `SC_RAIL` / `SC_RAIL_EVERY` / `SC_RAIL_MIN_MS` | on / 1 / 120     | overlay on, and how often it may be patched                                                                                           |
+| `SC_MAX_STEPS`                                 | `2500`           | walk step cap                                                                                                                         |
+
+### Assets: recorded, then numbered
+
+The page agent records every `<img>` and `<svg>` of a message - images first,
+then svgs - and the serialiser numbers them in the same order, emitting `⟦A:n⟧`
+where each one sat. `inlineAssets()` rewrites those markers to
+`![](assets/...)`, so the bytes live once on disk and the transcript keeps the
+placement. A node inside an `<a>` or `<button>` is chrome and is recorded but
+never inlined; a standalone glyph is content, whatever its size.
 
 ---
 
