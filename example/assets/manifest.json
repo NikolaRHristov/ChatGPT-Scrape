@@ -1,243 +1,306 @@
 [
-	{
-		"file": "icon-097d8bcd702c.png",
-		"kind": "icon",
-		"bytes": 396,
-		"sha256": "097d8bcd702c36b8e94e6c7af7f1fb00aaa860dc80267df5f6ea0ec105ac04b8",
-		"alt": "",
-		"src": "https://www.google.com/s2/favicons?domain=https://www.statmuse.com&sz=32",
-		"usedBy": ["002-research-more-show-me-some-graphs-svgs", "thread.md"]
-	},
-	{
-		"file": "icon-0e08bf2b9daf.png",
-		"kind": "icon",
-		"bytes": 450,
-		"sha256": "0e08bf2b9daf39579d6b66a72e7ab006b5728e93cf369097ebe527673f1fbab9",
-		"alt": "",
-		"src": "https://www.google.com/s2/favicons?domain=https://www.reuters.com&sz=32",
-		"usedBy": [
-			"001-hello-can-you-scrape-todays-news-on-bit",
-			"002-research-more-show-me-some-graphs-svgs",
-			"thread.md"
-		]
-	},
-	{
-		"file": "icon-19018c69da76.jpg",
-		"kind": "icon",
-		"bytes": 568,
-		"sha256": "19018c69da763430f0af345ff28a55e01d9b317f4a9f0336a9b1628c7d024d5e",
-		"alt": "",
-		"src": "https://www.google.com/s2/favicons?domain=https://satoshinakamoto.tv&sz=32",
-		"usedBy": ["002-research-more-show-me-some-graphs-svgs", "thread.md"]
-	},
-	{
-		"file": "icon-3473914834cc.png",
-		"kind": "icon",
-		"bytes": 893,
-		"sha256": "3473914834cc618fa4157d64442e5fa975efb00e1e0fa3df514c366519578e67",
-		"alt": "",
-		"src": "https://www.google.com/s2/favicons?domain=https://blockchainreporter.net&sz=32",
-		"usedBy": ["001-hello-can-you-scrape-todays-news-on-bit", "thread.md"]
-	},
-	{
-		"file": "icon-3df990b7b67f.png",
-		"kind": "icon",
-		"bytes": 412,
-		"sha256": "3df990b7b67f62aec1d52eb393adeb5024c5b0a0956d85ca79b749bac005d6b2",
-		"alt": "",
-		"src": "https://www.google.com/s2/favicons?domain=https://farside.co.uk&sz=32",
-		"usedBy": ["002-research-more-show-me-some-graphs-svgs", "thread.md"]
-	},
-	{
-		"file": "icon-59cf1614d4de.png",
-		"kind": "icon",
-		"bytes": 607,
-		"sha256": "59cf1614d4de7cac9b2e55bafbdf390dd68d5ad4dbf1286e2b98c28c816689d5",
-		"alt": "",
-		"src": "https://www.google.com/s2/favicons?domain=https://cryptoslate.com&sz=32",
-		"usedBy": [
-			"001-hello-can-you-scrape-todays-news-on-bit",
-			"002-research-more-show-me-some-graphs-svgs",
-			"thread.md"
-		]
-	},
-	{
-		"file": "icon-61e974406392.png",
-		"kind": "icon",
-		"bytes": 2563,
-		"sha256": "61e974406392cac5520a1ca3277e471f9ec928142d924828619ee959bc202b5f",
-		"alt": "",
-		"src": "https://www.google.com/s2/favicons?domain=https://www.sec.gov&sz=32",
-		"usedBy": ["002-research-more-show-me-some-graphs-svgs", "thread.md"]
-	},
-	{
-		"file": "icon-6416fb9db310.svg",
-		"kind": "icon",
-		"bytes": 456,
-		"sha256": "6416fb9db310505a48e1fab3cf7691c224f3b43171a8e2a6c08e54f2604cc744",
-		"alt": "0 0 24 24",
-		"src": "inline-svg:695eb46732e7",
-		"usedBy": [
-			"001-hello-can-you-scrape-todays-news-on-bit",
-			"002-research-more-show-me-some-graphs-svgs",
-			"thread.md"
-		]
-	},
-	{
-		"file": "icon-b844b52749e9.svg",
-		"kind": "icon",
-		"bytes": 456,
-		"sha256": "b844b52749e9ec014a297abffe4e63b0eb273d2f86320503d0bf312d923cc238",
-		"alt": "0 0 24 24",
-		"src": "inline-svg:053a21787c79",
-		"usedBy": ["002-research-more-show-me-some-graphs-svgs", "thread.md"]
-	},
-	{
-		"file": "icon-d06575fd405d.jpg",
-		"kind": "icon",
-		"bytes": 948,
-		"sha256": "d06575fd405d8fece497f4347ddcf7bf108d99ab4dd2978001a8832d9e069902",
-		"alt": "",
-		"src": "https://www.google.com/s2/favicons?domain=https://www.coindesk.com&sz=32",
-		"usedBy": ["002-research-more-show-me-some-graphs-svgs", "thread.md"]
-	},
-	{
-		"file": "icon-e6acde8e131e.png",
-		"kind": "icon",
-		"bytes": 419,
-		"sha256": "e6acde8e131e1f8e41737122baa73d536396018191304fc1a85a15f8bc6d270d",
-		"alt": "",
-		"src": "https://www.google.com/s2/favicons?domain=https://coinjuice.com&sz=32",
-		"usedBy": ["002-research-more-show-me-some-graphs-svgs", "thread.md"]
-	},
-	{
-		"file": "icon-fdde9832acf8.png",
-		"kind": "icon",
-		"bytes": 405,
-		"sha256": "fdde9832acf8e2c91a6eb9d8634aa380493bdbcae7ae514a2f0a7e8049ff93c3",
-		"alt": "",
-		"src": "https://www.google.com/s2/favicons?domain=https://tollbit.forbes.com&sz=32",
-		"usedBy": [
-			"001-hello-can-you-scrape-todays-news-on-bit",
-			"002-research-more-show-me-some-graphs-svgs",
-			"thread.md"
-		]
-	},
-	{
-		"file": "svg-342832f416c4.svg",
-		"kind": "img",
-		"bytes": 1188,
-		"sha256": "342832f416c4d18df7d1c8f0bd5fd87fc5d5adda443c4bc6dda177aece221eea",
-		"alt": "",
-		"src": "data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22sv",
-		"usedBy": ["002-research-more-show-me-some-graphs-svgs", "thread.md"]
-	},
-	{
-		"file": "svg-75438a1be030.svg",
-		"kind": "img",
-		"bytes": 3541,
-		"sha256": "75438a1be0302d81c651f1c3feb39c225b00a7a56b2be28dc3abc966bf1a6d0a",
-		"alt": "",
-		"src": "data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22sv",
-		"usedBy": ["002-research-more-show-me-some-graphs-svgs", "thread.md"]
-	},
-	{
-		"file": "svg-7b9b0b14c700.svg",
-		"kind": "img",
-		"bytes": 751,
-		"sha256": "7b9b0b14c700567cb4cd5c3b20e6180c837d107808263105f68dc725b2547952",
-		"alt": "",
-		"src": "data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22sv",
-		"usedBy": ["002-research-more-show-me-some-graphs-svgs", "thread.md"]
-	},
-	{
-		"file": "svg-82a85d5cae80.svg",
-		"kind": "img",
-		"bytes": 1355,
-		"sha256": "82a85d5cae803fd2364c866d7fd3ae4b08d045472fa5abb0120ca40c14281492",
-		"alt": "",
-		"src": "data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22sv",
-		"usedBy": ["002-research-more-show-me-some-graphs-svgs", "thread.md"]
-	},
-	{
-		"file": "svg-8adf4b61c0a4.svg",
-		"kind": "img",
-		"bytes": 751,
-		"sha256": "8adf4b61c0a4bd23a6eb3644b12c8043089324fa2f35cd9ef841760636664585",
-		"alt": "",
-		"src": "data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22sv",
-		"usedBy": ["002-research-more-show-me-some-graphs-svgs", "thread.md"]
-	},
-	{
-		"file": "svg-a29908ddb714.svg",
-		"kind": "img",
-		"bytes": 2823,
-		"sha256": "a29908ddb7147164838e61d7999bf26c76f580936c14abac89f93116ec3e7b6b",
-		"alt": "",
-		"src": "data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22sv",
-		"usedBy": ["002-research-more-show-me-some-graphs-svgs", "thread.md"]
-	},
-	{
-		"file": "svg-c5b30e777bd6.svg",
-		"kind": "img",
-		"bytes": 751,
-		"sha256": "c5b30e777bd6d8af85557ecec195c82d3537b6acbcdda31852ac2e1378dcf54a",
-		"alt": "",
-		"src": "data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22sv",
-		"usedBy": ["002-research-more-show-me-some-graphs-svgs", "thread.md"]
-	},
-	{
-		"file": "svg-caa85d0b4e37.svg",
-		"kind": "img",
-		"bytes": 3017,
-		"sha256": "caa85d0b4e377641519e7d1b9a56876d1864aee0cc92d54c2283aa6172f5017f",
-		"alt": "",
-		"src": "data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22sv",
-		"usedBy": ["002-research-more-show-me-some-graphs-svgs", "thread.md"]
-	},
-	{
-		"file": "svg-cfea5145d880.svg",
-		"kind": "img",
-		"bytes": 2450,
-		"sha256": "cfea5145d88007c5ef1073d4ab070c7c934c8d62dd8eda5a5f07c99c2be4e7df",
-		"alt": "",
-		"src": "data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22sv",
-		"usedBy": ["002-research-more-show-me-some-graphs-svgs", "thread.md"]
-	},
-	{
-		"file": "svg-d3355e265554.svg",
-		"kind": "img",
-		"bytes": 1676,
-		"sha256": "d3355e26555472322310b5c8d3ef0c0478240b77d1c6380606356a9129d14692",
-		"alt": "",
-		"src": "data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22sv",
-		"usedBy": ["002-research-more-show-me-some-graphs-svgs", "thread.md"]
-	},
-	{
-		"file": "svg-d5ee79c62e6a.svg",
-		"kind": "img",
-		"bytes": 1224,
-		"sha256": "d5ee79c62e6a8ff487b4afa89a92d8efe75bf57e378d268808da990e3263765a",
-		"alt": "",
-		"src": "data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22sv",
-		"usedBy": ["002-research-more-show-me-some-graphs-svgs", "thread.md"]
-	},
-	{
-		"file": "svg-e3fc26524cf1.svg",
-		"kind": "img",
-		"bytes": 1230,
-		"sha256": "e3fc26524cf1ee6364911cd6bc1ee858e73731b713ad429b119a8ea6537fa176",
-		"alt": "",
-		"src": "data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22sv",
-		"usedBy": ["002-research-more-show-me-some-graphs-svgs", "thread.md"]
-	},
-	{
-		"file": "svg-f63c8e8846b9.svg",
-		"kind": "img",
-		"bytes": 1985,
-		"sha256": "f63c8e8846b96ec7024560bd5d7e65156cbac41d8410365c48b900099a1e755b",
-		"alt": "",
-		"src": "data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22sv",
-		"usedBy": ["002-research-more-show-me-some-graphs-svgs", "thread.md"]
-	}
+  {
+    "file": "icon-097d8bcd702c.png",
+    "kind": "icon",
+    "bytes": 396,
+    "sha256": "097d8bcd702c36b8e94e6c7af7f1fb00aaa860dc80267df5f6ea0ec105ac04b8",
+    "alt": "",
+    "src": "https://www.google.com/s2/favicons?domain=https://www.statmuse.com&sz=32",
+    "usedBy": [
+      "002-research-more-show-me-some-graphs-svgs",
+      "thread.md"
+    ]
+  },
+  {
+    "file": "icon-0e08bf2b9daf.png",
+    "kind": "icon",
+    "bytes": 450,
+    "sha256": "0e08bf2b9daf39579d6b66a72e7ab006b5728e93cf369097ebe527673f1fbab9",
+    "alt": "",
+    "src": "https://www.google.com/s2/favicons?domain=https://www.reuters.com&sz=32",
+    "usedBy": [
+      "001-hello-can-you-scrape-todays-news-on-bit",
+      "002-research-more-show-me-some-graphs-svgs",
+      "thread.md"
+    ]
+  },
+  {
+    "file": "icon-19018c69da76.jpg",
+    "kind": "icon",
+    "bytes": 568,
+    "sha256": "19018c69da763430f0af345ff28a55e01d9b317f4a9f0336a9b1628c7d024d5e",
+    "alt": "",
+    "src": "https://www.google.com/s2/favicons?domain=https://satoshinakamoto.tv&sz=32",
+    "usedBy": [
+      "002-research-more-show-me-some-graphs-svgs",
+      "thread.md"
+    ]
+  },
+  {
+    "file": "icon-3473914834cc.png",
+    "kind": "icon",
+    "bytes": 893,
+    "sha256": "3473914834cc618fa4157d64442e5fa975efb00e1e0fa3df514c366519578e67",
+    "alt": "",
+    "src": "https://www.google.com/s2/favicons?domain=https://blockchainreporter.net&sz=32",
+    "usedBy": [
+      "001-hello-can-you-scrape-todays-news-on-bit",
+      "thread.md"
+    ]
+  },
+  {
+    "file": "icon-3df990b7b67f.png",
+    "kind": "icon",
+    "bytes": 412,
+    "sha256": "3df990b7b67f62aec1d52eb393adeb5024c5b0a0956d85ca79b749bac005d6b2",
+    "alt": "",
+    "src": "https://www.google.com/s2/favicons?domain=https://farside.co.uk&sz=32",
+    "usedBy": [
+      "002-research-more-show-me-some-graphs-svgs",
+      "thread.md"
+    ]
+  },
+  {
+    "file": "icon-59cf1614d4de.png",
+    "kind": "icon",
+    "bytes": 607,
+    "sha256": "59cf1614d4de7cac9b2e55bafbdf390dd68d5ad4dbf1286e2b98c28c816689d5",
+    "alt": "",
+    "src": "https://www.google.com/s2/favicons?domain=https://cryptoslate.com&sz=32",
+    "usedBy": [
+      "001-hello-can-you-scrape-todays-news-on-bit",
+      "002-research-more-show-me-some-graphs-svgs",
+      "thread.md"
+    ]
+  },
+  {
+    "file": "icon-61e974406392.png",
+    "kind": "icon",
+    "bytes": 2563,
+    "sha256": "61e974406392cac5520a1ca3277e471f9ec928142d924828619ee959bc202b5f",
+    "alt": "",
+    "src": "https://www.google.com/s2/favicons?domain=https://www.sec.gov&sz=32",
+    "usedBy": [
+      "002-research-more-show-me-some-graphs-svgs",
+      "thread.md"
+    ]
+  },
+  {
+    "file": "icon-6416fb9db310.svg",
+    "kind": "icon",
+    "bytes": 456,
+    "sha256": "6416fb9db310505a48e1fab3cf7691c224f3b43171a8e2a6c08e54f2604cc744",
+    "alt": "0 0 24 24",
+    "src": "inline-svg:695eb46732e7",
+    "usedBy": [
+      "001-hello-can-you-scrape-todays-news-on-bit",
+      "002-research-more-show-me-some-graphs-svgs",
+      "thread.md"
+    ]
+  },
+  {
+    "file": "icon-b844b52749e9.svg",
+    "kind": "icon",
+    "bytes": 456,
+    "sha256": "b844b52749e9ec014a297abffe4e63b0eb273d2f86320503d0bf312d923cc238",
+    "alt": "0 0 24 24",
+    "src": "inline-svg:053a21787c79",
+    "usedBy": [
+      "002-research-more-show-me-some-graphs-svgs",
+      "thread.md"
+    ]
+  },
+  {
+    "file": "icon-d06575fd405d.jpg",
+    "kind": "icon",
+    "bytes": 948,
+    "sha256": "d06575fd405d8fece497f4347ddcf7bf108d99ab4dd2978001a8832d9e069902",
+    "alt": "",
+    "src": "https://www.google.com/s2/favicons?domain=https://www.coindesk.com&sz=32",
+    "usedBy": [
+      "002-research-more-show-me-some-graphs-svgs",
+      "thread.md"
+    ]
+  },
+  {
+    "file": "icon-e6acde8e131e.png",
+    "kind": "icon",
+    "bytes": 419,
+    "sha256": "e6acde8e131e1f8e41737122baa73d536396018191304fc1a85a15f8bc6d270d",
+    "alt": "",
+    "src": "https://www.google.com/s2/favicons?domain=https://coinjuice.com&sz=32",
+    "usedBy": [
+      "002-research-more-show-me-some-graphs-svgs",
+      "thread.md"
+    ]
+  },
+  {
+    "file": "icon-fdde9832acf8.png",
+    "kind": "icon",
+    "bytes": 405,
+    "sha256": "fdde9832acf8e2c91a6eb9d8634aa380493bdbcae7ae514a2f0a7e8049ff93c3",
+    "alt": "",
+    "src": "https://www.google.com/s2/favicons?domain=https://tollbit.forbes.com&sz=32",
+    "usedBy": [
+      "001-hello-can-you-scrape-todays-news-on-bit",
+      "002-research-more-show-me-some-graphs-svgs",
+      "thread.md"
+    ]
+  },
+  {
+    "file": "svg-342832f416c4.svg",
+    "kind": "img",
+    "bytes": 1188,
+    "sha256": "342832f416c4d18df7d1c8f0bd5fd87fc5d5adda443c4bc6dda177aece221eea",
+    "alt": "",
+    "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22sv",
+    "usedBy": [
+      "002-research-more-show-me-some-graphs-svgs",
+      "thread.md"
+    ]
+  },
+  {
+    "file": "svg-75438a1be030.svg",
+    "kind": "img",
+    "bytes": 3541,
+    "sha256": "75438a1be0302d81c651f1c3feb39c225b00a7a56b2be28dc3abc966bf1a6d0a",
+    "alt": "",
+    "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22sv",
+    "usedBy": [
+      "002-research-more-show-me-some-graphs-svgs",
+      "thread.md"
+    ]
+  },
+  {
+    "file": "svg-7b9b0b14c700.svg",
+    "kind": "img",
+    "bytes": 751,
+    "sha256": "7b9b0b14c700567cb4cd5c3b20e6180c837d107808263105f68dc725b2547952",
+    "alt": "",
+    "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22sv",
+    "usedBy": [
+      "002-research-more-show-me-some-graphs-svgs",
+      "thread.md"
+    ]
+  },
+  {
+    "file": "svg-82a85d5cae80.svg",
+    "kind": "img",
+    "bytes": 1355,
+    "sha256": "82a85d5cae803fd2364c866d7fd3ae4b08d045472fa5abb0120ca40c14281492",
+    "alt": "",
+    "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22sv",
+    "usedBy": [
+      "002-research-more-show-me-some-graphs-svgs",
+      "thread.md"
+    ]
+  },
+  {
+    "file": "svg-8adf4b61c0a4.svg",
+    "kind": "img",
+    "bytes": 751,
+    "sha256": "8adf4b61c0a4bd23a6eb3644b12c8043089324fa2f35cd9ef841760636664585",
+    "alt": "",
+    "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22sv",
+    "usedBy": [
+      "002-research-more-show-me-some-graphs-svgs",
+      "thread.md"
+    ]
+  },
+  {
+    "file": "svg-a29908ddb714.svg",
+    "kind": "img",
+    "bytes": 2823,
+    "sha256": "a29908ddb7147164838e61d7999bf26c76f580936c14abac89f93116ec3e7b6b",
+    "alt": "",
+    "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22sv",
+    "usedBy": [
+      "002-research-more-show-me-some-graphs-svgs",
+      "thread.md"
+    ]
+  },
+  {
+    "file": "svg-c5b30e777bd6.svg",
+    "kind": "img",
+    "bytes": 751,
+    "sha256": "c5b30e777bd6d8af85557ecec195c82d3537b6acbcdda31852ac2e1378dcf54a",
+    "alt": "",
+    "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22sv",
+    "usedBy": [
+      "002-research-more-show-me-some-graphs-svgs",
+      "thread.md"
+    ]
+  },
+  {
+    "file": "svg-caa85d0b4e37.svg",
+    "kind": "img",
+    "bytes": 3017,
+    "sha256": "caa85d0b4e377641519e7d1b9a56876d1864aee0cc92d54c2283aa6172f5017f",
+    "alt": "",
+    "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22sv",
+    "usedBy": [
+      "002-research-more-show-me-some-graphs-svgs",
+      "thread.md"
+    ]
+  },
+  {
+    "file": "svg-cfea5145d880.svg",
+    "kind": "img",
+    "bytes": 2450,
+    "sha256": "cfea5145d88007c5ef1073d4ab070c7c934c8d62dd8eda5a5f07c99c2be4e7df",
+    "alt": "",
+    "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22sv",
+    "usedBy": [
+      "002-research-more-show-me-some-graphs-svgs",
+      "thread.md"
+    ]
+  },
+  {
+    "file": "svg-d3355e265554.svg",
+    "kind": "img",
+    "bytes": 1676,
+    "sha256": "d3355e26555472322310b5c8d3ef0c0478240b77d1c6380606356a9129d14692",
+    "alt": "",
+    "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22sv",
+    "usedBy": [
+      "002-research-more-show-me-some-graphs-svgs",
+      "thread.md"
+    ]
+  },
+  {
+    "file": "svg-d5ee79c62e6a.svg",
+    "kind": "img",
+    "bytes": 1224,
+    "sha256": "d5ee79c62e6a8ff487b4afa89a92d8efe75bf57e378d268808da990e3263765a",
+    "alt": "",
+    "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22sv",
+    "usedBy": [
+      "002-research-more-show-me-some-graphs-svgs",
+      "thread.md"
+    ]
+  },
+  {
+    "file": "svg-e3fc26524cf1.svg",
+    "kind": "img",
+    "bytes": 1230,
+    "sha256": "e3fc26524cf1ee6364911cd6bc1ee858e73731b713ad429b119a8ea6537fa176",
+    "alt": "",
+    "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22sv",
+    "usedBy": [
+      "002-research-more-show-me-some-graphs-svgs",
+      "thread.md"
+    ]
+  },
+  {
+    "file": "svg-f63c8e8846b9.svg",
+    "kind": "img",
+    "bytes": 1985,
+    "sha256": "f63c8e8846b96ec7024560bd5d7e65156cbac41d8410365c48b900099a1e755b",
+    "alt": "",
+    "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22sv",
+    "usedBy": [
+      "002-research-more-show-me-some-graphs-svgs",
+      "thread.md"
+    ]
+  }
 ]

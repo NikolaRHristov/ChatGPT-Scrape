@@ -10,13 +10,9 @@ match: id
 
 # Bitcoin crash monitor — December 5, 2026
 
-The deeper research points to three simultaneous problems: a cryptocurrency
-security scare, institutional capital withdrawals, and a cascading liquidation
-of leveraged positions.
+The deeper research points to three simultaneous problems: a cryptocurrency security scare, institutional capital withdrawals, and a cascading liquidation of leveraged positions.
 
-Trump Media's exposure is particularly interesting because its Bitcoin-backed
-loans have contractual liquidation thresholds. We can model those mathematically
-rather than simply speculate about Trump's wealth.
+Trump Media's exposure is particularly interesting because its Bitcoin-backed loans have contractual liquidation thresholds. We can model those mathematically rather than simply speculate about Trump's wealth.
 
 ## 1. Bitcoin market dashboard
 
@@ -87,8 +83,7 @@ rather than simply speculate about Trump's wealth.
 </card>
 ```
 
-The price is struggling to sustain rebounds. After recovering above $45,000 this
-morning, Bitcoin fell below $41,000 before partially recovering again.
+The price is struggling to sustain rebounds. After recovering above $45,000 this morning, Bitcoin fell below $41,000 before partially recovering again.
 
 ## 2. Anatomy of the liquidation cascade
 
@@ -124,14 +119,11 @@ morning, Bitcoin fell below $41,000 before partially recovering again.
 </svg>
 ```
 
-This feedback loop explains why prices can fall much further than the original
-news alone might justify. Forced sellers have less discretion over when they
-exit.
+This feedback loop explains why prices can fall much further than the original news alone might justify. Forced sellers have less discretion over when they exit.
 
 ## 3. Institutional money is leaving Bitcoin
 
-US spot Bitcoin ETF net capital flows, in millions of dollars, over the last
-five trading sessions.
+US spot Bitcoin ETF net capital flows, in millions of dollars, over the last five trading sessions.
 
 ```svelte
 <card gap={3}>
@@ -171,9 +163,7 @@ five trading sessions.
 </card>
 ```
 
-These are actual net redemptions, not simply declines in the market value of
-fund assets. The distinction matters because redemptions indicate that investors
-are withdrawing capital.
+These are actual net redemptions, not simply declines in the market value of fund assets. The distinction matters because redemptions indicate that investors are withdrawing capital.
 
 ---
 
@@ -181,8 +171,7 @@ are withdrawing capital.
 
 ## 4. Trump Media's Bitcoin-backed debt
 
-The December 2 SEC filing provides more useful information than speculative
-social media posts.
+The December 2 SEC filing provides more useful information than speculative social media posts.
 
 ```svelte
 Trump Media repurchased $883.505 million of outstanding convertible notes on November 30, financing the transaction with cash and new Bitcoin-secured loans. <Cite ref="turn551871view4"/>
@@ -210,26 +199,24 @@ Trump Media repurchased $883.505 million of outstanding convertible notes on Nov
 
 For the Blockchain.com loan, the publicly reported terms are:
 
-| Loan parameter                                                      |    Value |
-| ------------------------------------------------------------------- | -------: |
-| Original principal                                                  |    $200M |
-| Initial loan-to-value (LTV)                                         |      74% |
-| Liquidation threshold                                               |  87% LTV |
-| Implied initial collateral value                                    | $270.27M |
-| Price decline needed to reach liquidation threshold, all else equal |   14.94% |
-| Reported margin call transfer                                       |     $25M |
+| Loan parameter | Value |
+|---|---:|
+| Original principal | $200M |
+| Initial loan-to-value (LTV) | 74% |
+| Liquidation threshold | 87% LTV |
+| Implied initial collateral value | $270.27M |
+| Price decline needed to reach liquidation threshold, all else equal | 14.94% |
+| Reported margin call transfer | $25M |
 
 ```svelte
 <Cite ref="turn551871view0"/>
 ```
 
-A decline of only around 15% in Bitcoin was sufficient to create liquidation
-risk under the initial loan structure.
+A decline of only around 15% in Bitcoin was sufficient to create liquidation risk under the initial loan structure.
 
 ## 5. Interactive Trump Media liquidation simulator
 
-Adjust Bitcoin's price and the amount of additional collateral to see how the
-loan behaves. The calculations update dynamically.
+Adjust Bitcoin's price and the amount of additional collateral to see how the loan behaves. The calculations update dynamically.
 
 ```svelte
 {@body const [btc,setBtc]=DIL.useState(42256)}
@@ -327,16 +314,15 @@ loan behaves. The calculations update dynamically.
 
 The mathematical relationship is:
 
-\[ LTV=\frac{\text{Outstanding debt}}{\text{Collateral market value}}\times100
+\[
+LTV=\frac{\text{Outstanding debt}}{\text{Collateral market value}}\times100
 \]
 
-Crossing the 87% threshold gives the lender liquidation rights under the
-reported terms. It does not necessarily mean liquidation has occurred.
+Crossing the 87% threshold gives the lender liquidation rights under the reported terms. It does not necessarily mean liquidation has occurred.
 
 ## 6. How much money has Trump personally lost?
 
-Forbes' November 30 investigation provides a breakdown of three of Trump's
-cryptocurrency interests.
+Forbes' November 30 investigation provides a breakdown of three of Trump's cryptocurrency interests.
 
 ```svelte
 <card gap={3}>
@@ -409,14 +395,11 @@ cryptocurrency interests.
 </card>
 ```
 
-This is the fundamental asymmetry. The family has monetized substantial portions
-of its cryptocurrency ventures, whereas outside investors remain exposed to
-collapsing asset prices.
+This is the fundamental asymmetry. The family has monetized substantial portions of its cryptocurrency ventures, whereas outside investors remain exposed to collapsing asset prices.
 
 ## 7. Interactive presidential wealth stress test
 
-What would happen if Trump's remaining cryptocurrency interests collapsed
-completely, and his other assets also declined?
+What would happen if Trump's remaining cryptocurrency interests collapsed completely, and his other assets also declined?
 
 ```svelte
 {@body const [cryptoLoss,setCryptoLoss]=DIL.useState(100)}
@@ -465,9 +448,7 @@ completely, and his other assets also declined?
 </card>
 ```
 
-Even if those three crypto interests became completely worthless, Trump's
-estimated net worth would still be approximately **$5.88 billion**, assuming
-everything else remained unchanged.
+Even if those three crypto interests became completely worthless, Trump's estimated net worth would still be approximately **$5.88 billion**, assuming everything else remained unchanged.
 
 ---
 
@@ -515,12 +496,9 @@ everything else remained unchanged.
 </card>
 ```
 
-The 50-day moving average has crossed below the 200-day moving average, forming
-a bearish technical pattern known as a **death cross**. Meanwhile, RSI indicates
-extreme selling pressure.
+The 50-day moving average has crossed below the 200-day moving average, forming a bearish technical pattern known as a **death cross**. Meanwhile, RSI indicates extreme selling pressure.
 
-Extreme oversold conditions can produce violent relief rallies, but they do not
-establish that a durable bottom has been reached.
+Extreme oversold conditions can produce violent relief rallies, but they do not establish that a durable bottom has been reached.
 
 # 9. Interactive Bitcoin downside and recovery calculator
 
@@ -574,16 +552,16 @@ establish that a durable bottom has been reached.
 
 ## 10. What to monitor next
 
-| Indicator                              | Why it matters                                      |
-| -------------------------------------- | --------------------------------------------------- |
-| BTC below $40,000                      | Further collateral stress                           |
-| ETF net redemptions                    | Sustained institutional selling                     |
-| Trump Media SEC filings                | Additional financing, sales or collateral transfers |
-| USD1 stablecoin reserves               | Pressure on Trump's stablecoin business             |
-| WLFI token price                       | Future monetization potential                       |
-| December 9 Federal Reserve decision    | Liquidity and monetary policy                       |
-| December 10 US inflation report        | Interest-rate expectations                          |
-| Bitcoin quantum-resistance development | Long-term security confidence                       |
+| Indicator | Why it matters |
+|---|---|
+| BTC below $40,000 | Further collateral stress |
+| ETF net redemptions | Sustained institutional selling |
+| Trump Media SEC filings | Additional financing, sales or collateral transfers |
+| USD1 stablecoin reserves | Pressure on Trump's stablecoin business |
+| WLFI token price | Future monetization potential |
+| December 9 Federal Reserve decision | Liquidity and monetary policy |
+| December 10 US inflation report | Interest-rate expectations |
+| Bitcoin quantum-resistance development | Long-term security confidence |
 
 ### Primary research sources
 
@@ -636,15 +614,6 @@ establish that a durable bottom has been reached.
 </box>
 ```
 
-**Conclusion:** The immediate financial vulnerability appears to be Trump's
-corporate cryptocurrency exposure rather than his personal solvency. Trump
-Media's leveraged Bitcoin holdings, World Liberty Financial's declining token
-valuations and stablecoin redemptions warrant particular attention.
+**Conclusion:** The immediate financial vulnerability appears to be Trump's corporate cryptocurrency exposure rather than his personal solvency. Trump Media's leveraged Bitcoin holdings, World Liberty Financial's declining token valuations and stablecoin redemptions warrant particular attention.
 
-**Research limitations:** Prices vary between exchanges and observation times.
-The $6.1 billion wealth valuation is specifically dated November 30, not a
-verified December 5 real-time estimate. I used an assumed $60,000
-loan-origination Bitcoin price and simplified collateral treatment in the
-adjustable models. The actual post-margin-call loan position has not been
-independently established, and the graphs use retrieved data snapshots rather
-than continuous live feeds.
+**Research limitations:** Prices vary between exchanges and observation times. The $6.1 billion wealth valuation is specifically dated November 30, not a verified December 5 real-time estimate. I used an assumed $60,000 loan-origination Bitcoin price and simplified collateral treatment in the adjustable models. The actual post-margin-call loan position has not been independently established, and the graphs use retrieved data snapshots rather than continuous live feeds.
