@@ -568,7 +568,15 @@ async function phaseCapture(cdp, bus, { signal }) {
 	const rail = withRail ? new NodeRailEngine(cdp, spine) : null;
 	if (rail) {
 		rail.ingest(store.list(), store.size);
-		await rail.install();
+		// The rail is a capability of this capture, not a statement in it: it is
+		// registered and installed through the bus walk, and flushed on detach.
+		bus.registry.register({
+			name: "rail",
+			order: 50,
+			install: () => rail.install(),
+			detach: () => rail.flush(),
+		});
+		await bus.registry.install({ cdp, bus, rail }, { force: false });
 	}
 	const unsubscribe = withRail
 		? (() => {
@@ -743,12 +751,28 @@ function recordStep(name, value) {
 	const run = fs.existsSync(p) ? readJson("Run.json") : { steps: {} };
 	run.steps = run.steps || {};
 	run.steps[name] = { at: new Date().toISOString(), ...value };
+	// A phase that reached this line completed. A `blocked` marker left by an
+	// earlier SIGTERM must not outlive the run that succeeded, or the state
+	// machine keeps reporting a failure nobody can see.
+	run.blocked = false;
+	delete run.blockedAt;
+	delete run.blockedPhase;
+	delete run.blockedReason;
 	fs.writeFileSync(p, JSON.stringify(run, null, 2));
 }
 
 async function main() {
 	log("phase:", phase, "out:", OUT);
-	if (phase === "assemble") return phaseAssemble();
+	if (phase === "assemble") {
+		const r = await phaseAssemble();
+		// assemble used to return before the step was recorded, so a `blocked`
+		// marker from an earlier aborted run outlived every successful assemble.
+		recordStep("assemble", {
+			root: r && r.root,
+			exchanges: r && r.exchanges,
+		});
+		return r;
+	}
 
 	const cdp = await connect();
 	if (phase === "capture") {
