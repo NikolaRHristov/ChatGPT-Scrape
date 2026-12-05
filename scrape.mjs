@@ -371,7 +371,10 @@ async function awaitFirstTurn(bus, { signal, timeoutMs = 60000 } = {}) {
 	for (;;) {
 		if (signal && signal.aborted) throw abortError(signal.reason);
 		const snap = await bus.snapshot({ signal });
-		if (snap.scrollHeight > 1000 && snap.mounted.length > 0) return snap;
+		// Zero is the failure: a hidden or freshly navigated tab lays out nothing.
+		// A short thread can legitimately be under a screen tall, so the test is
+		// "any height at all", not "a tall page".
+		if (snap.scrollHeight > 0 && snap.mounted.length > 0) return snap;
 		if (Date.now() - started > timeoutMs) {
 			const vis = await bus.cdp
 				.eval("document.visibilityState")
@@ -771,6 +774,15 @@ async function main() {
 			root: r && r.root,
 			exchanges: r && r.exchanges,
 		});
+		// A partial set is Degraded, not complete: name the exchanges with no body
+		// and leave a non-zero exit behind for whatever gates on this.
+		if (r && r.degraded) {
+			log(
+				"degraded: exchanges without a captured body:",
+				r.degraded.exchanges.join(", "),
+			);
+			process.exitCode = 1;
+		}
 		return r;
 	}
 
