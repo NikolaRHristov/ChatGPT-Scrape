@@ -360,23 +360,74 @@ function linearise(data) {
 	};
 }
 
+// Readiness is observed, not timed: the bus reports what the page has mounted,
+// so this waits on its frames and uses the deadline only to fail loudly. A
+// hidden tab reports scrollHeight 0, and a freshly navigated one shows a loader
+// until its first turn paints; both used to produce a walk that finished in one
+// step and still wrote a complete-looking archive.
+async function awaitFirstTurn(bus, { signal, timeoutMs = 60000 } = {}) {
+	const started = Date.now();
+	let logged = 0;
+	for (;;) {
+		if (signal && signal.aborted) throw abortError(signal.reason);
+		const snap = await bus.snapshot({ signal });
+		if (snap.scrollHeight > 1000 && snap.mounted.length > 0) return snap;
+		if (Date.now() - started > timeoutMs) {
+			const vis = await bus.cdp
+				.eval("document.visibilityState")
+				.catch(() => "unknown");
+			throw new Error(
+				"blocker: thread never painted (visibility=" +
+					vis +
+					" scrollHeight=" +
+					snap.scrollHeight +
+					" mounted=" +
+					snap.mounted.length +
+					" loading=" +
+					snap.loading +
+					") - open the conversation and let its first turn appear",
+			);
+		}
+		if (Date.now() - logged > 5000) {
+			logged = Date.now();
+			log(
+				"waiting for first turn: scrollHeight=" +
+					snap.scrollHeight +
+					" mounted=" +
+					snap.mounted.length +
+					" loading=" +
+					snap.loading,
+			);
+		}
+		await bus.idle(2, { signal, guardFrames: 60, guardMs: 250 });
+	}
+}
+
 // Prime upward until the bus reports no growth and no pending history load.
 // Priming may jump the container directly (the walk itself never does): each
 // jump fires a scroll event, the loader answers it, and idle() waits for the
-// resulting bus traffic to quiesce.
-async function primeTop(bus, { signal }) {
+// resulting bus traffic to quiesce. A loader that never clears is bounded: at
+// the top, with nothing growing, the page holds everything it is going to hold,
+// and spending the whole budget on a stuck flag only delays the walk.
+async function primeTop(bus, { signal, loadingGraceMs = 20000 } = {}) {
 	const JUMP =
 		"(() => { const s = document.querySelector('.thread-scroll-container') || document.scrollingElement; s.scrollTop = 0; return Math.round(s.scrollTop); })()";
 	let snap = await bus.idle(4, { signal });
 	let lastH = snap.scrollHeight;
 	let stable = 0;
+	let atTopSince = 0;
 	for (let i = 0; i < 500; i++) {
 		await bus.cdp.eval(JUMP);
 		snap = await bus.idle(4, { signal });
 		const grew = snap.scrollHeight !== lastH;
 		lastH = snap.scrollHeight;
-		if (!grew && snap.scrollTop <= 1 && !snap.loading) stable++;
-		else stable = 0;
+		if (snap.scrollTop <= 1 && !grew) {
+			if (!atTopSince) atTopSince = Date.now();
+			if (!snap.loading) stable++;
+		} else {
+			atTopSince = 0;
+			stable = 0;
+		}
 		if (i % 10 === 0)
 			log(
 				"prime up:",
@@ -395,6 +446,16 @@ async function primeTop(bus, { signal }) {
 			);
 			return snap;
 		}
+		if (atTopSince && Date.now() - atTopSince > loadingGraceMs) {
+			log(
+				"loader still reported after",
+				loadingGraceMs +
+					"ms at the top; proceeding (h=" +
+					snap.scrollHeight +
+					")",
+			);
+			return snap;
+		}
 	}
 	log("prime up cap reached; top=" + snap.scrollTop);
 	return snap;
@@ -403,6 +464,7 @@ async function primeTop(bus, { signal }) {
 async function phaseTop(cdp, bus, { signal }) {
 	await ensureOnConversation(cdp, { signal });
 	await bus.install();
+	await awaitFirstTurn(bus, { signal });
 	const snap = await primeTop(bus, { signal });
 	const batch = await bus.harvest([], true, true, { signal });
 	await bus.drain({ signal });
@@ -481,11 +543,20 @@ function firstByPayload(batch, spine) {
 async function phaseCapture(cdp, bus, { signal }) {
 	await ensureOnConversation(cdp, { signal });
 	await bus.install();
+	await awaitFirstTurn(bus, { signal });
 	const spine = readJson("spine.json");
 	if (spine.conversationId && spine.conversationId !== CONV_ID)
 		throw Error("spine.json belongs to a different conversation");
 	const payloadMessages = spine.messages.filter((m) => m.rendered);
 	await bus.expect(payloadMessages.length, { signal });
+	// capture primes itself: a thread left scrolled mid-way would otherwise
+	// archive only the part below the fold, with no error and a complete set
+	const primed = await primeTop(bus, { signal });
+	log(
+		"primed to top: top=" + primed.scrollTop,
+		"h=" + primed.scrollHeight,
+		"mounted=" + primed.mounted.length,
+	);
 
 	const store = bus.store || makeStore();
 	// The rail is an overlay painted by the page, on the same renderer thread the
@@ -568,6 +639,23 @@ async function phaseCapture(cdp, bus, { signal }) {
 				.flush()
 				.catch((e) => log("rail final patch:", e.message));
 	}
+
+	// A tall thread that never scrolled is a walk that never landed: the wheel
+	// went to a nested scroller or the tab was unrendered, and the archive would
+	// otherwise look complete with a handful of keys.
+	const end = await cdp
+		.eval(
+			`(() => { const s = document.querySelector(".thread-scroll-container") || document.scrollingElement; return s ? { top: Math.round(s.scrollTop), h: s.scrollHeight, c: s.clientHeight } : null; })()`,
+		)
+		.catch(() => null);
+	if (end && end.h > end.c * 2 && end.top <= 1)
+		throw new Error(
+			"blocker: the walk never moved (scrollTop=" +
+				end.top +
+				" of " +
+				end.h +
+				") - the thread was not rendered or the wheel missed its scroller",
+		);
 
 	if (bus.flushAck) await bus.flushAck();
 	const obs = store.list();
