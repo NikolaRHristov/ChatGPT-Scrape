@@ -7,69 +7,106 @@ documentation: screenshots, the demo, the diagram, and the assets pulled out of 
 
 ## Contents
 
-| <img src="rail.png" width="240"> | <img src="panel.png" width="240"> | <img src="rail-strip.png" width="90"> |
-|---|---|---|
-| rail + panel over the thread | panel at 2× — counters, sync, rows | strip at 3× — bands, marker |
+<p align="center">
+  <img src="demo.gif" alt="live capture: rail filling while the walk descends" width="880">
+</p>
+
+<p align="center"><em>The scraper walking a thread — the rail fills as the walk descends, the marker tracks scroll.</em></p>
 
 <p align="center">
-  <img src="demo.gif" alt="live capture: rail filling while the walk descends" width="720">
+  <img src="rail.png" alt="rail and panel over the thread" width="820">
 </p>
+
+<p align="center"><em>Full viewport: rail on the left, status panel bottom-right.</em></p>
+
+<p align="center">
+  <img src="panel.png" alt="panel close-up" width="520">
+  &nbsp;&nbsp;
+  <img src="rail-strip.png" alt="strip close-up" width="150">
+</p>
+
+<p align="center"><em>Left: the panel at 2× — counters, sync state, turn rows. Right: the strip at 3× — bands and the lens marker.</em></p>
 
 | File | Size | Shows |
 |---|---:|---|
-| `demo.gif` | 1.9 MB | live capture — rail filling as the walk descends, marker tracking scroll |
-| `rail.png` | 269 KB | full viewport: rail and panel over the thread |
+| `demo.gif` | 1.9 MB | live capture — rail filling, marker tracking scroll |
+| `rail.png` | 268 KB | full viewport: rail and panel over the thread |
 | `panel.png` | 54 KB | panel close-up at 2× — counters, sync state, turn rows |
 | `rail-strip.png` | 31 KB | strip close-up at 3× — bands and the lens marker |
-| `architecture.svg` | 7 KB | the four-engine graph, hand-authored |
-
-`demo.gif` is the hero of the top-level README. It is a **live** recording —
-`Page.startScreencast` over CDP while the scraper walked the thread — sampled to 8 fps and
-palette-quantised. No screen capture, no window focus taken.
+| `architecture.svg` | 6 KB | the four-engine graph, hand-authored |
 
 ## Captured diagrams
 
 The thread's own charts, extracted by `lib/asset-store.mjs` and written beside the markdown
-instead of inlined as `data:` URIs. `chart-NN.svg` is the local name; the `assets/` name it came
-from is in the manifest.
+instead of inlined as `data:` URIs.
 
-| | File | Source | Bytes |
-|---|---|---|---:|
-| <img src="svg/chart-01.svg" width="80"> | `chart-01.svg` | `svg-75438a1be030.svg` | 3541 B |
-| <img src="svg/chart-02.svg" width="80"> | `chart-02.svg` | `svg-caa85d0b4e37.svg` | 3017 B |
-| <img src="svg/chart-03.svg" width="80"> | `chart-03.svg` | `svg-a29908ddb714.svg` | 2823 B |
-| <img src="svg/chart-04.svg" width="80"> | `chart-04.svg` | `svg-cfea5145d880.svg` | 2450 B |
-| <img src="svg/chart-05.svg" width="80"> | `chart-05.svg` | `svg-f63c8e8846b9.svg` | 1985 B |
-| <img src="svg/chart-06.svg" width="80"> | `chart-06.svg` | `svg-d3355e265554.svg` | 1676 B |
-| <img src="svg/chart-07.svg" width="80"> | `chart-07.svg` | `svg-82a85d5cae80.svg` | 1355 B |
-| <img src="svg/chart-08.svg" width="80"> | `chart-08.svg` | `svg-e3fc26524cf1.svg` | 1230 B |
-| <img src="svg/chart-09.svg" width="80"> | `chart-09.svg` | `svg-d5ee79c62e6a.svg` | 1224 B |
-| <img src="svg/chart-10.svg" width="80"> | `chart-10.svg` | `svg-342832f416c4.svg` | 1188 B |
-| <img src="svg/chart-11.svg" width="80"> | `chart-11.svg` | `svg-8adf4b61c0a4.svg` | 751 B |
-| <img src="svg/chart-12.svg" width="80"> | `chart-12.svg` | `svg-7b9b0b14c700.svg` | 751 B |
-| <img src="svg/chart-13.svg" width="80"> | `chart-13.svg` | `svg-c5b30e777bd6.svg` | 751 B |
-| <img src="svg/chart-14.svg" width="80"> | `chart-14.svg` | `icon-b844b52749e9.svg` | 456 B |
-| <img src="svg/chart-15.svg" width="80"> | `chart-15.svg` | `icon-6416fb9db310.svg` | 456 B |
+<p align="center">
+  <img src="svg/chart-01.svg" alt="chart-01.svg" width="170">
+  <img src="svg/chart-02.svg" alt="chart-02.svg" width="170">
+  <img src="svg/chart-03.svg" alt="chart-03.svg" width="170">
+  <img src="svg/chart-04.svg" alt="chart-04.svg" width="170">
+  <img src="svg/chart-05.svg" alt="chart-05.svg" width="170">
+  <img src="svg/chart-06.svg" alt="chart-06.svg" width="170">
+  <img src="svg/chart-07.svg" alt="chart-07.svg" width="170">
+  <img src="svg/chart-08.svg" alt="chart-08.svg" width="170">
+  <img src="svg/chart-09.svg" alt="chart-09.svg" width="170">
+  <img src="svg/chart-10.svg" alt="chart-10.svg" width="170">
+</p>
+
+<p align="center"><em>Ten of the fifteen. Names are local; the `assets/` name is in the table.</em></p>
+
+| File | Source | Bytes |
+|---|---|---:|
+| `chart-01.svg` | `svg-75438a1be030.svg` | 3541 B |
+| `chart-02.svg` | `svg-caa85d0b4e37.svg` | 3017 B |
+| `chart-03.svg` | `svg-a29908ddb714.svg` | 2823 B |
+| `chart-04.svg` | `svg-cfea5145d880.svg` | 2450 B |
+| `chart-05.svg` | `svg-f63c8e8846b9.svg` | 1985 B |
+| `chart-06.svg` | `svg-d3355e265554.svg` | 1676 B |
+| `chart-07.svg` | `svg-82a85d5cae80.svg` | 1355 B |
+| `chart-08.svg` | `svg-e3fc26524cf1.svg` | 1230 B |
+| `chart-09.svg` | `svg-d5ee79c62e6a.svg` | 1224 B |
+| `chart-10.svg` | `svg-342832f416c4.svg` | 1188 B |
+| `chart-11.svg` | `svg-8adf4b61c0a4.svg` | 751 B |
+| `chart-12.svg` | `svg-7b9b0b14c700.svg` | 751 B |
+| `chart-13.svg` | `svg-c5b30e777bd6.svg` | 751 B |
+| `chart-14.svg` | `icon-b844b52749e9.svg` | 456 B |
+| `chart-15.svg` | `icon-6416fb9db310.svg` | 456 B |
 
 ## Captured icons
 
 UI icons from the same capture. They are chrome, not content — the store records them and lists
 them, but never inlines them into a message body.
 
-| | File | Bytes |
+<p align="center">
+  <img src="svg/svg-01.svg" alt="svg-01.svg" width="30">
+  <img src="svg/svg-02.svg" alt="svg-02.svg" width="30">
+  <img src="svg/svg-03.svg" alt="svg-03.svg" width="30">
+  <img src="svg/svg-04.svg" alt="svg-04.svg" width="30">
+  <img src="svg/svg-05.svg" alt="svg-05.svg" width="30">
+  <img src="svg/svg-06.svg" alt="svg-06.svg" width="30">
+  <img src="svg/svg-07.svg" alt="svg-07.svg" width="30">
+  <img src="svg/svg-08.svg" alt="svg-08.svg" width="30">
+  <img src="svg/svg-09.svg" alt="svg-09.svg" width="30">
+  <img src="svg/svg-10.svg" alt="svg-10.svg" width="30">
+  <img src="svg/svg-11.svg" alt="svg-11.svg" width="30">
+  <img src="svg/svg-12.svg" alt="svg-12.svg" width="30">
+</p>
+
+| File | Source | Bytes |
 |---|---|---:|
-| <img src="svg/svg-01.svg" width="18"> | `svg-01.svg` | 7421 B |
-| <img src="svg/svg-02.svg" width="18"> | `svg-02.svg` | 4826 B |
-| <img src="svg/svg-03.svg" width="18"> | `svg-03.svg` | 4113 B |
-| <img src="svg/svg-04.svg" width="18"> | `svg-04.svg` | 3742 B |
-| <img src="svg/svg-05.svg" width="18"> | `svg-05.svg` | 3539 B |
-| <img src="svg/svg-06.svg" width="18"> | `svg-06.svg` | 3282 B |
-| <img src="svg/svg-07.svg" width="18"> | `svg-07.svg` | 2730 B |
-| <img src="svg/svg-08.svg" width="18"> | `svg-08.svg` | 2710 B |
-| <img src="svg/svg-09.svg" width="18"> | `svg-09.svg` | 2540 B |
-| <img src="svg/svg-10.svg" width="18"> | `svg-10.svg` | 2400 B |
-| <img src="svg/svg-11.svg" width="18"> | `svg-11.svg` | 2335 B |
-| <img src="svg/svg-12.svg" width="18"> | `svg-12.svg` | 2301 B |
+| `svg-01.svg` | `svg-e10da3ba7187.svg` | 7421 B |
+| `svg-02.svg` | `svg-da1c9d0515fa.svg` | 4826 B |
+| `svg-03.svg` | `svg-49dca580c75c.svg` | 4113 B |
+| `svg-04.svg` | `svg-a443f5e06d8a.svg` | 3742 B |
+| `svg-05.svg` | `svg-782d8dcd0ed6.svg` | 3539 B |
+| `svg-06.svg` | `svg-718779e060d5.svg` | 3282 B |
+| `svg-07.svg` | `svg-2ddb22d718d5.svg` | 2730 B |
+| `svg-08.svg` | `svg-3fc0abf131a0.svg` | 2710 B |
+| `svg-09.svg` | `svg-e08242a740f4.svg` | 2540 B |
+| `svg-10.svg` | `svg-f5b37c9d4695.svg` | 2400 B |
+| `svg-11.svg` | `icon-9cd99f12ae3a.svg` | 2335 B |
+| `svg-12.svg` | `svg-2393ad38f358.svg` | 2301 B |
 
 Full machine-readable list: [`svg/manifest.json`](svg/manifest.json) — `icons` and `charts`
 arrays, each entry carrying `file`, `source` and `bytes`.

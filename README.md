@@ -36,17 +36,22 @@ that survives restarts.
 
 ## Screenshots
 
-| Shot                                       | Shows                                | File                  |
-| ------------------------------------------ | ------------------------------------ | --------------------- |
-| <img src="docs/rail.png" width="330">      | rail + panel over the live thread    | `docs/rail.png`       |
-| <img src="docs/panel.png" width="330">     | panel close-up: counters, sync, rows | `docs/panel.png`      |
-| <img src="docs/rail-strip.png" width="80"> | strip close-up: bands, lens marker   | `docs/rail-strip.png` |
+<p align="center">
+  <img src="docs/rail.png" alt="rail and panel over a live thread" width="820">
+</p>
 
-The empty-conversation case (`expected: 0`, no error) is covered in
-[Limits](#limits).
+<p align="center"><em>Rail on the left, status panel bottom-right, over the live thread.</em></p>
 
-Captured against a **rendered** tab. A backgrounded tab reports `0×0` rects and
-yields blank frames.
+<p align="center">
+  <img src="docs/panel.png" alt="status panel close-up" width="520">
+  &nbsp;&nbsp;
+  <img src="docs/rail-strip.png" alt="rail strip close-up" width="150">
+</p>
+
+<p align="center"><em>Left: panel at 2× — counters, sync state, turn rows. Right: strip at 3× — bands and the lens marker.</em></p>
+
+Captured against a **rendered** tab.
+A backgrounded tab reports `0×0` rects and yields blank frames.
 
 ---
 
@@ -74,26 +79,40 @@ Screenshots, the demo GIF and the captured diagrams live in
 
 ## Captured diagrams
 
-These are not icons — they are the thread's own charts, extracted by the asset
-store and written beside the markdown instead of inlined as `data:` URIs.
+The thread's own charts, extracted by the asset store and written beside the markdown
+instead of inlined as `data:` URIs.
 
-|                                               | File           |  Bytes |
-| --------------------------------------------- | -------------- | -----: |
-| <img src="docs/svg/chart-01.svg" width="110"> | `chart-01.svg` | 3541 B |
-| <img src="docs/svg/chart-02.svg" width="110"> | `chart-02.svg` | 3017 B |
-| <img src="docs/svg/chart-03.svg" width="110"> | `chart-03.svg` | 2823 B |
-| <img src="docs/svg/chart-04.svg" width="110"> | `chart-04.svg` | 2450 B |
-| <img src="docs/svg/chart-05.svg" width="110"> | `chart-05.svg` | 1985 B |
-| <img src="docs/svg/chart-06.svg" width="110"> | `chart-06.svg` | 1676 B |
-| <img src="docs/svg/chart-07.svg" width="110"> | `chart-07.svg` | 1355 B |
-| <img src="docs/svg/chart-08.svg" width="110"> | `chart-08.svg` | 1230 B |
+<p align="center">
+  <img src="docs/svg/chart-01.svg" alt="chart-01.svg" width="150">
+  <img src="docs/svg/chart-02.svg" alt="chart-02.svg" width="150">
+  <img src="docs/svg/chart-03.svg" alt="chart-03.svg" width="150">
+  <img src="docs/svg/chart-04.svg" alt="chart-04.svg" width="150">
+  <img src="docs/svg/chart-05.svg" alt="chart-05.svg" width="150">
+  <img src="docs/svg/chart-06.svg" alt="chart-06.svg" width="150">
+</p>
 
-All 15 are in [`docs/svg/`](docs/svg/), listed in
-[`docs/svg/manifest.json`](docs/svg/manifest.json) with their original `assets/`
-names. The store dedupes by id and content sha and normalises each SVG to carry
-an intrinsic height, so they render at the right size.
+<p align="center"><em>Six of the fifteen — collateral sensitivity, LTV gauges, scenario bars.</em></p>
 
-Screenshots, the demo and the captured diagrams live in [`docs/`](docs/README.md).
+| File | Source | Bytes |
+|---|---|---:|
+| `chart-01.svg` | `svg-75438a1be030.svg` | 3541 |
+| `chart-02.svg` | `svg-caa85d0b4e37.svg` | 3017 |
+| `chart-03.svg` | `svg-a29908ddb714.svg` | 2823 |
+| `chart-04.svg` | `svg-cfea5145d880.svg` | 2450 |
+| `chart-05.svg` | `svg-f63c8e8846b9.svg` | 1985 |
+| `chart-06.svg` | `svg-d3355e265554.svg` | 1676 |
+| `chart-07.svg` | `svg-82a85d5cae80.svg` | 1355 |
+| `chart-08.svg` | `svg-e3fc26524cf1.svg` | 1230 |
+| `chart-09.svg` | `svg-d5ee79c62e6a.svg` | 1224 |
+| `chart-10.svg` | `svg-342832f416c4.svg` | 1188 |
+| `chart-11.svg` | `svg-8adf4b61c0a4.svg` | 751 |
+| `chart-12.svg` | `svg-7b9b0b14c700.svg` | 751 |
+| `chart-13.svg` | `svg-c5b30e777bd6.svg` | 751 |
+| `chart-14.svg` | `icon-b844b52749e9.svg` | 456 |
+| `chart-15.svg` | `icon-6416fb9db310.svg` | 456 |
+
+All fifteen live in [`docs/svg/`](docs/svg/), listed in [`docs/svg/manifest.json`](docs/svg/manifest.json)
+with their original `assets/` names.
 
 ---
 
