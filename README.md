@@ -12,17 +12,13 @@ what it finds back over a runtime binding. An append-only journal that survives
 restarts, and an assembler that turns journal + payload into the archive.
 
 <p align="center">
-  <img src="docs/demo.gif?v=3d5040b8" alt="The scraper walking a thread: rail filling, marker tracking scroll" width="880">
+  <img src="docs/demo-hd.webp?v=9f43e26f" alt="The scraper walking a thread: rail filling, marker tracking scroll" width="880">
 </p>
 
-<p align="center"><em>Live capture: the rail fills as the walk descends, the marker tracks scroll.</em></p>
+<p align="center"><em>Live capture at 1920×988, ~29.7 fps: the rail fills as the walk descends, the marker tracks scroll.</em></p>
 
-A sharper copy of the same take is in [`docs/demo.webp`](docs/demo.webp)
-(animated WebP, 1.9 MB) and the full-quality one in
-[`docs/demo-hd.webp`](docs/demo-hd.webp) - 1920×988 at the source's ~29.7 fps,
-45 MB, stored with Git LFS. GitHub renders only the first frame of an animated
-WebP, so the GIF above is the only version that actually plays here; the links
-open the real files.
+Smaller copies of the same take: [`docs/demo.webp`](docs/demo.webp) (1.9 MB) and
+[`docs/demo.gif`](docs/demo.gif) (3.1 MB), both 640 px.
 
 ---
 

@@ -9,15 +9,13 @@ pulled out of a real thread.
 ## Contents
 
 <p align="center">
-  <img src="demo.gif?v=3d5040b8" alt="live capture: rail filling while the walk descends" width="880">
+  <img src="demo-hd.webp?v=9f43e26f" alt="live capture: rail filling while the walk descends" width="880">
 </p>
 
-<p align="center"><em>The scraper walking a thread - the rail fills as the walk descends, the marker tracks scroll.</em></p>
+<p align="center"><em>The scraper walking a thread at 1920×988, ~29.7 fps - the rail fills as the walk descends, the marker tracks scroll.</em></p>
 
-**The HD take:** [`demo-hd.webp`](demo-hd.webp) - 1920×988, ~29.7 fps, 761
-frames, 45 MB (Git LFS). GitHub cannot animate WebP, so it is linked rather than
-embedded: download it, or open the raw URL, and it plays at full rate and full
-resolution.
+**Smaller copies:** [`demo.webp`](demo.webp) (1.9 MB) and [`demo.gif`](demo.gif)
+(3.1 MB), both 640 px. The HD file is 45 MB and lives in Git LFS.
 
 <p align="center">
   <img src="rail.png?v=d2a10555" alt="rail and panel over the thread" width="820">
