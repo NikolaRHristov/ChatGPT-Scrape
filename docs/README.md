@@ -28,13 +28,13 @@ pulled out of a real thread.
 
 <p align="center"><em>Left: the panel at 2× - counters, sync state, turn rows. Right: the strip at 3× - bands and the lens marker.</em></p>
 
-| File               |   Size | Shows                                                                               |
-| ------------------ | -----: | ----------------------------------------------------------------------------------- |
-| `demo-hd.webp` | 45 MB | demo rendering in real time |
-| `rail.png`         | 268 KB | full viewport: rail and panel over the thread                                       |
-| `panel.png`        |  54 KB | panel close-up at 2× - counters, sync state, turn rows                              |
-| `rail-strip.png`   |  31 KB | strip close-up at 3× - bands and the lens marker                                    |
-| `architecture.svg` |   7 KB | the page-driven graph: walker, binding, credit                                      |
+| File               |   Size | Shows                                                  |
+| ------------------ | -----: | ------------------------------------------------------ |
+| `demo-hd.webp`     |  45 MB | demo rendering in real time                            |
+| `rail.png`         | 268 KB | full viewport: rail and panel over the thread          |
+| `panel.png`        |  54 KB | panel close-up at 2× - counters, sync state, turn rows |
+| `rail-strip.png`   |  31 KB | strip close-up at 3× - bands and the lens marker       |
+| `architecture.svg` |   7 KB | the page-driven graph: walker, binding, credit         |
 
 ## Captured diagrams
 
@@ -137,8 +137,9 @@ cp conversations/<slug>/assets/*.svg docs/svg/
 - A screenshot must come from a rendered tab. Activate it with
   `Emulation.setFocusEmulationEnabled` + `Page.setWebLifecycleState("active")` -
   never `Page.bringToFront`.
-- `demo-hd.webp` is the only demo: full resolution, native frame rate, stored with Git LFS. Re-encode
-  from the source take rather than adding downscaled copies.
+- `demo-hd.webp` is the only demo: full resolution, native frame rate, stored
+  with Git LFS. Re-encode from the source take rather than adding downscaled
+  copies.
 - Diagrams and icons belong here, never in `example/`.
 - Editing `page/engines/*.js` requires a **daemon restart**, not just `hud on` -
   `lib/engines/rail.mjs` reads the file at import time, so a running daemon

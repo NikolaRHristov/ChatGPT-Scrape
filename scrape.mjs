@@ -737,6 +737,19 @@ async function phaseAssemble() {
 				CONV_ID +
 				" - run the payload phase for this conversation first",
 		);
+	// A build that threw leaves its temp tree behind: the swap only runs on
+	// success. Sweep any stale `<slug>.building` before starting a new one.
+	const convDir = path.join(OUT, "conversations");
+	if (fs.existsSync(convDir))
+		fs.readdirSync(convDir)
+			.filter((n) => n.startsWith(".") && n.endsWith(".building"))
+			.forEach((n) => {
+				fs.rmSync(path.join(convDir, n), {
+					recursive: true,
+					force: true,
+				});
+				log("removed stale build dir:", n);
+			});
 	const obs = readJournal(path.join(OUT, "observations.jsonl"));
 	const r = await assembleConversation({
 		out: OUT,

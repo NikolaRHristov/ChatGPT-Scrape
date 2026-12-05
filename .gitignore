@@ -1,4 +1,6 @@
-# Capture data — produced by the scraper, never committed.
+!/example/**/*
+
+# Capture data - produced by the scraper, never committed.
 # Everything here is either re-fetchable from the page or rebuilt by `assemble`.
 observations.jsonl
 spine.json
@@ -24,11 +26,11 @@ hud.png
 # OS noise
 .DS_Store
 
+# An assemble that threw leaves its temp tree behind
+*.building
+
 # Dependencies (not used here today, ignored if ever added)
 node_modules/
 
-!/example/**/*
-
 docs/demo-frames/*.jpg
 pnpm-lock.yaml
-example/.DS_Store
