@@ -715,6 +715,17 @@ async function phaseAssemble() {
 	URL_PREFIX =
 		URL_PREFIX || argOf("url") || "https://chatgpt.com/c/" + CONV_ID;
 	const spine = readJson("spine.json");
+	// A spine belongs to one conversation. Assembling it under another id writes a
+	// complete-looking archive of the wrong thread under a new directory - which is
+	// how six duplicates appeared in a single run.
+	if (spine.conversationId && spine.conversationId !== CONV_ID)
+		throw new Error(
+			"blocker: spine.json belongs to " +
+				spine.conversationId +
+				", not " +
+				CONV_ID +
+				" - run the payload phase for this conversation first",
+		);
 	const obs = readJournal(path.join(OUT, "observations.jsonl"));
 	const r = await assembleConversation({
 		out: OUT,
