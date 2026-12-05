@@ -739,8 +739,9 @@ async function phaseAssemble() {
 		);
 	// A build that threw leaves its temp tree behind: the swap only runs on
 	// success. Sweep any stale `<slug>.building` before starting a new one.
-	const convDir = path.join(OUT, "conversations");
-	if (fs.existsSync(convDir))
+	const sweepBuildDirs = () => {
+		const convDir = path.join(OUT, "conversations");
+		if (!fs.existsSync(convDir)) return;
 		fs.readdirSync(convDir)
 			.filter((n) => n.startsWith(".") && n.endsWith(".building"))
 			.forEach((n) => {
@@ -748,16 +749,26 @@ async function phaseAssemble() {
 					recursive: true,
 					force: true,
 				});
-				log("removed stale build dir:", n);
+				log("removed build dir:", n);
 			});
+	};
+	// Once before the build, for a tree a crashed run left behind, and once on the
+	// way out, because only the successful swap removes the tree this build wrote.
+	sweepBuildDirs();
 	const obs = readJournal(path.join(OUT, "observations.jsonl"));
-	const r = await assembleConversation({
-		out: OUT,
-		spine,
-		observations: obs,
-		url: URL_PREFIX,
-		convId: CONV_ID,
-	});
+	let r;
+	try {
+		r = await assembleConversation({
+			out: OUT,
+			spine,
+			observations: obs,
+			url: URL_PREFIX,
+			convId: CONV_ID,
+		});
+	} catch (e) {
+		sweepBuildDirs();
+		throw e;
+	}
 	log("assemble:", JSON.stringify(r));
 	return r;
 }
