@@ -12,7 +12,7 @@ what it finds back over a runtime binding. An append-only journal that survives
 restarts, and an assembler that turns journal + payload into the archive.
 
 <p align="center">
-  <img src="docs/demo.gif" alt="The scraper walking a thread: rail filling, marker tracking scroll" width="880">
+  <img src="docs/demo.gif?v=3d5040b8" alt="The scraper walking a thread: rail filling, marker tracking scroll" width="880">
 </p>
 
 <p align="center"><em>Live capture: the rail fills as the walk descends, the marker tracks scroll.</em></p>
@@ -184,7 +184,7 @@ never inlined; a standalone glyph is content, whatever its size.
 ## Architecture
 
 <p align="center">
-  <img src="docs/architecture.svg" alt="A page-side walker pushing packets to Node over a runtime binding, with the rail painted in the page" width="900">
+  <img src="docs/architecture.svg?v=fec9f73f" alt="A page-side walker pushing packets to Node over a runtime binding, with the rail painted in the page" width="900">
 </p>
 
 <details>
@@ -316,15 +316,15 @@ Green means **observed identity**. Not "the payload says it rendered".
 ## Screenshots
 
 <p align="center">
-  <img src="docs/rail.png" alt="rail and panel over a live thread" width="820">
+  <img src="docs/rail.png?v=d2a10555" alt="rail and panel over a live thread" width="820">
 </p>
 
 <p align="center"><em>Rail on the left, status panel bottom-right, over the live thread.</em></p>
 
 <p align="center">
-  <img src="docs/panel.png" alt="status panel close-up" width="520">
+  <img src="docs/panel.png?v=8e08239a" alt="status panel close-up" width="520">
   &nbsp;&nbsp;
-  <img src="docs/rail-strip.png" alt="rail strip close-up" width="150">
+  <img src="docs/rail-strip.png?v=93297909" alt="rail strip close-up" width="150">
 </p>
 
 <p align="center"><em>Left: panel at 2× - counters, sync state, turn rows. Right: strip at 3× - bands and the lens marker.</em></p>
@@ -340,12 +340,12 @@ The thread's own charts, extracted by the asset store and written beside the
 markdown instead of inlined as `data:` URIs.
 
 <p align="center">
-  <img src="docs/svg/chart-01.svg" alt="chart-01.svg" width="150">
-  <img src="docs/svg/chart-02.svg" alt="chart-02.svg" width="150">
-  <img src="docs/svg/chart-03.svg" alt="chart-03.svg" width="150">
-  <img src="docs/svg/chart-04.svg" alt="chart-04.svg" width="150">
-  <img src="docs/svg/chart-05.svg" alt="chart-05.svg" width="150">
-  <img src="docs/svg/chart-06.svg" alt="chart-06.svg" width="150">
+  <img src="docs/svg/chart-01.svg?v=75438a1b" alt="chart-01.svg" width="150">
+  <img src="docs/svg/chart-02.svg?v=caa85d0b" alt="chart-02.svg" width="150">
+  <img src="docs/svg/chart-03.svg?v=a29908dd" alt="chart-03.svg" width="150">
+  <img src="docs/svg/chart-04.svg?v=cfea5145" alt="chart-04.svg" width="150">
+  <img src="docs/svg/chart-05.svg?v=f63c8e88" alt="chart-05.svg" width="150">
+  <img src="docs/svg/chart-06.svg?v=d3355e26" alt="chart-06.svg" width="150">
 </p>
 
 <p align="center"><em>Six of the fifteen - collateral sensitivity, LTV gauges, scenario bars.</em></p>

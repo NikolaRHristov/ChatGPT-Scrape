@@ -9,21 +9,21 @@ pulled out of a real thread.
 ## Contents
 
 <p align="center">
-  <img src="demo.gif" alt="live capture: rail filling while the walk descends" width="880">
+  <img src="demo.gif?v=3d5040b8" alt="live capture: rail filling while the walk descends" width="880">
 </p>
 
 <p align="center"><em>The scraper walking a thread - the rail fills as the walk descends, the marker tracks scroll.</em></p>
 
 <p align="center">
-  <img src="rail.png" alt="rail and panel over the thread" width="820">
+  <img src="rail.png?v=d2a10555" alt="rail and panel over the thread" width="820">
 </p>
 
 <p align="center"><em>Full viewport: rail on the left, status panel bottom-right.</em></p>
 
 <p align="center">
-  <img src="panel.png" alt="panel close-up" width="520">
+  <img src="panel.png?v=8e08239a" alt="panel close-up" width="520">
   &nbsp;&nbsp;
-  <img src="rail-strip.png" alt="strip close-up" width="150">
+  <img src="rail-strip.png?v=93297909" alt="strip close-up" width="150">
 </p>
 
 <p align="center"><em>Left: the panel at 2× - counters, sync state, turn rows. Right: the strip at 3× - bands and the lens marker.</em></p>
@@ -44,16 +44,16 @@ The thread's own charts, extracted by `lib/asset-store.mjs` and written beside
 the markdown instead of inlined as `data:` URIs.
 
 <p align="center">
-  <img src="svg/chart-01.svg" alt="chart-01.svg" width="170">
-  <img src="svg/chart-02.svg" alt="chart-02.svg" width="170">
-  <img src="svg/chart-03.svg" alt="chart-03.svg" width="170">
-  <img src="svg/chart-04.svg" alt="chart-04.svg" width="170">
-  <img src="svg/chart-05.svg" alt="chart-05.svg" width="170">
-  <img src="svg/chart-06.svg" alt="chart-06.svg" width="170">
-  <img src="svg/chart-07.svg" alt="chart-07.svg" width="170">
-  <img src="svg/chart-08.svg" alt="chart-08.svg" width="170">
-  <img src="svg/chart-09.svg" alt="chart-09.svg" width="170">
-  <img src="svg/chart-10.svg" alt="chart-10.svg" width="170">
+  <img src="svg/chart-01.svg?v=75438a1b" alt="chart-01.svg" width="170">
+  <img src="svg/chart-02.svg?v=caa85d0b" alt="chart-02.svg" width="170">
+  <img src="svg/chart-03.svg?v=a29908dd" alt="chart-03.svg" width="170">
+  <img src="svg/chart-04.svg?v=cfea5145" alt="chart-04.svg" width="170">
+  <img src="svg/chart-05.svg?v=f63c8e88" alt="chart-05.svg" width="170">
+  <img src="svg/chart-06.svg?v=d3355e26" alt="chart-06.svg" width="170">
+  <img src="svg/chart-07.svg?v=82a85d5c" alt="chart-07.svg" width="170">
+  <img src="svg/chart-08.svg?v=e3fc2652" alt="chart-08.svg" width="170">
+  <img src="svg/chart-09.svg?v=d5ee79c6" alt="chart-09.svg" width="170">
+  <img src="svg/chart-10.svg?v=342832f4" alt="chart-10.svg" width="170">
 </p>
 
 <p align="center"><em>Ten of the fifteen. Names are local; the `assets/` name is in the table.</em></p>
@@ -84,18 +84,18 @@ content, whatever its size, and is numbered into the transcript as
 `![](assets/...)` like any other asset.
 
 <p align="center">
-  <img src="svg/svg-01.svg" alt="svg-01.svg" width="30">
-  <img src="svg/svg-02.svg" alt="svg-02.svg" width="30">
-  <img src="svg/svg-03.svg" alt="svg-03.svg" width="30">
-  <img src="svg/svg-04.svg" alt="svg-04.svg" width="30">
-  <img src="svg/svg-05.svg" alt="svg-05.svg" width="30">
-  <img src="svg/svg-06.svg" alt="svg-06.svg" width="30">
-  <img src="svg/svg-07.svg" alt="svg-07.svg" width="30">
-  <img src="svg/svg-08.svg" alt="svg-08.svg" width="30">
-  <img src="svg/svg-09.svg" alt="svg-09.svg" width="30">
-  <img src="svg/svg-10.svg" alt="svg-10.svg" width="30">
-  <img src="svg/svg-11.svg" alt="svg-11.svg" width="30">
-  <img src="svg/svg-12.svg" alt="svg-12.svg" width="30">
+  <img src="svg/svg-01.svg?v=6dfbeb86" alt="svg-01.svg" width="30">
+  <img src="svg/svg-02.svg?v=490c0a02" alt="svg-02.svg" width="30">
+  <img src="svg/svg-03.svg?v=7929acf4" alt="svg-03.svg" width="30">
+  <img src="svg/svg-04.svg?v=4bfb0be4" alt="svg-04.svg" width="30">
+  <img src="svg/svg-05.svg?v=bad7183b" alt="svg-05.svg" width="30">
+  <img src="svg/svg-06.svg?v=b96423bc" alt="svg-06.svg" width="30">
+  <img src="svg/svg-07.svg?v=16d988f3" alt="svg-07.svg" width="30">
+  <img src="svg/svg-08.svg?v=a0fcb625" alt="svg-08.svg" width="30">
+  <img src="svg/svg-09.svg?v=c1d02173" alt="svg-09.svg" width="30">
+  <img src="svg/svg-10.svg?v=15894875" alt="svg-10.svg" width="30">
+  <img src="svg/svg-11.svg?v=16b0b1f5" alt="svg-11.svg" width="30">
+  <img src="svg/svg-12.svg?v=99b4f95c" alt="svg-12.svg" width="30">
 </p>
 
 | File         | Source                  |  Bytes |
