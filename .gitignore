@@ -1,0 +1,31 @@
+# Capture data — produced by the scraper, never committed.
+# Everything here is either re-fetchable from the page or rebuilt by `assemble`.
+observations.jsonl
+spine.json
+tail.jsonl
+raw/
+conversations/
+messages/
+cache/
+assets/
+*.jsonl
+
+# Runtime output
+daemon.log
+run.log
+Run.json
+*.log
+
+# Scratch probes and benchmarks
+tmp-*.mjs
+bench-*.mjs
+*.tmp
+hud.png
+
+# OS noise
+.DS_Store
+
+# Dependencies (not used here today, ignored if ever added)
+node_modules/
+
+!/example/**/*
