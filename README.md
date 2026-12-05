@@ -53,8 +53,11 @@ node scrape.mjs assemble --url "https://chatgpt.com/c/<id>"
 ```
 
 `capture` needs the thread open in the tab - it drives the page you are already
-looking at, and refuses to guess. `assemble` never opens a browser: it reads
-`spine.json` and `observations.jsonl`, so re-rendering an archive is free.
+looking at, and refuses to guess. Before it walks it waits for the first turn to
+paint, primes itself to the top (a thread left scrolled mid-way would otherwise
+archive only the part below the fold), and refuses to write an archive from a
+walk that never moved. `assemble` never opens a browser: it reads `spine.json`
+and `observations.jsonl`, so re-rendering an archive is free.
 
 The daemon is optional, and only for the live overlay and a REPL:
 
@@ -410,8 +413,17 @@ DOM never renders as answer text.
 - **Inert classes.** No stylesheet is captured. `var(--color-surface-elevated)`
   does not resolve outside ChatGPT.
 - **Virtualiser recycles nodes** before observers see the old content.
-- **Unmatched observations** (~9 per pass) are prompts without a `messageId`.
-  Counted separately, never guessed.
+- **Unmatched observations** are records the journal holds for a conversation it
+  is not assembling: `observations.jsonl` is append-only and shared by every
+  thread captured from the same directory, so a sibling thread's identities land
+  here. Resolve them against the payload before reading one as a gap. Counted
+  separately, never guessed.
 - **Journal grows by revision.** 58 keys → 28 MB in one pass. Run `compact`.
 - **No live production archive is claimed** by the tests. They use synthetic
   DOM. Results in `TEST-RESULTS.txt`.
+
+---
+
+## License
+
+[CC0 1.0 Universal](LICENSE) - this work is dedicated to the public domain.
