@@ -4,19 +4,19 @@
 - hosts: **9**
 - in `safe_urls` but never in text: **205**
 
-| # | host | uses | link |
-|---|---|---|---|
-| 1 | reuters.com | 4 | <https://reuters.com/> |
-| 2 | farside.co.uk | 2 | <https://farside.co.uk/> |
-| 3 | forbes.com | 2 | <https://forbes.com/> |
-| 4 | sec.gov | 2 | <https://sec.gov/> |
-| 5 | www.forbes.com | 2 | <https://www.forbes.com/profile/donald-trump/> |
-| 6 | www.statmuse.com | 2 | <https://www.statmuse.com/money/ask/bitcoin-price-last-7-days> |
-| 7 | farside.co.uk | 1 | <https://farside.co.uk/bitcoin-etf-flow-all-data/> |
-| 8 | tollbit.forbes.com | 1 | <https://tollbit.forbes.com/sites/danalexander/2026/11/30/trumps-net-worth-falls-nearly-300-million-as-crypto-ventures-falter/> |
-| 9 | www.reuters.com | 1 | <https://www.reuters.com/business/finance/trump-linked-crypto-token-plummets-investor-losses-hit-18-billion-2026-11-30/> |
-| 10 | www.reuters.com | 1 | <https://www.reuters.com/world/trump-media-transfers-25-million-cover-blockchaincom-margin-call-source-says-2026-12-04/> |
-| 11 | www.sec.gov | 1 | <https://www.sec.gov/Archives/edgar/data/1849635/000143774926038692/djt20261202_425.htm> |
+| #   | host               | uses | link                                                                                                                            |
+| --- | ------------------ | ---- | ------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | reuters.com        | 4    | <https://reuters.com/>                                                                                                          |
+| 2   | farside.co.uk      | 2    | <https://farside.co.uk/>                                                                                                        |
+| 3   | forbes.com         | 2    | <https://forbes.com/>                                                                                                           |
+| 4   | sec.gov            | 2    | <https://sec.gov/>                                                                                                              |
+| 5   | www.forbes.com     | 2    | <https://www.forbes.com/profile/donald-trump/>                                                                                  |
+| 6   | www.statmuse.com   | 2    | <https://www.statmuse.com/money/ask/bitcoin-price-last-7-days>                                                                  |
+| 7   | farside.co.uk      | 1    | <https://farside.co.uk/bitcoin-etf-flow-all-data/>                                                                              |
+| 8   | tollbit.forbes.com | 1    | <https://tollbit.forbes.com/sites/danalexander/2026/11/30/trumps-net-worth-falls-nearly-300-million-as-crypto-ventures-falter/> |
+| 9   | www.reuters.com    | 1    | <https://www.reuters.com/business/finance/trump-linked-crypto-token-plummets-investor-losses-hit-18-billion-2026-11-30/>        |
+| 10  | www.reuters.com    | 1    | <https://www.reuters.com/world/trump-media-transfers-25-million-cover-blockchaincom-margin-call-source-says-2026-12-04/>        |
+| 11  | www.sec.gov        | 1    | <https://www.sec.gov/Archives/edgar/data/1849635/000143774926038692/djt20261202_425.htm>                                        |
 
 ## Seen by the page but never linked in text
 

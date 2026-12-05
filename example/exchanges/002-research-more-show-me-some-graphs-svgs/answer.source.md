@@ -1,30 +1,34 @@
 # Bitcoin crash monitor — December 5, 2026
 
-The deeper research points to three simultaneous problems: a cryptocurrency security scare, institutional capital withdrawals, and a cascading liquidation of leveraged positions.
+The deeper research points to three simultaneous problems: a cryptocurrency
+security scare, institutional capital withdrawals, and a cascading liquidation
+of leveraged positions.
 
-Trump Media's exposure is particularly interesting because its Bitcoin-backed loans have contractual liquidation thresholds. We can model those mathematically rather than simply speculate about Trump's wealth.
+Trump Media's exposure is particularly interesting because its Bitcoin-backed
+loans have contractual liquidation thresholds. We can model those mathematically
+rather than simply speculate about Trump's wealth.
 
 1. Bitcoin market dashboard
 
-*Latest retrieved BTC price*
+_Latest retrieved BTC price_
 
 $42,256
 
-*StatMuse price snapshot*
+_StatMuse price snapshot_
 
-*Today's recorded intraday low*
+_Today's recorded intraday low_
 
 $40,833
 
-*Drawdown from record high*
+_Drawdown from record high_
 
 −66.5%
 
-*Two-day crypto liquidations*
+_Two-day crypto liquidations_
 
 $7B+
 
-*Five-session BTC ETF outflows*
+_Five-session BTC ETF outflows_
 
 ```text
 
@@ -35,7 +39,7 @@ $1.8B
 
 12.6 / 100
 
-*Deeply oversold*
+_Deeply oversold_
 
 ---
 
@@ -49,7 +53,7 @@ $42,256
 
 −18.4%
 
-*Hourly closing prices, December 4–5*
+_Hourly closing prices, December 4–5_
 
 ```svelte
       <line x1="42" x2="348" y1={184-(v-40000)/12000*160} y2={184-(v-40000)/12000*160} stroke="currentColor" opacity=".12" strokeDasharray="3 4"/>
@@ -74,13 +78,14 @@ ${v/1000}k
     {/each}
 ```
 
-*Actual hourly observations from
-StatMuse
+*Actual hourly observations from StatMuse
+
 ```svelte
 . Time labels follow the provider. <Cite ref="turn551871view3"/>*
 ```
 
-The price is struggling to sustain rebounds. After recovering above $45,000 this morning, Bitcoin fell below $41,000 before partially recovering again.
+The price is struggling to sustain rebounds. After recovering above $45,000 this
+morning, Bitcoin fell below $41,000 before partially recovering again.
 
 2. Anatomy of the liquidation cascade
 
@@ -112,17 +117,20 @@ Other liquidations
 
 Self-reinforcing deleveraging cycle
 
-This feedback loop explains why prices can fall much further than the original news alone might justify. Forced sellers have less discretion over when they exit.
+This feedback loop explains why prices can fall much further than the original
+news alone might justify. Forced sellers have less discretion over when they
+exit.
 
 3. Institutional money is leaving Bitcoin
 
-US spot Bitcoin ETF net capital flows, in millions of dollars, over the last five trading sessions.
+US spot Bitcoin ETF net capital flows, in millions of dollars, over the last
+five trading sessions.
 
 ### −$1.799 billion
 
-*November 30 – December 4, 2026*
+_November 30 – December 4, 2026_
 
-```svelte
+````svelte
       <line x1="43" x2="340" y1={51-v*.185} y2={51-v*.185} stroke="currentColor" opacity={v===0?.45:.1} strokeDasharray={v===0?"0":"3 3"}/>
 
 {v}
@@ -135,14 +143,16 @@ US spot Bitcoin ETF net capital flows, in millions of dollars, over the last fiv
 0?51-s.v*.185:51} height={Math.abs(s.v)*.185} width="36" rx="3" fill={s.v>0?"#16a34a":"#dc2626"}/>
 0?44-s.v*.185:65+Math.abs(s.v)*.185} fontSize="10" fontWeight="500" textAnchor="middle" fill={s.v>0?"#16a34a":"#dc2626"}>{s.v>0?"+":""}{s.v}
 
-```
+````
 
 {s.d}
 
     {/each}
 
-*Source: Farside Investors and reported fund-level flows. <Cite refs={["turn509997search1","turn509997search6","turn218073view2"]}/>*
-```
+_Source: Farside Investors and reported fund-level flows. <Cite
+refs={["turn509997search1","turn509997search6","turn218073view2"]}/>_
+
+````
 
 ### Where the money is coming out
 
@@ -160,9 +170,11 @@ US spot Bitcoin ETF net capital flows, in millions of dollars, over the last fiv
   {/each}
 
 *BlackRock's IBIT accounted for approximately 98.6% of Friday's net ETF outflows. <Cite ref="turn509997search3"/>*
-```
+````
 
-These are actual net redemptions, not simply declines in the market value of fund assets. The distinction matters because redemptions indicate that investors are withdrawing capital.
+These are actual net redemptions, not simply declines in the market value of
+fund assets. The distinction matters because redemptions indicate that investors
+are withdrawing capital.
 
 ---
 
@@ -170,7 +182,8 @@ These are actual net redemptions, not simply declines in the market value of fun
 
 4. Trump Media's Bitcoin-backed debt
 
-The December 2 SEC filing provides more useful information than speculative social media posts.
+The December 2 SEC filing provides more useful information than speculative
+social media posts.
 
 ```svelte
 Trump Media repurchased $883.505 million of outstanding convertible notes on November 30, financing the transaction with cash and new Bitcoin-secured loans. <Cite ref="turn551871view4"/>
@@ -214,24 +227,26 @@ $25M
 
 For the Blockchain.com loan, the publicly reported terms are:
 
-| Loan parameter | Value |
-|---|---:|
-| Original principal | $200M |
-| Initial loan-to-value (LTV) | 74% |
-| Liquidation threshold | 87% LTV |
-| Implied initial collateral value | $270.27M |
-| Price decline needed to reach liquidation threshold, all else equal | 14.94% |
-| Reported margin call transfer | $25M |
+| Loan parameter                                                      |    Value |
+| ------------------------------------------------------------------- | -------: |
+| Original principal                                                  |    $200M |
+| Initial loan-to-value (LTV)                                         |      74% |
+| Liquidation threshold                                               |  87% LTV |
+| Implied initial collateral value                                    | $270.27M |
+| Price decline needed to reach liquidation threshold, all else equal |   14.94% |
+| Reported margin call transfer                                       |     $25M |
 
 ```svelte
 <Cite ref="turn551871view0"/>
 ```
 
-A decline of only around 15% in Bitcoin was sufficient to create liquidation risk under the initial loan structure.
+A decline of only around 15% in Bitcoin was sufficient to create liquidation
+risk under the initial loan structure.
 
 5. Interactive Trump Media liquidation simulator
 
-Adjust Bitcoin's price and the amount of additional collateral to see how the loan behaves. The calculations update dynamically.
+Adjust Bitcoin's price and the amount of additional collateral to see how the
+loan behaves. The calculations update dynamically.
 
 ```svelte
 {@body const [btc,setBtc]=DIL.useState(42256)}
@@ -277,7 +292,7 @@ Bitcoin price when loan originated
 
 ---
 
-*Estimated collateral value*
+_Estimated collateral value_
 
 ```text
 
@@ -285,15 +300,15 @@ ${collateral.toFixed(2)}M
 
 ```
 
-*Loan-to-value ratio*
+_Loan-to-value ratio_
 
 ### =87?"danger":ltv>=74?"warning":"success"}>{ltv.toFixed(1)}%
 
-*Modelled liquidation price*
+_Modelled liquidation price_
 
 ${Math.round(trigger).toLocaleString("en-US")}
 
-*Extra collateral to reach 87% LTV*
+_Extra collateral to reach 87% LTV_
 
 0?"danger":"success"}>${shortfall.toFixed(2)}M
 
@@ -337,33 +352,37 @@ ${v/1000}k
 
 Bitcoin price
 
-*Collateral*
+_Collateral_
 
-*87% LTV limit*
+_87% LTV limit_
 
-*Principal*
+_Principal_
 
 ```svelte
   <button block variant="outline" color="secondary" onClick={()=>{setBtc(42256);setExtra(25);setEntry(60000)}}>Reset simulation</button>
 ```
 
-*The model assumes approximately {Math.round(coins).toLocaleString("en-US")} BTC pledged at origination, unchanged principal and additional collateral held as cash. Actual collateral composition and post-margin-call loan balances are unconfirmed.*
+_The model assumes approximately {Math.round(coins).toLocaleString("en-US")} BTC
+pledged at origination, unchanged principal and additional collateral held as
+cash. Actual collateral composition and post-margin-call loan balances are
+unconfirmed._
 
 The mathematical relationship is:
 
-\[
-LTV=\frac{\text{Outstanding debt}}{\text{Collateral market value}}\times100
+\[ LTV=\frac{\text{Outstanding debt}}{\text{Collateral market value}}\times100
 \]
 
-Crossing the 87% threshold gives the lender liquidation rights under the reported terms. It does not necessarily mean liquidation has occurred.
+Crossing the 87% threshold gives the lender liquidation rights under the
+reported terms. It does not necessarily mean liquidation has occurred.
 
 6. How much money has Trump personally lost?
 
-Forbes' November 30 investigation provides a breakdown of three of Trump's cryptocurrency interests.
+Forbes' November 30 investigation provides a breakdown of three of Trump's
+cryptocurrency interests.
 
-*Before November election*
+_Before November election_
 
-*November 30*
+_November 30_
 
 ```svelte
   ,{n:"WLFI token holdings",old:70,now:20},{n:"TRUMP memecoin interest",old:240,now:110}] as s}
@@ -391,7 +410,7 @@ ${s.now}M
 
 ---
 
-*Combined previous valuation*
+_Combined previous valuation_
 
 ```text
 
@@ -405,6 +424,7 @@ $295M
 ```
 
 57.3%
+
 ```svelte
 *Forbes, November 30, 2026. These represent estimated personal business and token interests, not the total market capitalizations of the cryptocurrencies. <Cite ref="turn551871view1"/>*
 ```
@@ -431,11 +451,14 @@ Five major Trump-linked crypto projects
 *Reuters investigation published November 30 and updated December 2. Investor losses include estimated unrealized losses. Family proceeds are not directly equivalent to net profits. <Cite ref="turn551871view2"/>*
 ```
 
-This is the fundamental asymmetry. The family has monetized substantial portions of its cryptocurrency ventures, whereas outside investors remain exposed to collapsing asset prices.
+This is the fundamental asymmetry. The family has monetized substantial portions
+of its cryptocurrency ventures, whereas outside investors remain exposed to
+collapsing asset prices.
 
 7. Interactive presidential wealth stress test
 
-What would happen if Trump's remaining cryptocurrency interests collapsed completely, and his other assets also declined?
+What would happen if Trump's remaining cryptocurrency interests collapsed
+completely, and his other assets also declined?
 
 ```svelte
 {@body const [cryptoLoss,setCryptoLoss]=DIL.useState(100)}
@@ -445,7 +468,7 @@ What would happen if Trump's remaining cryptocurrency interests collapsed comple
 {@body const wealth=remainingCrypto+remainingOther}
 ```
 
-*Starting net worth — Forbes, November 30*
+_Starting net worth — Forbes, November 30_
 
 $6.1 billion
 
@@ -469,7 +492,7 @@ Loss of all other net wealth
 
 ---
 
-*Hypothetical remaining net worth*
+_Hypothetical remaining net worth_
 
 ${wealth.toFixed(3)} billion
 
@@ -495,9 +518,13 @@ Billionaire status
   <button block variant="outline" color="secondary" onClick={()=>{setCryptoLoss(100);setAssetLoss(0)}}>Reset wealth stress test</button>
 ```
 
-*A simplified sensitivity model, not an audited balance sheet. The $220M covers the three specifically identified crypto interests; other crypto-linked assets may be included in the remaining wealth.*
+_A simplified sensitivity model, not an audited balance sheet. The $220M covers
+the three specifically identified crypto interests; other crypto-linked assets
+may be included in the remaining wealth._
 
-Even if those three crypto interests became completely worthless, Trump's estimated net worth would still be approximately **$5.88 billion**, assuming everything else remained unchanged.
+Even if those three crypto interests became completely worthless, Trump's
+estimated net worth would still be approximately **$5.88 billion**, assuming
+everything else remained unchanged.
 
 ---
 
@@ -533,19 +560,22 @@ Even if those three crypto interests became completely worthless, Trump's estima
   {/each}
 ```
 
-*Oversold (0–30)*
+_Oversold (0–30)_
 
-*Neutral*
+_Neutral_
 
-*Overbought (70–100)*
+_Overbought (70–100)_
 
 ```svelte
 *Indicators through December 4. <Cite ref="turn218073view2"/>*
 ```
 
-The 50-day moving average has crossed below the 200-day moving average, forming a bearish technical pattern known as a **death cross**. Meanwhile, RSI indicates extreme selling pressure.
+The 50-day moving average has crossed below the 200-day moving average, forming
+a bearish technical pattern known as a **death cross**. Meanwhile, RSI indicates
+extreme selling pressure.
 
-Extreme oversold conditions can produce violent relief rallies, but they do not establish that a durable bottom has been reached.
+Extreme oversold conditions can produce violent relief rallies, but they do not
+establish that a durable bottom has been reached.
 
 9. Interactive Bitcoin downside and recovery calculator
 
@@ -574,23 +604,23 @@ Hypothetical Bitcoin holdings
 
 ---
 
-*Change from $42,256*
+_Change from $42,256_
 
 ### {target>=42256?"+":""}{((target/42256-1)*100).toFixed(2)}%
 
-*Portfolio value*
+_Portfolio value_
 
 ```svelte
 ${(target*amount).toLocaleString("en-US",{maximumFractionDigits:2})}
 ```
 
-*Profit / loss from reference price*
+_Profit / loss from reference price_
 
 ```svelte
 ### {target<42256?"−":"+"}${Math.abs((target-42256)*amount).toLocaleString("en-US",{maximumFractionDigits:2})}
 ```
 
-*Change from $126k record*
+_Change from $126k record_
 
 ### {((target/126000-1)*100).toFixed(2)}%
 
@@ -604,20 +634,21 @@ ${(target*amount).toLocaleString("en-US",{maximumFractionDigits:2})}
     {/each}
 ```
 
-*Hypothetical scenarios, not probability-weighted forecasts. Excludes trading fees, taxes and leverage.*
+_Hypothetical scenarios, not probability-weighted forecasts. Excludes trading
+fees, taxes and leverage._
 
 10. What to monitor next
 
-| Indicator | Why it matters |
-|---|---|
-| BTC below $40,000 | Further collateral stress |
-| ETF net redemptions | Sustained institutional selling |
-| Trump Media SEC filings | Additional financing, sales or collateral transfers |
-| USD1 stablecoin reserves | Pressure on Trump's stablecoin business |
-| WLFI token price | Future monetization potential |
-| December 9 Federal Reserve decision | Liquidity and monetary policy |
-| December 10 US inflation report | Interest-rate expectations |
-| Bitcoin quantum-resistance development | Long-term security confidence |
+| Indicator                              | Why it matters                                      |
+| -------------------------------------- | --------------------------------------------------- |
+| BTC below $40,000                      | Further collateral stress                           |
+| ETF net redemptions                    | Sustained institutional selling                     |
+| Trump Media SEC filings                | Additional financing, sales or collateral transfers |
+| USD1 stablecoin reserves               | Pressure on Trump's stablecoin business             |
+| WLFI token price                       | Future monetization potential                       |
+| December 9 Federal Reserve decision    | Liquidity and monetary policy                       |
+| December 10 US inflation report        | Interest-rate expectations                          |
+| Bitcoin quantum-resistance development | Long-term security confidence                       |
 
 ### Primary research sources
 
@@ -627,7 +658,7 @@ ${(target*amount).toLocaleString("en-US",{maximumFractionDigits:2})}
 
       **SEC — Trump Media regulatory filing**
 
-*Original disclosure of Bitcoin-backed borrowing.*
+_Original disclosure of Bitcoin-backed borrowing._
 
 Read filing
 
@@ -639,7 +670,7 @@ Read filing
 
       **Reuters — Trump Media margin call**
 
-*December 4–5 reporting.*
+_December 4–5 reporting._
 
 Read investigation
 
@@ -651,7 +682,7 @@ Read investigation
 
       **Forbes — Trump's deteriorating crypto fortune**
 
-*Personal wealth and asset breakdown.*
+_Personal wealth and asset breakdown._
 
 Read valuation
 
@@ -663,7 +694,7 @@ Read valuation
 
       **Reuters — Trump-linked investor losses**
 
-*Comparison of family proceeds and outside investor losses.*
+_Comparison of family proceeds and outside investor losses._
 
 Read investigation
 
@@ -675,19 +706,29 @@ Read investigation
 
       **Farside Investors — Bitcoin ETF flows**
 
-*Historical daily institutional capital flows.*
+_Historical daily institutional capital flows._
 
 View dataset
 
-**Conclusion:** The immediate financial vulnerability appears to be Trump's corporate cryptocurrency exposure rather than his personal solvency. Trump Media's leveraged Bitcoin holdings, World Liberty Financial's declining token valuations and stablecoin redemptions warrant particular attention.
+**Conclusion:** The immediate financial vulnerability appears to be Trump's
+corporate cryptocurrency exposure rather than his personal solvency. Trump
+Media's leveraged Bitcoin holdings, World Liberty Financial's declining token
+valuations and stablecoin redemptions warrant particular attention.
 
-**Research limitations:** Prices vary between exchanges and observation times. The $6.1 billion wealth valuation is specifically dated November 30, not a verified December 5 real-time estimate. I used an assumed $60,000 loan-origination Bitcoin price and simplified collateral treatment in the adjustable models. The actual post-margin-call loan position has not been independently established, and the graphs use retrieved data snapshots rather than continuous live feeds.
+**Research limitations:** Prices vary between exchanges and observation times.
+The $6.1 billion wealth valuation is specifically dated November 30, not a
+verified December 5 real-time estimate. I used an assumed $60,000
+loan-origination Bitcoin price and simplified collateral treatment in the
+adjustable models. The actual post-margin-call loan position has not been
+independently established, and the graphs use retrieved data snapshots rather
+than continuous live feeds.
 
 ---
 
 5. Interactive Trump Media liquidation simulator
 
-Adjust Bitcoin's price and the amount of additional collateral to see how the loan behaves. The calculations update dynamically.
+Adjust Bitcoin's price and the amount of additional collateral to see how the
+loan behaves. The calculations update dynamically.
 
 ```svelte
 {@body const [btc,setBtc]=DIL.useState(42256)}
@@ -733,7 +774,7 @@ Bitcoin price when loan originated
 
 ---
 
-*Estimated collateral value*
+_Estimated collateral value_
 
 ```text
 
@@ -741,15 +782,15 @@ ${collateral.toFixed(2)}M
 
 ```
 
-*Loan-to-value ratio*
+_Loan-to-value ratio_
 
 ### =87?"danger":ltv>=74?"warning":"success"}>{ltv.toFixed(1)}%
 
-*Modelled liquidation price*
+_Modelled liquidation price_
 
 ${Math.round(trigger).toLocaleString("en-US")}
 
-*Extra collateral to reach 87% LTV*
+_Extra collateral to reach 87% LTV_
 
 0?"danger":"success"}>${shortfall.toFixed(2)}M
 
@@ -793,33 +834,37 @@ ${v/1000}k
 
 Bitcoin price
 
-*Collateral*
+_Collateral_
 
-*87% LTV limit*
+_87% LTV limit_
 
-*Principal*
+_Principal_
 
 ```svelte
   <button block variant="outline" color="secondary" onClick={()=>{setBtc(42256);setExtra(25);setEntry(60000)}}>Reset simulation</button>
 ```
 
-*The model assumes approximately {Math.round(coins).toLocaleString("en-US")} BTC pledged at origination, unchanged principal and additional collateral held as cash. Actual collateral composition and post-margin-call loan balances are unconfirmed.*
+_The model assumes approximately {Math.round(coins).toLocaleString("en-US")} BTC
+pledged at origination, unchanged principal and additional collateral held as
+cash. Actual collateral composition and post-margin-call loan balances are
+unconfirmed._
 
 The mathematical relationship is:
 
-\[
-LTV=\frac{\text{Outstanding debt}}{\text{Collateral market value}}\times100
+\[ LTV=\frac{\text{Outstanding debt}}{\text{Collateral market value}}\times100
 \]
 
-Crossing the 87% threshold gives the lender liquidation rights under the reported terms. It does not necessarily mean liquidation has occurred.
+Crossing the 87% threshold gives the lender liquidation rights under the
+reported terms. It does not necessarily mean liquidation has occurred.
 
 6. How much money has Trump personally lost?
 
-Forbes' November 30 investigation provides a breakdown of three of Trump's cryptocurrency interests.
+Forbes' November 30 investigation provides a breakdown of three of Trump's
+cryptocurrency interests.
 
-*Before November election*
+_Before November election_
 
-*November 30*
+_November 30_
 
 ```svelte
   ,{n:"WLFI token holdings",old:70,now:20},{n:"TRUMP memecoin interest",old:240,now:110}] as s}
@@ -847,7 +892,7 @@ ${s.now}M
 
 ---
 
-*Combined previous valuation*
+_Combined previous valuation_
 
 ```text
 
@@ -861,6 +906,7 @@ $295M
 ```
 
 57.3%
+
 ```svelte
 *Forbes, November 30, 2026. These represent estimated personal business and token interests, not the total market capitalizations of the cryptocurrencies. <Cite ref="turn551871view1"/>*
 ```
@@ -887,11 +933,14 @@ Five major Trump-linked crypto projects
 *Reuters investigation published November 30 and updated December 2. Investor losses include estimated unrealized losses. Family proceeds are not directly equivalent to net profits. <Cite ref="turn551871view2"/>*
 ```
 
-This is the fundamental asymmetry. The family has monetized substantial portions of its cryptocurrency ventures, whereas outside investors remain exposed to collapsing asset prices.
+This is the fundamental asymmetry. The family has monetized substantial portions
+of its cryptocurrency ventures, whereas outside investors remain exposed to
+collapsing asset prices.
 
 7. Interactive presidential wealth stress test
 
-What would happen if Trump's remaining cryptocurrency interests collapsed completely, and his other assets also declined?
+What would happen if Trump's remaining cryptocurrency interests collapsed
+completely, and his other assets also declined?
 
 ```svelte
 {@body const [cryptoLoss,setCryptoLoss]=DIL.useState(100)}
@@ -901,7 +950,7 @@ What would happen if Trump's remaining cryptocurrency interests collapsed comple
 {@body const wealth=remainingCrypto+remainingOther}
 ```
 
-*Starting net worth — Forbes, November 30*
+_Starting net worth — Forbes, November 30_
 
 $6.1 billion
 
@@ -925,7 +974,7 @@ Loss of all other net wealth
 
 ---
 
-*Hypothetical remaining net worth*
+_Hypothetical remaining net worth_
 
 ${wealth.toFixed(3)} billion
 
@@ -951,9 +1000,13 @@ Billionaire status
   <button block variant="outline" color="secondary" onClick={()=>{setCryptoLoss(100);setAssetLoss(0)}}>Reset wealth stress test</button>
 ```
 
-*A simplified sensitivity model, not an audited balance sheet. The $220M covers the three specifically identified crypto interests; other crypto-linked assets may be included in the remaining wealth.*
+_A simplified sensitivity model, not an audited balance sheet. The $220M covers
+the three specifically identified crypto interests; other crypto-linked assets
+may be included in the remaining wealth._
 
-Even if those three crypto interests became completely worthless, Trump's estimated net worth would still be approximately **$5.88 billion**, assuming everything else remained unchanged.
+Even if those three crypto interests became completely worthless, Trump's
+estimated net worth would still be approximately **$5.88 billion**, assuming
+everything else remained unchanged.
 
 ---
 
@@ -989,19 +1042,22 @@ Even if those three crypto interests became completely worthless, Trump's estima
   {/each}
 ```
 
-*Oversold (0–30)*
+_Oversold (0–30)_
 
-*Neutral*
+_Neutral_
 
-*Overbought (70–100)*
+_Overbought (70–100)_
 
 ```svelte
 *Indicators through December 4. <Cite ref="turn218073view2"/>*
 ```
 
-The 50-day moving average has crossed below the 200-day moving average, forming a bearish technical pattern known as a **death cross**. Meanwhile, RSI indicates extreme selling pressure.
+The 50-day moving average has crossed below the 200-day moving average, forming
+a bearish technical pattern known as a **death cross**. Meanwhile, RSI indicates
+extreme selling pressure.
 
-Extreme oversold conditions can produce violent relief rallies, but they do not establish that a durable bottom has been reached.
+Extreme oversold conditions can produce violent relief rallies, but they do not
+establish that a durable bottom has been reached.
 
 9. Interactive Bitcoin downside and recovery calculator
 
@@ -1030,23 +1086,23 @@ Hypothetical Bitcoin holdings
 
 ---
 
-*Change from $42,256*
+_Change from $42,256_
 
 ### {target>=42256?"+":""}{((target/42256-1)*100).toFixed(2)}%
 
-*Portfolio value*
+_Portfolio value_
 
 ```svelte
 ${(target*amount).toLocaleString("en-US",{maximumFractionDigits:2})}
 ```
 
-*Profit / loss from reference price*
+_Profit / loss from reference price_
 
 ```svelte
 ### {target<42256?"−":"+"}${Math.abs((target-42256)*amount).toLocaleString("en-US",{maximumFractionDigits:2})}
 ```
 
-*Change from $126k record*
+_Change from $126k record_
 
 ### {((target/126000-1)*100).toFixed(2)}%
 
@@ -1060,20 +1116,21 @@ ${(target*amount).toLocaleString("en-US",{maximumFractionDigits:2})}
     {/each}
 ```
 
-*Hypothetical scenarios, not probability-weighted forecasts. Excludes trading fees, taxes and leverage.*
+_Hypothetical scenarios, not probability-weighted forecasts. Excludes trading
+fees, taxes and leverage._
 
 10. What to monitor next
 
-| Indicator | Why it matters |
-|---|---|
-| BTC below $40,000 | Further collateral stress |
-| ETF net redemptions | Sustained institutional selling |
-| Trump Media SEC filings | Additional financing, sales or collateral transfers |
-| USD1 stablecoin reserves | Pressure on Trump's stablecoin business |
-| WLFI token price | Future monetization potential |
-| December 9 Federal Reserve decision | Liquidity and monetary policy |
-| December 10 US inflation report | Interest-rate expectations |
-| Bitcoin quantum-resistance development | Long-term security confidence |
+| Indicator                              | Why it matters                                      |
+| -------------------------------------- | --------------------------------------------------- |
+| BTC below $40,000                      | Further collateral stress                           |
+| ETF net redemptions                    | Sustained institutional selling                     |
+| Trump Media SEC filings                | Additional financing, sales or collateral transfers |
+| USD1 stablecoin reserves               | Pressure on Trump's stablecoin business             |
+| WLFI token price                       | Future monetization potential                       |
+| December 9 Federal Reserve decision    | Liquidity and monetary policy                       |
+| December 10 US inflation report        | Interest-rate expectations                          |
+| Bitcoin quantum-resistance development | Long-term security confidence                       |
 
 ### Primary research sources
 
@@ -1083,7 +1140,7 @@ ${(target*amount).toLocaleString("en-US",{maximumFractionDigits:2})}
 
       **SEC — Trump Media regulatory filing**
 
-*Original disclosure of Bitcoin-backed borrowing.*
+_Original disclosure of Bitcoin-backed borrowing._
 
 Read filing
 
@@ -1095,7 +1152,7 @@ Read filing
 
       **Reuters — Trump Media margin call**
 
-*December 4–5 reporting.*
+_December 4–5 reporting._
 
 Read investigation
 
@@ -1107,7 +1164,7 @@ Read investigation
 
       **Forbes — Trump's deteriorating crypto fortune**
 
-*Personal wealth and asset breakdown.*
+_Personal wealth and asset breakdown._
 
 Read valuation
 
@@ -1119,7 +1176,7 @@ Read valuation
 
       **Reuters — Trump-linked investor losses**
 
-*Comparison of family proceeds and outside investor losses.*
+_Comparison of family proceeds and outside investor losses._
 
 Read investigation
 
@@ -1131,10 +1188,19 @@ Read investigation
 
       **Farside Investors — Bitcoin ETF flows**
 
-*Historical daily institutional capital flows.*
+_Historical daily institutional capital flows._
 
 View dataset
 
-**Conclusion:** The immediate financial vulnerability appears to be Trump's corporate cryptocurrency exposure rather than his personal solvency. Trump Media's leveraged Bitcoin holdings, World Liberty Financial's declining token valuations and stablecoin redemptions warrant particular attention.
+**Conclusion:** The immediate financial vulnerability appears to be Trump's
+corporate cryptocurrency exposure rather than his personal solvency. Trump
+Media's leveraged Bitcoin holdings, World Liberty Financial's declining token
+valuations and stablecoin redemptions warrant particular attention.
 
-**Research limitations:** Prices vary between exchanges and observation times. The $6.1 billion wealth valuation is specifically dated November 30, not a verified December 5 real-time estimate. I used an assumed $60,000 loan-origination Bitcoin price and simplified collateral treatment in the adjustable models. The actual post-margin-call loan position has not been independently established, and the graphs use retrieved data snapshots rather than continuous live feeds.
+**Research limitations:** Prices vary between exchanges and observation times.
+The $6.1 billion wealth valuation is specifically dated November 30, not a
+verified December 5 real-time estimate. I used an assumed $60,000
+loan-origination Bitcoin price and simplified collateral treatment in the
+adjustable models. The actual post-margin-call loan position has not been
+independently established, and the graphs use retrieved data snapshots rather
+than continuous live feeds.

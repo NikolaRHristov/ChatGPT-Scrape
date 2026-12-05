@@ -1,136 +1,126 @@
 {
-  "conversationId": "00000000-0000-4000-8000-000000000000",
-  "url": "https://chatgpt.com/c/00000000-0000-4000-8000-000000000000",
-  "title": "Bitcoin crash update",
-  "slug": "00000000-0000-4000-8000-000000000000itcoin-crash-update",
-  "createTime": 1796481426.791723,
-  "updateTime": 1796482041.612782,
-  "model": "gpt-6-2-thinking",
-  "counts": {
-    "payloadNodes": 29,
-    "payloadRendered": 7,
-    "captured": 5,
-    "unmatched": 0,
-    "exchanges": 2,
-    "assets": 25
-  },
-  "dedupe": {
-    "byKey": 0,
-    "byPayloadIndex": 0,
-    "byText": 0
-  },
-  "exchanges": [
-    {
-      "index": 1,
-      "dir": "exchanges/001-hello-can-you-scrape-todays-news-on-bit",
-      "user": {
-        "payloadIndex": 0,
-        "messageId": "b789a53e-d003-43e9-84ea-4dffc0fd6802",
-        "chars": 91,
-        "file": "exchanges/001-hello-can-you-scrape-todays-news-on-bit/prompt.md"
-      },
-      "answer": {
-        "payloadIndex": [
-          14
-        ],
-        "messageId": [
-          "f7946c31-8740-437b-9077-46e3c6ce44f5"
-        ],
-        "chars": 8470,
-        "capturedChars": 5471,
-        "file": "exchanges/001-hello-can-you-scrape-todays-news-on-bit/answer.md",
-        "html": "exchanges/001-hello-can-you-scrape-todays-news-on-bit/answer.html",
-        "captured": true
-      },
-      "assets": 10,
-      "steps": 1,
-      "nodes": 14,
-      "capturedNodes": 1
-    },
-    {
-      "index": 2,
-      "dir": "exchanges/002-research-more-show-me-some-graphs-svgs",
-      "user": {
-        "payloadIndex": 15,
-        "messageId": "a8dd283a-ef77-42ec-a8fe-94f54733194f",
-        "chars": 56,
-        "file": "exchanges/002-research-more-show-me-some-graphs-svgs/prompt.md"
-      },
-      "answer": {
-        "payloadIndex": [
-          27,
-          28
-        ],
-        "messageId": [
-          "cc0aa5ff-4fc7-4daf-859d-2b1c778c8bf2",
-          "90a76e93-6046-4b0e-9624-475144e13b9e"
-        ],
-        "chars": 51764,
-        "capturedChars": 10835,
-        "file": "exchanges/002-research-more-show-me-some-graphs-svgs/answer.md",
-        "html": "exchanges/002-research-more-show-me-some-graphs-svgs/answer.html",
-        "captured": true
-      },
-      "assets": 36,
-      "steps": 2,
-      "nodes": 13,
-      "capturedNodes": 2
-    }
-  ],
-  "messages": [
-    {
-      "payloadIndex": 0,
-      "role": "user",
-      "file": "messages/0000-user-b789a53e.md"
-    },
-    {
-      "payloadIndex": 1,
-      "role": "assistant",
-      "file": "messages/0001-assistant-e9a6f9dd.md"
-    },
-    {
-      "payloadIndex": 14,
-      "role": "assistant",
-      "file": "messages/0014-assistant-f7946c31.md"
-    },
-    {
-      "payloadIndex": 15,
-      "role": "user",
-      "file": "messages/0015-user-a8dd283a.md"
-    },
-    {
-      "payloadIndex": 16,
-      "role": "assistant",
-      "file": "messages/0016-assistant-4f967fbf.md"
-    },
-    {
-      "payloadIndex": 27,
-      "role": "assistant",
-      "file": "messages/0027-assistant-cc0aa5ff.md"
-    },
-    {
-      "payloadIndex": 28,
-      "role": "assistant",
-      "file": "messages/0028-assistant-90a76e93.md"
-    }
-  ],
-  "assets": {
-    "unique": 25,
-    "bytes": 31315,
-    "manifest": "assets/manifest.json"
-  },
-  "links": {
-    "unique": 11,
-    "hosts": 9,
-    "safeOnly": 205,
-    "files": [
-      "links.json",
-      "links.md"
-    ]
-  },
-  "exports": {
-    "messages": "messages.jsonl",
-    "rows": 7
-  },
-  "skippedAssets": []
+	"conversationId": "00000000-0000-4000-8000-000000000000",
+	"url": "https://chatgpt.com/c/00000000-0000-4000-8000-000000000000",
+	"title": "Bitcoin crash update",
+	"slug": "00000000-0000-4000-8000-000000000000itcoin-crash-update",
+	"createTime": 1796481426.791723,
+	"updateTime": 1796482041.612782,
+	"model": "gpt-6-2-thinking",
+	"counts": {
+		"payloadNodes": 29,
+		"payloadRendered": 7,
+		"captured": 5,
+		"unmatched": 0,
+		"exchanges": 2,
+		"assets": 25
+	},
+	"dedupe": {
+		"byKey": 0,
+		"byPayloadIndex": 0,
+		"byText": 0
+	},
+	"exchanges": [
+		{
+			"index": 1,
+			"dir": "exchanges/001-hello-can-you-scrape-todays-news-on-bit",
+			"user": {
+				"payloadIndex": 0,
+				"messageId": "b789a53e-d003-43e9-84ea-4dffc0fd6802",
+				"chars": 91,
+				"file": "exchanges/001-hello-can-you-scrape-todays-news-on-bit/prompt.md"
+			},
+			"answer": {
+				"payloadIndex": [14],
+				"messageId": ["f7946c31-8740-437b-9077-46e3c6ce44f5"],
+				"chars": 8470,
+				"capturedChars": 5471,
+				"file": "exchanges/001-hello-can-you-scrape-todays-news-on-bit/answer.md",
+				"html": "exchanges/001-hello-can-you-scrape-todays-news-on-bit/answer.html",
+				"captured": true
+			},
+			"assets": 10,
+			"steps": 1,
+			"nodes": 14,
+			"capturedNodes": 1
+		},
+		{
+			"index": 2,
+			"dir": "exchanges/002-research-more-show-me-some-graphs-svgs",
+			"user": {
+				"payloadIndex": 15,
+				"messageId": "a8dd283a-ef77-42ec-a8fe-94f54733194f",
+				"chars": 56,
+				"file": "exchanges/002-research-more-show-me-some-graphs-svgs/prompt.md"
+			},
+			"answer": {
+				"payloadIndex": [27, 28],
+				"messageId": [
+					"cc0aa5ff-4fc7-4daf-859d-2b1c778c8bf2",
+					"90a76e93-6046-4b0e-9624-475144e13b9e"
+				],
+				"chars": 51764,
+				"capturedChars": 10835,
+				"file": "exchanges/002-research-more-show-me-some-graphs-svgs/answer.md",
+				"html": "exchanges/002-research-more-show-me-some-graphs-svgs/answer.html",
+				"captured": true
+			},
+			"assets": 36,
+			"steps": 2,
+			"nodes": 13,
+			"capturedNodes": 2
+		}
+	],
+	"messages": [
+		{
+			"payloadIndex": 0,
+			"role": "user",
+			"file": "messages/0000-user-b789a53e.md"
+		},
+		{
+			"payloadIndex": 1,
+			"role": "assistant",
+			"file": "messages/0001-assistant-e9a6f9dd.md"
+		},
+		{
+			"payloadIndex": 14,
+			"role": "assistant",
+			"file": "messages/0014-assistant-f7946c31.md"
+		},
+		{
+			"payloadIndex": 15,
+			"role": "user",
+			"file": "messages/0015-user-a8dd283a.md"
+		},
+		{
+			"payloadIndex": 16,
+			"role": "assistant",
+			"file": "messages/0016-assistant-4f967fbf.md"
+		},
+		{
+			"payloadIndex": 27,
+			"role": "assistant",
+			"file": "messages/0027-assistant-cc0aa5ff.md"
+		},
+		{
+			"payloadIndex": 28,
+			"role": "assistant",
+			"file": "messages/0028-assistant-90a76e93.md"
+		}
+	],
+	"assets": {
+		"unique": 25,
+		"bytes": 31315,
+		"manifest": "assets/manifest.json"
+	},
+	"links": {
+		"unique": 11,
+		"hosts": 9,
+		"safeOnly": 205,
+		"files": ["links.json", "links.md"]
+	},
+	"exports": {
+		"messages": "messages.jsonl",
+		"rows": 7
+	},
+	"skippedAssets": []
 }

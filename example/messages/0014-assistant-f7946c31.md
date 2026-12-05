@@ -8,9 +8,12 @@ captured_chars: 5471
 match: id
 ---
 
-Hello. I've checked today's Bitcoin coverage from Reuters, Associated Press, Forbes and several cryptocurrency news outlets.
+Hello. I've checked today's Bitcoin coverage from Reuters, Associated Press,
+Forbes and several cryptocurrency news outlets.
 
-**Bitcoin is experiencing a severe crash, and Trump's cryptocurrency businesses are under significant financial pressure.** Unfortunately for anyone betting on his personal bankruptcy, he is still a billionaire.
+**Bitcoin is experiencing a severe crash, and Trump's cryptocurrency businesses
+are under significant financial pressure.** Unfortunately for anyone betting on
+his personal bankruptcy, he is still a billionaire.
 
 # Bitcoin news — December 5, 2026
 
@@ -59,13 +62,22 @@ Hello. I've checked today's Bitcoin coverage from Reuters, Associated Press, For
 
 ## 1. Why is Bitcoin crashing?
 
-The latest crash is particularly serious because it concerns Bitcoin's underlying security.
+The latest crash is particularly serious because it concerns Bitcoin's
+underlying security.
 
-- **AI and quantum computing fears:** The US National Security Agency issued a warning on December 2 concerning recent technological advances and the need to accelerate upgrades to cryptographic systems.
-- **Encryption vulnerability concerns:** Investors fear that advances in computing could eventually compromise the cryptography securing Bitcoin wallets.
-- **Mass liquidations:** Over $7 billion in leveraged cryptocurrency positions were liquidated over two days, approximately $6 billion of which were bullish positions.
-- **Institutional withdrawals:** US spot Bitcoin ETFs recorded approximately $716 million in net outflows on December 3.
-- **Extreme market panic:** CoinMarketCap's Fear & Greed Index reached a record low of 2/100.
+- **AI and quantum computing fears:** The US National Security Agency issued a
+  warning on December 2 concerning recent technological advances and the need to
+  accelerate upgrades to cryptographic systems.
+- **Encryption vulnerability concerns:** Investors fear that advances in
+  computing could eventually compromise the cryptography securing Bitcoin
+  wallets.
+- **Mass liquidations:** Over $7 billion in leveraged cryptocurrency positions
+  were liquidated over two days, approximately $6 billion of which were bullish
+  positions.
+- **Institutional withdrawals:** US spot Bitcoin ETFs recorded approximately
+  $716 million in net outflows on December 3.
+- **Extreme market panic:** CoinMarketCap's Fear & Greed Index reached a record
+  low of 2/100.
 
 ```svelte
 Importantly, there is **no confirmed evidence that Bitcoin's cryptography has already been broken.** The current panic concerns the possibility that this could happen sooner than previously anticipated. <Cite refs={["turn876114view0","turn876114view1","turn636578search35"]}/>
@@ -101,7 +113,8 @@ Importantly, there is **no confirmed evidence that Bitcoin's cryptography has al
 ### His cryptocurrency empire is struggling
 
 | Investment or business | Reported performance |
-|---|---:|
+| ---------------------- | -------------------: |
+
 ```svelte
 | World Liberty Financial ($WLFI) | <text color="danger">−97% since launch</text> |
 | Trump Media (DJT) | <text color="danger">−70% this year</text> |
@@ -115,7 +128,8 @@ Importantly, there is **no confirmed evidence that Bitcoin's cryptography has al
 
 ### The most significant development: Trump Media received a margin call
 
-Reuters reported last night that Trump Media had to transfer **$25 million** to Blockchain.com to satisfy a margin call.
+Reuters reported last night that Trump Media had to transfer **$25 million** to
+Blockchain.com to satisfy a margin call.
 
 The company recently borrowed $450 million using Bitcoin as collateral:
 
@@ -130,7 +144,9 @@ Meanwhile, Reuters estimates that outside investors across five major Trump-link
 
 ### Why Trump himself is financially protected
 
-According to Forbes, Trump extracted approximately $1.4 billion from his cryptocurrency holdings in 2025 and another $240 million during 2026. Much of his liquidity is now invested in bonds, conventional equities and other assets.
+According to Forbes, Trump extracted approximately $1.4 billion from his
+cryptocurrency holdings in 2025 and another $240 million during 2026. Much of
+his liquidity is now invested in bonds, conventional equities and other assets.
 
 ```svelte
 He effectively reduced his exposure before the worst of the collapse. <Cite ref="turn717395view5"/>
@@ -177,8 +193,13 @@ Today, Binance also announced a $10 million research program to address emerging
 </box>
 ```
 
-**Bottom line:** Bitcoin is in a severe bear market, Trump's crypto businesses are deteriorating, and leveraged companies are facing increasing financial pressure. However, the president personally remains substantially wealthier than before his second presidential term.
+**Bottom line:** Bitcoin is in a severe bear market, Trump's crypto businesses
+are deteriorating, and leveraged companies are facing increasing financial
+pressure. However, the president personally remains substantially wealthier than
+before his second presidential term.
 
-The irony is that many investors in Trump-branded cryptocurrencies appear to have suffered considerably greater proportional losses than Trump himself.
+The irony is that many investors in Trump-branded cryptocurrencies appear to
+have suffered considerably greater proportional losses than Trump himself.
 
-*Figures are based on the latest published reporting I could verify, rather than a live exchange feed or access to Trump's private financial accounts.*
+_Figures are based on the latest published reporting I could verify, rather than
+a live exchange feed or access to Trump's private financial accounts._

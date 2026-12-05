@@ -8,4 +8,5 @@ captured_chars: 137
 match: id
 ---
 
-I’ll look for corroborating market data, ETF flows, and Trump-linked asset valuations, then build charts with adjustable price scenarios.
+I’ll look for corroborating market data, ETF flows, and Trump-linked asset
+valuations, then build charts with adjustable price scenarios.

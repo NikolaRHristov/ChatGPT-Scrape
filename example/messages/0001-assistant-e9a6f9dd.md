@@ -8,4 +8,5 @@ captured_chars: 0
 match: none
 ---
 
-I’ll check the latest Bitcoin headlines, price action, and whether the recent moves have materially affected President Trump’s crypto wealth.
+I’ll check the latest Bitcoin headlines, price action, and whether the recent
+moves have materially affected President Trump’s crypto wealth.

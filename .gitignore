@@ -29,3 +29,5 @@ hud.png
 node_modules/
 
 !/example/**/*
+
+docs/demo-frames/*.jpg

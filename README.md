@@ -1,67 +1,71 @@
 # ChatGPT thread capture — four engines
 
-A dependency-free CDP scraper.
-It turns a live ChatGPT thread into a three-layer archive:
+A dependency-free CDP scraper. It turns a live ChatGPT thread into a three-layer
+archive:
 
 - **source** — what the model wrote, including component DSL
 - **render** — the DOM the page produced from it
 - **transcript** — a single document a human can read
 
-One WebSocket to the page target.
-Four small engines.
-An append-only journal that survives restarts.
+One WebSocket to the page target. Four small engines. An append-only journal
+that survives restarts.
 
 <p align="center">
-  <img src="docs/architecture.svg" alt="Four engines: Node chat and rail, browser chat and rail, one CDP socket" width="900">
+  <img src="docs/demo.gif" alt="The scraper walking a thread: rail filling, marker tracking scroll" width="880">
 </p>
+
+<p align="center"><em>Live capture: the rail fills as the walk descends, the marker tracks scroll.</em></p>
 
 ---
 
 ## Contents
 
-| Section | What is in it |
-|---|---|
-| [Screenshots](#screenshots) | rail, empty state, what to capture next |
-| [Architecture](#architecture) | the graph, and why each part exists |
-| [Components](#components) | every engine, its file, its public API |
-| [Protocols](#protocols) | chat pull/ack, rail deltas |
-| [Quick start](#quick-start) | four commands from nothing to archive |
-| [Commands](#commands) | the REPL |
-| [Archive layout](#archive-layout) | what lands on disk |
-| [Verification](#verification) | what is proven, what is not |
-| [Limits](#limits) | honest edges |
+| Section                           | What is in it                           |
+| --------------------------------- | --------------------------------------- |
+| [Screenshots](#screenshots)       | rail, empty state, what to capture next |
+| [Architecture](#architecture)     | the graph, and why each part exists     |
+| [Components](#components)         | every engine, its file, its public API  |
+| [Protocols](#protocols)           | chat pull/ack, rail deltas              |
+| [Quick start](#quick-start)       | four commands from nothing to archive   |
+| [Commands](#commands)             | the REPL                                |
+| [Archive layout](#archive-layout) | what lands on disk                      |
+| [Verification](#verification)     | what is proven, what is not             |
+| [Limits](#limits)                 | honest edges                            |
 
 ---
 
 ## Screenshots
 
-| Shot | Shows | File |
-|---|---|---|
-| <img src="docs/rail.png" width="330"> | rail + panel over the live thread | `docs/rail.png` |
-| <img src="docs/panel.png" width="330"> | panel close-up: counters, sync, rows | `docs/panel.png` |
-| <img src="docs/rail-strip.png" width="80"> | strip close-up: bands, lens marker | `docs/rail-strip.png` |
+| Shot                                       | Shows                                | File                  |
+| ------------------------------------------ | ------------------------------------ | --------------------- |
+| <img src="docs/rail.png" width="330">      | rail + panel over the live thread    | `docs/rail.png`       |
+| <img src="docs/panel.png" width="330">     | panel close-up: counters, sync, rows | `docs/panel.png`      |
+| <img src="docs/rail-strip.png" width="80"> | strip close-up: bands, lens marker   | `docs/rail-strip.png` |
 
-The empty-conversation case (`expected: 0`, no error) is covered in [Limits](#limits).
+The empty-conversation case (`expected: 0`, no error) is covered in
+[Limits](#limits).
 
-Captured against a **rendered** tab.
-A backgrounded tab reports `0×0` rects and yields blank frames.
+Captured against a **rendered** tab. A backgrounded tab reports `0×0` rects and
+yields blank frames.
 
 ---
 
 ## Example capture
 
-[`example/`](example/) is a complete, anonymised capture — two exchanges, both layers, zero identifiers.
+[`example/`](example/) is a complete, anonymised capture — two exchanges, both
+layers, zero identifiers.
 
-| | |
-|---|---:|
-| Exchanges | 2 |
-| Messages | 5 |
-| Files | 51 |
-| Size | 587 KB |
-| Identifiers left | 0 |
+|                  |        |
+| ---------------- | -----: |
+| Exchanges        |      2 |
+| Messages         |      5 |
+| Files            |     51 |
+| Size             | 587 KB |
+| Identifiers left |      0 |
 
-It is the shortest honest demonstration of the output shape:
-`thread.md` for reading, `answer.source.md` for the DSL, `answer.html` for what it rendered into.
+It is the shortest honest demonstration of the output shape: `thread.md` for
+reading, `answer.source.md` for the DSL, `answer.html` for what it rendered
+into.
 
 Documentation icons used by this README live in [`docs/svg/`](docs/svg/).
 
@@ -104,38 +108,38 @@ flowchart LR
 
 ### Why it is shaped this way
 
-| Decision | Reason |
-|---|---|
-| Two engines per side | chat and rail have independent epochs and revision domains |
-| Rail paints in the browser | the page is one renderer thread; Node-side animation fights it |
-| Deltas, not full state | a full rail push is 3,572 objects; a patch is a few ordinals |
-| One owner per value | every bug we hit was two writers on one property |
-| Journal is append-only | a torn write costs a line, not the archive |
-| `daemon.mjs` is only composition | no rendering logic to duplicate or drift |
-| Assets fetched in a bounded pool | the only genuinely parallel path (5.6× measured) |
+| Decision                         | Reason                                                         |
+| -------------------------------- | -------------------------------------------------------------- |
+| Two engines per side             | chat and rail have independent epochs and revision domains     |
+| Rail paints in the browser       | the page is one renderer thread; Node-side animation fights it |
+| Deltas, not full state           | a full rail push is 3,572 objects; a patch is a few ordinals   |
+| One owner per value              | every bug we hit was two writers on one property               |
+| Journal is append-only           | a torn write costs a line, not the archive                     |
+| `daemon.mjs` is only composition | no rendering logic to duplicate or drift                       |
+| Assets fetched in a bounded pool | the only genuinely parallel path (5.6× measured)               |
 
 ---
 
 ## Components
 
-| Engine | File | Owns | API |
-|---|---|---|---|
-| Browser chat | `page/engines/chat.js` | extraction adapter, readiness, change detection, one pending packet | `pull · ack · waitCapture · idle · idleDrain · snapshot · navigate · subscribe · diagnostics` |
-| Browser rail | `page/engines/rail.js` | viewport canvas, scroll geometry, marker, panel, input | `reset · patch · show · config · select · info · invalidate` |
-| Node chat | `lib/engines/chat.mjs` | orchestration, event cursor, commit | `install · harvestInto · harvestOnce · idleDrain · flushAck` |
-| Node rail | `lib/engines/rail.mjs` | spine, ordinal model, capture state, delivery | `extendSpine · ingest · markQueued · setExpected · install · flush` |
-| Journal | `lib/engines/store.mjs` | persistence, revision merge, compaction | `makeObservationStore · readJournal · absorbDetailed · subscribe · compact` |
+| Engine       | File                    | Owns                                                                | API                                                                                           |
+| ------------ | ----------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Browser chat | `page/engines/chat.js`  | extraction adapter, readiness, change detection, one pending packet | `pull · ack · waitCapture · idle · idleDrain · snapshot · navigate · subscribe · diagnostics` |
+| Browser rail | `page/engines/rail.js`  | viewport canvas, scroll geometry, marker, panel, input              | `reset · patch · show · config · select · info · invalidate`                                  |
+| Node chat    | `lib/engines/chat.mjs`  | orchestration, event cursor, commit                                 | `install · harvestInto · harvestOnce · idleDrain · flushAck`                                  |
+| Node rail    | `lib/engines/rail.mjs`  | spine, ordinal model, capture state, delivery                       | `extendSpine · ingest · markQueued · setExpected · install · flush`                           |
+| Journal      | `lib/engines/store.mjs` | persistence, revision merge, compaction                             | `makeObservationStore · readJournal · absorbDetailed · subscribe · compact`                   |
 
 Support:
 
-| Module | Role |
-|---|---|
-| `lib/cdp.mjs` | CDP over the global `WebSocket` (Node ≥ 22) |
-| `lib/walk.mjs` | `primeTop`, `walkDown` |
-| `lib/assemble.mjs` | spine + journal → archive |
-| `lib/asset-store.mjs` | fetch, dedupe by id and sha, SVG normalise |
-| `lib/concurrency.mjs` | bounded pool (`SC_ASSET_CONCURRENCY`, default 6) |
-| `lib/payload.mjs` · `exchanges.mjs` · `thread.mjs` · `links.mjs` | parsing, grouping, rendering, links |
+| Module                                                           | Role                                             |
+| ---------------------------------------------------------------- | ------------------------------------------------ |
+| `lib/cdp.mjs`                                                    | CDP over the global `WebSocket` (Node ≥ 22)      |
+| `lib/walk.mjs`                                                   | `primeTop`, `walkDown`                           |
+| `lib/assemble.mjs`                                               | spine + journal → archive                        |
+| `lib/asset-store.mjs`                                            | fetch, dedupe by id and sha, SVG normalise       |
+| `lib/concurrency.mjs`                                            | bounded pool (`SC_ASSET_CONCURRENCY`, default 6) |
+| `lib/payload.mjs` · `exchanges.mjs` · `thread.mjs` · `links.mjs` | parsing, grouping, rendering, links              |
 
 ---
 
@@ -150,10 +154,9 @@ Support:
   cursor: 42 }
 ```
 
-The browser diffs locally.
-It never receives a full key array.
-It holds one pending packet and replays until acknowledged.
-A dropped ack costs a retry, not data.
+The browser diffs locally. It never receives a full key array. It holds one
+pending packet and replays until acknowledged. A dropped ack costs a retry, not
+data.
 
 ### Rail — reset once, then deltas
 
@@ -167,8 +170,7 @@ A dropped ack costs a retry, not data.
 
 States: `0` hidden · `1` unseen · `2` queued · `3` captured.
 
-Green means **observed identity**.
-Not "the payload says it rendered".
+Green means **observed identity**. Not "the payload says it rendered".
 
 ---
 
@@ -183,9 +185,9 @@ node scrape.mjs payload --url "https://chatgpt.com/c/<id>"
 
 # 3. drive it
 node daemon.mjs --url "https://chatgpt.com/c/<id>"
-scrape> capture
-scrape> rail sync
-scrape> assemble
+scrape > capture
+scrape > rail sync
+scrape > assemble
 ```
 
 Rules that prevent data loss:
@@ -198,21 +200,21 @@ Rules that prevent data loss:
 
 ## Commands
 
-| Command | Effect |
-|---|---|
-| `status` | engines, counts, journal size |
-| `watch on\|off` | continuous capture |
-| `harvest` | one harvest and drain |
-| `top` | prime to the top |
-| `capture` | full walk |
-| `assemble` | build the archive |
-| `expect N` | override expected turns |
-| `hud on\|off` | both overlays |
-| `rail on\|off\|sync\|refresh` | rail control |
-| `hud ids · chars · keys · deltas · badges · block N` | panel and bands |
-| `events [N]` | recent page events |
-| `compact` | collapse the journal |
-| `abort` / `quit` | clean stop |
+| Command                                              | Effect                        |
+| ---------------------------------------------------- | ----------------------------- |
+| `status`                                             | engines, counts, journal size |
+| `watch on\|off`                                      | continuous capture            |
+| `harvest`                                            | one harvest and drain         |
+| `top`                                                | prime to the top              |
+| `capture`                                            | full walk                     |
+| `assemble`                                           | build the archive             |
+| `expect N`                                           | override expected turns       |
+| `hud on\|off`                                        | both overlays                 |
+| `rail on\|off\|sync\|refresh`                        | rail control                  |
+| `hud ids · chars · keys · deltas · badges · block N` | panel and bands               |
+| `events [N]`                                         | recent page events            |
+| `compact`                                            | collapse the journal          |
+| `abort` / `quit`                                     | clean stop                    |
 
 ---
 
@@ -234,8 +236,7 @@ conversations/<conv-id>-<slug>/
     └── answer.html
 ```
 
-`answer.source.md` keeps the DSL.
-`answer.html` keeps what it rendered into.
+`answer.source.md` keeps the DSL. `answer.html` keeps what it rendered into.
 `thread.md` is what you read.
 
 Lose any one and you lose a different question.
@@ -258,10 +259,9 @@ Current result on this machine:
 ✔ production extraction: deltas, assets, waits, rail, remount
 ```
 
-The failure is a fixture gap, not a product one.
-The synthetic page repaints on rAF and the test reads too early.
-The live rail moves: `622 → 311 → 8 px`.
-It is left red on purpose.
+The failure is a fixture gap, not a product one. The synthetic page repaints on
+rAF and the test reads too early. The live rail moves: `622 → 311 → 8 px`. It is
+left red on purpose.
 
 ---
 
@@ -270,11 +270,11 @@ It is left red on purpose.
 - **One renderer thread.** Concurrent evals pipeline, they do not parallelise.
   Measured: `1+1` ≈ 4.8 ms, `metrics()` ≈ 1.9 ms.
 - **Turn-level HTML.** `answer.html` is per exchange, not per payload node.
-- **Inert classes.** No stylesheet is captured.
-  `var(--color-surface-elevated)` does not resolve outside ChatGPT.
+- **Inert classes.** No stylesheet is captured. `var(--color-surface-elevated)`
+  does not resolve outside ChatGPT.
 - **Virtualiser recycles nodes** before observers see the old content.
 - **Unmatched observations** (~9 per pass) are prompts without a `messageId`.
   Counted separately, never guessed.
 - **Journal grows by revision.** 58 keys → 28 MB in one pass. Run `compact`.
-- **No live production archive is claimed** by the tests.
-  They use synthetic DOM. Results in `TEST-RESULTS.txt`.
+- **No live production archive is claimed** by the tests. They use synthetic
+  DOM. Results in `TEST-RESULTS.txt`.

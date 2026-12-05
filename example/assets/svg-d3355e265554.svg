@@ -1,1 +1,19 @@
-<svg preserveAspectRatio="xMidYMid meet" height="164" font-family="-apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;" font-weight="400" data-d-component="svg" fill="currentColor" style="color:rgb(13, 13, 13)" viewBox="0 0 340 164" width="340" xmlns="http://www.w3.org/2000/svg"><path d="M50 127 A120 120 0 0 1 173 7" fill="none" stroke="#16a34a" stroke-opacity=".8" stroke-width="15"/><path d="M173 7 A120 120 0 0 1 205 12" fill="none" stroke="#d97706" stroke-width="15"/><path d="M205 12 A120 120 0 0 1 290 127" fill="none" stroke="#dc2626" stroke-width="15"/><text x="30" y="131.00000000000003" fill="currentColor" text-anchor="middle" font-size="9">0%</text><text x="167.06806121632994" y="-8.969295686478375" fill="currentColor" text-anchor="middle" font-size="9">74%</text><text x="204.81658420307969" y="-4.601642558008336" fill="currentColor" text-anchor="middle" font-size="9">87%</text><text x="240" y="9.756443470178596" fill="currentColor" text-anchor="middle" font-size="9">100%</text><text x="310" y="130.99999999999997" fill="currentColor" text-anchor="middle" font-size="9">150%</text><line x1="170" y1="127" x2="206.56963824804404" y2="33.92657974261827" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="170" cy="127" r="6" fill="currentColor"/><text x="170" y="102" font-size="27" font-weight="700" fill="#dc2626" text-anchor="middle">92.9%</text><text x="170" y="157" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">Above liquidation threshold</text></svg>
+<svg preserveAspectRatio="xMidYMid meet" height="164"
+	font-family="-apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;"
+	font-weight="400" data-d-component="svg" fill="currentColor" style="color:rgb(13, 13, 13)" viewBox="0 0 340 164"
+	width="340" xmlns="http://www.w3.org/2000/svg">
+	<path d="M50 127 A120 120 0 0 1 173 7" fill="none" stroke="#16a34a" stroke-opacity=".8" stroke-width="15" />
+	<path d="M173 7 A120 120 0 0 1 205 12" fill="none" stroke="#d97706" stroke-width="15" />
+	<path d="M205 12 A120 120 0 0 1 290 127" fill="none" stroke="#dc2626" stroke-width="15" /><text x="30"
+		y="131.00000000000003" fill="currentColor" text-anchor="middle" font-size="9">0%</text><text
+		x="167.06806121632994" y="-8.969295686478375" fill="currentColor" text-anchor="middle"
+		font-size="9">74%</text><text x="204.81658420307969" y="-4.601642558008336" fill="currentColor"
+		text-anchor="middle" font-size="9">87%</text><text x="240" y="9.756443470178596" fill="currentColor"
+		text-anchor="middle" font-size="9">100%</text><text x="310" y="130.99999999999997" fill="currentColor"
+		text-anchor="middle" font-size="9">150%</text>
+	<line x1="170" y1="127" x2="206.56963824804404" y2="33.92657974261827" stroke="currentColor" stroke-width="3"
+		stroke-linecap="round" />
+	<circle cx="170" cy="127" r="6" fill="currentColor" /><text x="170" y="102" font-size="27" font-weight="700"
+		fill="#dc2626" text-anchor="middle">92.9%</text><text x="170" y="157" font-size="12" font-weight="600"
+		text-anchor="middle" fill="currentColor">Above liquidation threshold</text>
+</svg>
